@@ -11,13 +11,15 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
 import numpy as np
 
 PAPER = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(PAPER))
 sys.path.insert(0, str(PAPER / "secIVb_parallel_rollouts_gpu/code"))
 from paper_style import PAPER_COLORS, PAPER_STYLE_PATH
-from gpu_scaling_data import SYSTEMS, SIZES, MARKERS, STYLES, audit_measurements, sha256
+from gpu_scaling_data import audit_measurements, sha256
+from plot_gpu_scaling_compact import draw_scaling
 
 QUERY_COLORS = dict(
     zip(
@@ -29,6 +31,20 @@ QUERY_COLORS = dict(
         strict=True,
     )
 )
+QUERY_LABELS = {
+    "state_jvp": "State JVP",
+    "state_vjp": "State VJP",
+    "state_jacfwd": "Jacobian (forward)",
+    "state_jacrev": "Jacobian (reverse)",
+    "rollout_gradient": "Rollout gradient",
+}
+SYSTEM_LABELS = {
+    "pcs": "PCS",
+    "gvs": "GVS",
+    "planar_pcs": "Planar PCS",
+    "pendulum": "Pendulum",
+    "articulated_soft_robot": "Articulated",
+}
 # Stable even when only one system is plotted. Markers also distinguish systems
 # in grayscale and at the isolated measured points of a sparse sweep.
 SYSTEM_STYLES = {
@@ -149,34 +165,6 @@ def load_measurements(paths, systems, queries):
     }
 
 
-def draw_throughput(ax, data):
-    colors = [PAPER_COLORS[k] for k in ("pre_opt_1", "x_t", "post_opt_1", "post_opt_3")]
-    for system, color in zip(SYSTEMS, colors, strict=True):
-        for size, marker, style in zip(SIZES, MARKERS, STYLES, strict=True):
-            rows = data[
-                (data.system == system) & (data.size_value == size)
-            ].sort_values("batch_size")
-            ax.plot(
-                rows.batch_size,
-                rows.total_speed_ratio,
-                color=color,
-                ls=style,
-                marker=marker,
-                markevery=2,
-                ms=2.2,
-                mfc="white",
-                mew=0.6,
-                lw=0.7,
-            )
-    ax.set_xscale("log", base=2)
-    ax.set_yscale("log")
-    ax.set_xlim(0.8, 1250)
-    ax.set_ylim(0.0017, 500)
-    ax.set_xticks([1, 4, 16, 64, 256, 1024], ["1", "4", "16", "64", "256", "1024"])
-    ax.set_xlabel(r"Parallel environments $n_\mathrm{b}$")
-    ax.set_ylabel(r"Aggregate throughput $\Gamma_\mathrm{sim}$")
-
-
 def compose(paths, gpu_csv, output, systems, queries, force=False):
     name = "computational_performance"
     if not force and any(
@@ -193,6 +181,7 @@ def compose(paths, gpu_csv, output, systems, queries, force=False):
             "axes.labelsize": 8,
             "xtick.labelsize": 7,
             "ytick.labelsize": 7,
+            "legend.fontsize": 7.3,
             "axes.linewidth": 0.7,
             "grid.alpha": 0.22,
             "grid.linewidth": 0.4,
@@ -201,7 +190,7 @@ def compose(paths, gpu_csv, output, systems, queries, force=False):
     )
     fig, axes = plt.subplots(1, 2, figsize=(180 / 25.4, 70 / 25.4))
     fig.subplots_adjust(left=0.075, right=0.985, bottom=0.19, top=0.94, wspace=0.30)
-    draw_throughput(axes[0], gpu_data)
+    draw_scaling(axes[0], gpu_data)
     ax = axes[1]
     for system in systems:
         style, marker = SYSTEM_STYLES[system]
@@ -221,6 +210,46 @@ def compose(paths, gpu_csv, output, systems, queries, force=False):
                 mew=0.7,
                 lw=1.0,
             )
+    query_legend = ax.legend(
+        handles=[
+            Line2D([], [], color=QUERY_COLORS[q], lw=1.3, label=QUERY_LABELS[q])
+            for q in queries
+        ],
+        title=SYSTEM_LABELS[systems[0]] if len(systems) == 1 else None,
+        title_fontsize=7.3,
+        loc="upper left",
+        frameon=False,
+        handlelength=1.8,
+        handletextpad=0.55,
+        borderaxespad=0.45,
+        labelspacing=0.3,
+    )
+    if len(systems) > 1:
+        ax.add_artist(query_legend)
+        ax.legend(
+            handles=[
+                Line2D(
+                    [],
+                    [],
+                    color="#333333",
+                    ls=SYSTEM_STYLES[s][0],
+                    marker=SYSTEM_STYLES[s][1],
+                    ms=3,
+                    mfc="white",
+                    mew=0.7,
+                    lw=1,
+                    label=SYSTEM_LABELS[s],
+                )
+                for s in systems
+            ],
+            loc="center left",
+            frameon=False,
+            handlelength=2.1,
+            handletextpad=0.55,
+            borderaxespad=0.45,
+            labelspacing=0.3,
+        )
+    ax.axhline(1, color="#777777", ls=(0, (1, 2)), lw=0.7, zorder=0)
     sizes = sorted({r["segments"] for r in rows})
     ax.set_xscale("log", base=2)
     ax.set_yscale("log", base=2)
@@ -238,7 +267,6 @@ def compose(paths, gpu_csv, output, systems, queries, force=False):
     ax.set_xlabel(r"Segments $N$")
     ax.set_ylabel("CPU derivative speedup")
     for letter, ax in zip("AB", axes, strict=True):
-        ax.axhline(1, color="#777777", ls=(0, (1, 2)), lw=0.7, zorder=0)
         ax.text(
             -0.13, 1.025, letter, transform=ax.transAxes, fontweight="bold", fontsize=10
         )
@@ -246,10 +274,21 @@ def compose(paths, gpu_csv, output, systems, queries, force=False):
         ax.tick_params(which="minor", length=1.3)
     output.mkdir(parents=True, exist_ok=True)
     for ext in ("pdf", "svg", "png"):
-        fig.savefig(output / f"{name}.{ext}", dpi=450)
+        path = output / f"{name}.{ext}"
+        fig.savefig(path, dpi=450)
+        if ext == "svg":
+            path.write_text(
+                "\n".join(line.rstrip() for line in path.read_text().splitlines())
+                + "\n"
+            )
     plt.close(fig)
     audit.update(
         gpu=gpu_audit,
+        gpu_drawer_sha256=sha256(
+            PAPER / "secIVb_parallel_rollouts_gpu/code/plot_gpu_scaling_compact.py"
+        ),
+        gpu_envelope_opacity=0.035,
+        gpu_envelope_meaning="Minimum and maximum throughput across tested sizes; not uncertainty",
         dimensions_mm=[180, 70],
         systems=systems,
         queries=queries,

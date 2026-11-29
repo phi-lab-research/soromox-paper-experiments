@@ -1,0 +1,2 @@
+system,segments,query,num_velocities,ad_median_s,custom_median_s,speedup,max_abs_difference
+pcs,32,rollout_gradient,192,0.14524301418568938,0.027863604109734298,5.212642758405686,2.507034650989226e-07

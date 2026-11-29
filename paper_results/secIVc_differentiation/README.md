@@ -95,11 +95,13 @@ metadata, allowing newly added GVS hooks to be evaluated later. Rebenchmark PCS
 at that revision for a contemporaneous paper comparison.
 
 Outputs are `paper_results/final_outputs/computational_performance.{pdf,svg,png,json}`
-at 180 x 70 mm. There are no legends, plot titles, or numerical annotations.
-Only A/B panel letters and axis labels appear. The caption defines the encodings:
+at 180 x 70 mm. Compact legends explain the model/size encodings in panel A
+and the query colors in panel B. When multiple derivative systems are included,
+a second legend identifies their line styles. Plot titles and numerical
+annotations are omitted. The caption also defines the encodings:
 query colors stay fixed; PCS uses solid lines/circles, GVS dashed lines/squares,
-and PlanarPCS dotted lines/triangles. The GPU panel preserves its established
-model colors and size styles. CPU speedup is the ratio of median AD to median
+and PlanarPCS dotted lines/triangles. The GPU panel reuses the canonical GPU plotter directly, preserving its
+shaded size envelopes, model colors, size styles, and both legends. CPU speedup is the ratio of median AD to median
 custom-mode runtime; one is parity. Lines connect measurements, not fits.
 
 The plotter rejects failed/incomplete grids, duplicate comparisons, nonfinite

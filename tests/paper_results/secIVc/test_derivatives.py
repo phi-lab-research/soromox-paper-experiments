@@ -150,7 +150,7 @@ def test_reject_invalid_comparisons(tmp_path, corruption):
         )
 
 
-def test_combined_figure_has_no_legends(tmp_path, monkeypatch):
+def test_combined_figure_preserves_gpu_bands_and_labels(tmp_path, monkeypatch):
     import matplotlib.figure
 
     inspected = []
@@ -159,7 +159,24 @@ def test_combined_figure_has_no_legends(tmp_path, monkeypatch):
     def check(fig, *args, **kwargs):
         assert len(fig.axes) == 2
         assert not fig.legends
-        assert all(ax.get_legend() is None and not ax.get_title() for ax in fig.axes)
+        from matplotlib.legend import Legend
+
+        legends = [
+            [child for child in ax.get_children() if isinstance(child, Legend)]
+            for ax in fig.axes
+        ]
+        assert [len(items) for items in legends] == [2, 2]
+        labels = [
+            {text.get_text() for legend in items for text in legend.get_texts()}
+            for items in legends
+        ]
+        assert labels[0] == {"Articulated", "Planar PCS", "Spatial PCS", "GVS"} | {
+            f"$N={n}$" for n in (1, 2, 4, 8, 16, 32)
+        }
+        assert labels[1] == set(plotter.QUERY_LABELS.values()) | {"PCS", "GVS"}
+        assert len(fig.axes[0].collections) == 4
+        assert all(band.get_alpha() == 0.035 for band in fig.axes[0].collections)
+        assert all(not ax.get_title() for ax in fig.axes)
         inspected.append(True)
         return original(fig, *args, **kwargs)
 

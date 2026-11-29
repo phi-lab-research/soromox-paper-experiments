@@ -1,0 +1,78 @@
+[
+  {
+    "segments": 16,
+    "inertia_condition": 9165156.904992973,
+    "comparisons": [
+      {
+        "a": "ad_jacfwd",
+        "b": "ad_jacrev",
+        "max_abs": 7.713177865298348e-07,
+        "relative_frobenius": 4.2792883171987535e-14,
+        "reference_max": 13526590.03105043,
+        "strict_mismatches": 363
+      },
+      {
+        "a": "ad_jacfwd",
+        "b": "custom_jacfwd",
+        "max_abs": 2.9636743192895665e-07,
+        "relative_frobenius": 2.2366565311819724e-14,
+        "reference_max": 13526590.03105043,
+        "strict_mismatches": 194
+      },
+      {
+        "a": "ad_jacrev",
+        "b": "custom_jacrev",
+        "max_abs": 5.76102820559754e-07,
+        "relative_frobenius": 3.784775035194988e-14,
+        "reference_max": 13526590.031050429,
+        "strict_mismatches": 289
+      },
+      {
+        "a": "custom_jacfwd",
+        "b": "custom_jacrev",
+        "max_abs": 1.4886251165080466e-07,
+        "relative_frobenius": 7.298687828020512e-15,
+        "reference_max": 13526590.031050434,
+        "strict_mismatches": 33
+      }
+    ]
+  },
+  {
+    "segments": 32,
+    "inertia_condition": 74373576.73733169,
+    "comparisons": [
+      {
+        "a": "ad_jacfwd",
+        "b": "ad_jacrev",
+        "max_abs": 8.794275132111007e-06,
+        "relative_frobenius": 5.904125929001156e-13,
+        "reference_max": 13522964.712078933,
+        "strict_mismatches": 9900
+      },
+      {
+        "a": "ad_jacfwd",
+        "b": "custom_jacfwd",
+        "max_abs": 4.458614204771397e-06,
+        "relative_frobenius": 3.839732200143514e-13,
+        "reference_max": 13522964.712078933,
+        "strict_mismatches": 7629
+      },
+      {
+        "a": "ad_jacrev",
+        "b": "custom_jacrev",
+        "max_abs": 7.783937161311207e-06,
+        "relative_frobenius": 5.047576154580103e-13,
+        "reference_max": 13522964.71207893,
+        "strict_mismatches": 9056
+      },
+      {
+        "a": "custom_jacfwd",
+        "b": "custom_jacrev",
+        "max_abs": 1.1267756486188496e-06,
+        "relative_frobenius": 6.692632045060879e-14,
+        "reference_max": 13522964.712078929,
+        "strict_mismatches": 2071
+      }
+    ]
+  }
+]
