@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Plot the sequential CPU computation times reported in paper Table IV."""
+"""Plot sequential CPU simulation throughput for all three backends."""
 
 from __future__ import annotations
 
@@ -20,14 +20,40 @@ sys.path.insert(0, str(CASE_DIR.parent))
 from paper_style import PAPER_COLORS, PAPER_STYLE_PATH
 
 
+def throughput_summary(samples_seconds, simulation_duration_s):
+    """Summarize simulated seconds per wall second for a single environment."""
+    samples = np.asarray(samples_seconds, dtype=float)
+    if (
+        samples.ndim != 1
+        or samples.size == 0
+        or not np.all(np.isfinite(samples) & (samples > 0))
+        or not np.isfinite(simulation_duration_s)
+        or simulation_duration_s <= 0
+    ):
+        raise ValueError("Duration and timing samples must be finite and positive.")
+    throughput = simulation_duration_s / samples
+    return {
+        "median": float(np.median(throughput)),
+        "min": float(throughput.min()),
+        "max": float(throughput.max()),
+    }
+
+
 def plot_benchmark_cpu_runtime(data: dict) -> plt.Figure:
-    """Show reported runtimes on a zero-based linear axis, with speedup ratios."""
+    """Show median throughput with the measured minimum-to-maximum range."""
     cases = data["cases"]
-    values = np.array(
-        [[case["sorosim_s"], case["soromox_s"]] for case in cases], dtype=float
-    )
-    if not len(cases) or not np.all(np.isfinite(values) & (values > 0)):
-        raise ValueError("Runtime values must be finite and positive.")
+    if not cases:
+        raise ValueError("At least one benchmark case is required.")
+    summaries = [
+        {
+            backend: throughput_summary(
+                case["measurements"][backend]["samples_seconds"],
+                data["simulation_duration_s"],
+            )
+            for backend in ("pyelastica", "sorosim", "soromox")
+        }
+        for case in cases
+    ]
 
     plt.style.use(PAPER_STYLE_PATH)
     plt.rcParams.update(
@@ -45,51 +71,56 @@ def plot_benchmark_cpu_runtime(data: dict) -> plt.Figure:
             "svg.fonttype": "path",
         }
     )
-    fig, ax = plt.subplots(figsize=(7.0, 3.3), layout="constrained")
+    fig, ax = plt.subplots(figsize=(7.8, 3.5), layout="constrained")
     x = np.arange(len(cases))
-    width = 0.32
+    width = 0.23
     styles = (
-        ("SoRoSim", PAPER_COLORS["pre_opt_1"]),
-        ("SoRoMoX", PAPER_COLORS["post_opt_1"]),
+        ("pyelastica", "PyElastica", PAPER_COLORS["x_t"]),
+        ("sorosim", "SoRoSim", PAPER_COLORS["pre_opt_1"]),
+        ("soromox", "SoRoMoX", PAPER_COLORS["post_opt_1"]),
     )
-    for index, (label, color) in enumerate(styles):
+    for index, (backend, label, color) in enumerate(styles):
+        values = np.array([summary[backend]["median"] for summary in summaries])
+        ranges = np.array(
+            [
+                [summary[backend]["min"], summary[backend]["max"]]
+                for summary in summaries
+            ]
+        )
+        errors = np.stack((values - ranges[:, 0], ranges[:, 1] - values))
         bars = ax.bar(
-            x + (index - 0.5) * (width + 0.035),
-            values[:, index],
+            x + (index - 1) * (width + 0.025),
+            values,
             width,
             label=label,
+            yerr=errors,
+            capsize=3,
+            error_kw={"linewidth": 0.8},
             color=color,
             edgecolor="white",
             zorder=3,
         )
         ax.bar_label(bars, fmt=r"$%.2f$", padding=4, fontsize=9)
 
-    max_runtime = float(values.max())
-    for xpos, speedup in zip(x, values[:, 0] / values[:, 1]):
-        ax.text(
-            xpos,
-            max_runtime * 1.19,
-            rf"${speedup:.1f}\times$ faster",
-            ha="center",
-            va="center",
-            fontsize=10,
-        )
-
+    max_throughput = max(
+        summary[backend]["max"] for summary in summaries for backend, _, _ in styles
+    )
     labels = [
         case["label"].replace(" PCS", "\nPCS").replace(" GVS", "\nGVS")
         for case in cases
     ]
     ax.set_xticks(x, labels)
     ax.tick_params(axis="x", length=0, pad=8)
-    ax.set_ylabel(r"Wall-clock time $\mathrm{[s]}$")
-    ax.set_ylim(0, max_runtime * 1.30)
+    ax.set_ylabel(r"Simulation throughput $\Gamma_\mathrm{sim}$")
+    ax.set_ylim(0, max(1.0, max_throughput) * 1.17)
+    ax.axhline(1.0, color="0.45", linestyle=":", linewidth=0.9, zorder=2)
     ax.set_xlim(-0.55, len(cases) - 0.45)
     ax.yaxis.set_major_locator(MaxNLocator(nbins=6, steps=[1, 2, 5, 10]))
     ax.set_axisbelow(True)
     ax.grid(axis="x", visible=False)
     ax.grid(axis="y", visible=True)
     ax.spines[["top", "right"]].set_visible(False)
-    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.01), ncol=2)
+    ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1.01), ncol=3)
     return fig
 
 

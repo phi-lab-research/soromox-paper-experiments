@@ -122,8 +122,8 @@
       "bytes": 5777
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/code/sorosim/system_planar_pcs.mat": {
-      "sha256": "719ece790dd57e40fc2bec4d34cff7cc21b83c9ff99d504425d98bc483a47d17",
-      "bytes": 5392
+      "sha256": "0d62f8ec2d61832e0f62ca66c5ca76850e59f736422162e88505ad38e42b00c8",
+      "bytes": 4985
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/code/sorosim/system_spatial_pcs.mat": {
       "sha256": "a4b4fac130e750fd3265a39ad954be0a19b19df35500ba92ef6631955591bf4f",
@@ -134,80 +134,116 @@
       "bytes": 6895
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/data/benchmark_cpu_runtime.json": {
-      "sha256": "c0faaaa507480c598133fc48e3728478f18b67b859b71420ca79b55db849091b",
-      "bytes": 1078
+      "sha256": "b13315e953e275f6fcd03f168a95ef861728b67f0160130b63c30ab55e95d87d",
+      "bytes": 421766
     },
-    "paper_results/secIVa_benchmarking_sequential_cpu/data/end_effector_position_complex_gvs_soromox.csv": {
-      "sha256": "dbc38da40d156139bb689b3077dad7796f5dc29d2ca53b2a9d888d449441a482",
-      "bytes": 306249
+    "paper_results/secIVa_benchmarking_sequential_cpu/data/pyelastica_calibration.json": {
+      "sha256": "3e78619294ec00e972191e46a02afa8b5b4e3cc93ed7b48d5f5240663e74bce5",
+      "bytes": 50746
     },
-    "paper_results/secIVa_benchmarking_sequential_cpu/data/end_effector_position_complex_gvs_sorosim.mat": {
-      "sha256": "4fd9b9175b79bf3b61d63a650501235d8e2286d0ff49c4fd559c6036d6958661",
-      "bytes": 625812
+    "paper_results/secIVa_benchmarking_sequential_cpu/data/rollouts/complex_gvs_pyelastica.npz": {
+      "sha256": "556286f4485f8b3b247e2fb2803228a8f8da718c3368fdf112c110e7f0d92e7a",
+      "bytes": 499095
     },
-    "paper_results/secIVa_benchmarking_sequential_cpu/data/end_effector_position_planar_pcs_soromox.csv": {
-      "sha256": "c095bb1e4c6ae33441227d416e463ab20f1abc59ed8abce2554e1a534d1bc324",
-      "bytes": 228081
+    "paper_results/secIVa_benchmarking_sequential_cpu/data/rollouts/complex_gvs_soromox.npz": {
+      "sha256": "c36dbc10bbde26c370503af8c95be73bac9370a11a85b04c42e038a0d26602b4",
+      "bytes": 1320964
     },
-    "paper_results/secIVa_benchmarking_sequential_cpu/data/end_effector_position_planar_pcs_sorosim.mat": {
-      "sha256": "40b5890c83fa1fd1a16dc629b581403fba92b06a16d80b8fc780eeb1d01f0d37",
-      "bytes": 558819
+    "paper_results/secIVa_benchmarking_sequential_cpu/data/rollouts/complex_gvs_sorosim.npz": {
+      "sha256": "22d7ffcc7f017d76f610aca97f3824fb2b604bc618db55b56175d4f712639acc",
+      "bytes": 12764091
     },
-    "paper_results/secIVa_benchmarking_sequential_cpu/data/end_effector_position_planar_pyelastica.xlsx": {
-      "sha256": "3e4fca74667d0ed97769bc823460e1736b6af6195f4c83ba4a27d4bb0fe3d861",
-      "bytes": 67247
+    "paper_results/secIVa_benchmarking_sequential_cpu/data/rollouts/planar_pcs_pyelastica.npz": {
+      "sha256": "ab932c5503414e7ab4922292ece1305fcb2e2e6a47adfe521c968b768d4ee7e3",
+      "bytes": 474319
     },
-    "paper_results/secIVa_benchmarking_sequential_cpu/data/end_effector_position_spatial_pcs_soromox.csv": {
-      "sha256": "87945c327e4df8f65c2fad6cbfaf3950fd24c31a0f428b68102ae6a3a1a97d76",
-      "bytes": 306188
+    "paper_results/secIVa_benchmarking_sequential_cpu/data/rollouts/planar_pcs_soromox.npz": {
+      "sha256": "c189d83d78d421ad4e59ff76c33314466bae6217f10244389b11a1eb929ce410",
+      "bytes": 1067384
     },
-    "paper_results/secIVa_benchmarking_sequential_cpu/data/end_effector_position_spatial_pcs_sorosim.mat": {
-      "sha256": "a09f872a66ffedf598bcf3cc208c6d603509b43fc04bce07d0999c5a9d5ae66b",
-      "bytes": 623630
+    "paper_results/secIVa_benchmarking_sequential_cpu/data/rollouts/planar_pcs_sorosim.npz": {
+      "sha256": "fde04898b01f9592c9780e081b519d22668262d516c0f5321ad145ffbf245157",
+      "bytes": 9538097
     },
-    "paper_results/secIVa_benchmarking_sequential_cpu/data/end_effector_position_spatial_pyelastica.xlsx": {
-      "sha256": "6b84249e7e83b1cee08bdfec5f635f504f9d74cbf7108bf8afc153d5aba9f306",
-      "bytes": 67669
+    "paper_results/secIVa_benchmarking_sequential_cpu/data/rollouts/spatial_pcs_pyelastica.npz": {
+      "sha256": "48c5e34fd6440b72624b6641baed188af6094be71fe6751a876dfab8a8c9d854",
+      "bytes": 498743
     },
-    "paper_results/secIVa_benchmarking_sequential_cpu/data/end_effector_position_tendon_driven_gvs_soromox.csv": {
-      "sha256": "9ebbee241f7dc1a86e2bd9e4b3cbd0de99501cb1eb52c7e5228687c744601d74",
-      "bytes": 30409
+    "paper_results/secIVa_benchmarking_sequential_cpu/data/rollouts/spatial_pcs_soromox.npz": {
+      "sha256": "c945329b1f32de76b66ba97585165dbb5babc98bf2887f08802038711c72bc12",
+      "bytes": 1285357
     },
-    "paper_results/secIVa_benchmarking_sequential_cpu/data/end_effector_position_tendon_driven_gvs_sorosim.mat": {
-      "sha256": "a929081586f22f1f30337067c96628a0bd1f2974b0ae2d2b935260dbf71a2edb",
-      "bytes": 638167
+    "paper_results/secIVa_benchmarking_sequential_cpu/data/rollouts/spatial_pcs_sorosim.npz": {
+      "sha256": "38299111e548e66547caf10a35ac043f158cc213e1da7df0b371b95af96b5012",
+      "bytes": 12754999
     },
-    "paper_results/secIVa_benchmarking_sequential_cpu/data/end_effector_position_tendon_driven_pyelastica.xlsx": {
-      "sha256": "542522df7ade0e062b50d078fe43d671229c188643eb88a8254cddd09352d443",
-      "bytes": 1206301
+    "paper_results/secIVa_benchmarking_sequential_cpu/data/rollouts/tendon_driven_gvs_pyelastica.npz": {
+      "sha256": "a2fceb3d40c2f429a28a893a7f1ee1d43c7c7928c94739264134d3dcb75684bf",
+      "bytes": 9748521
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/data/rollouts/tendon_driven_gvs_soromox.npz": {
+      "sha256": "714679d9e87f7617dd6cc0f0a4f651267ae077c9be1d469e10c11d07870fea57",
+      "bytes": 144377
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/data/rollouts/tendon_driven_gvs_sorosim.npz": {
+      "sha256": "3b08cd31e06abdbb1af55ac6f581c71e20fa89e579d45a87451b343c6b23f748",
+      "bytes": 15385870
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/benchmark_cpu_runtime.pdf": {
-      "sha256": "c5a85b0f1c874ac36090652959d3b8d81a30ae3a331ad98cdf2bffbef3c99493",
-      "bytes": 168963
+      "sha256": "f7f3b25935ad4a4bc69ff86255779bcd07197a0ae0dfabedd642942d59004936",
+      "bytes": 48075
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/benchmark_cpu_runtime.png": {
-      "sha256": "07eae2aa857d6de86d387c1f90d03b1d37f0f5078803f79013a1454ab016671e",
-      "bytes": 49880
+      "sha256": "7d409ba88f3f32bb866ef98644266342f483c6b4b594cc076396c322ab393477",
+      "bytes": 79698
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/benchmark_cpu_runtime.svg": {
-      "sha256": "0c9463d4fec10ed24863938b5af56d1680272fdda1800d386f6f41cec55c13fb",
-      "bytes": 47888
+      "sha256": "4f77577ff61add461f6583e830a33cc888cb8622c25b3463c3ef77f16d3a81ad",
+      "bytes": 54936
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/pyelastica_calibration.pdf": {
+      "sha256": "7ac04bb5e2baf8a0a23f6b9934e4035555b5da3c93599ed64f2472325c6784da",
+      "bytes": 29305
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/pyelastica_calibration.png": {
+      "sha256": "041d936cce42c06be99448709b357d338d2409f7f492ff5f28b39359509bccfc",
+      "bytes": 114945
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/rollout_comparison.gif": {
+      "sha256": "fdf047ec4174edbe9085a4edd21673bff6c370286db2abc6b8d73e4ec7834fef",
+      "bytes": 1241121
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/rollout_complex_gvs.pdf": {
-      "sha256": "a6b39dd448600dafdeac92a4fb349d732a258265393212450f269ab41eb2030c",
-      "bytes": 25930
+      "sha256": "e4e38ef1a949a4c9ad43384cd32780c45760a7a7e59b912d1570898028a7f316",
+      "bytes": 174811
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/rollout_complex_gvs.png": {
+      "sha256": "f5d7226ce99a66d488166f6c99c4a9a88d70cead295d749b8947ab3f9d0c9bac",
+      "bytes": 154253
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/rollout_planar_pcs.pdf": {
-      "sha256": "2dc0b81591de29e586f425078f3a6f2890fdd0381adfe1d526de234fc372fa03",
-      "bytes": 24966
+      "sha256": "9c63e62712cf431489121978ce38110801143d314a1f096d4926631c36bb7d3f",
+      "bytes": 173906
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/rollout_planar_pcs.png": {
+      "sha256": "4b9187c9127206ef5a7c1694069ff0c32ad0aff43909a18a70a711ac8c410801",
+      "bytes": 142219
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/rollout_spatial_pcs.pdf": {
-      "sha256": "bebc9c221fa4c26a59fd45d354f793fbdde694c8dc9ce67a3c945295bd9660ab",
-      "bytes": 26011
+      "sha256": "3bfc494635ab58ec97ebc95f74de2ce0d35d664584f8a288ecacce6fadaece73",
+      "bytes": 174727
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/rollout_spatial_pcs.png": {
+      "sha256": "96cecae26fc39fc0226c7be6409d5dc8e415bbb3144b71e80af1002b3613d691",
+      "bytes": 153613
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/rollout_tendon_driven_gvs.pdf": {
-      "sha256": "f2b9c90004b11e80ce685bc8f5f5a99a917446ef22a9114c918c1269e538da4f",
-      "bytes": 21432
+      "sha256": "8e685248ab38a50759b85c771eeacbbc0ccc6565ef9a7e3fc6147a01b4b4b39c",
+      "bytes": 169599
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/rollout_tendon_driven_gvs.png": {
+      "sha256": "dbac8582cfd00a03f700ed23148971dec8c6d813fe797f47b765c83c5a61e21a",
+      "bytes": 122831
     },
     "paper_results/secIVb_parallel_rollouts_gpu/data/gvs_basis_order_1s.csv": {
       "sha256": "d59c39848cbb493a422a65c1135e5775e11e502219ddf6565a6ebd3fbcd8f070",
@@ -900,6 +936,81 @@
     "paper_results/secVg_parallel_rl/outputs/rl_rollout_trained_64_envs.mp4": {
       "sha256": "1d221cf841ac0a1e124f94ff788006edeb4a2cfce02b697f94603ce448c874bf",
       "bytes": 5886688
+    }
+  },
+  "artifact_updates": {
+    "paper_results/secIVa_benchmarking_sequential_cpu": {
+      "source_repository": "https://github.com/phi-lab-research/soromox-paper-experiments",
+      "source_commit": "306dcf1128867af164d83937fdc6c562bbfb742d",
+      "transformation": "Seven NPZ schema-v1 archives converted without temporal resampling; planar and tendon-driven SoRoSim archives regenerated from the corrected runner; spatial PCS, complex GVS, and tendon-driven GVS PyElastica archives regenerated with calibrated damping and resolution. Figures use backbone tips. Original source exports remain in the source commit; see the section README for provenance.",
+      "visual_previews": "PNG tip comparisons and a 20 fps backbone GIF rendered from the committed NPZ histories; linear time interpolation for animation only.",
+      "regenerated_results": {
+        "files": [
+          "data/rollouts/planar_pcs_sorosim.npz",
+          "data/rollouts/tendon_driven_gvs_sorosim.npz"
+        ],
+        "source_revision": "a96b4d39e70f951316ddf08676b2bc6b5930bc9d",
+        "duration_seconds": 3,
+        "save_dt_seconds": 0.0001,
+        "spatial_points": 21,
+        "matlab_version": "R2026b",
+        "kernels": "MATLAB source implementations"
+      },
+      "pyelastica_calibration": {
+        "report": "data/pyelastica_calibration.json",
+        "source_revision": "efd92b8e308933f966b60e2f5df6f4811187c821",
+        "files": [
+          "data/rollouts/spatial_pcs_pyelastica.npz",
+          "data/rollouts/complex_gvs_pyelastica.npz",
+          "data/rollouts/tendon_driven_gvs_pyelastica.npz"
+        ],
+        "training_interval_seconds": [
+          0,
+          2
+        ],
+        "later_check_interval_seconds": [
+          2,
+          3
+        ],
+        "fixed_inputs": "Geometry, materials, density, gravity, and tendon tensions; reference hashes and search evaluations are stored in the report.",
+        "case_source_revisions": {
+          "complex_gvs": "1b5953b7a7b44cf3d901ff7994b47b780bb838b2",
+          "tendon_driven_gvs": "1b5953b7a7b44cf3d901ff7994b47b780bb838b2",
+          "spatial_pcs": "efd92b8e308933f966b60e2f5df6f4811187c821"
+        }
+      },
+      "cpu_runtime_benchmark": {
+        "report": "data/benchmark_cpu_runtime.json",
+        "source_revision": "d29f24a9fe2b438c1cc77209a39fdaccb3b0b5c6",
+        "host": "drl-hpz2",
+        "cpu_affinity": [
+          4
+        ],
+        "processor": "Intel Core Ultra 9 285K",
+        "simulation_duration_s": 3,
+        "save_dt_s": 0.001,
+        "warmup_runs": 1,
+        "repetitions": 5,
+        "statistic": "median with minimum-to-maximum range",
+        "sorosim_revision": "24d573a3e864ffda87c42ee462a6ed620133cc7b",
+        "kernels": "Native Linux MEX, compiled using MATLAB Coder; hashes and compiler settings in report",
+        "load_policy": "10 seconds with selected core utilization <=5% before launch; record other-core activity, scheduler contention and frequency without a background-load cutoff",
+        "stability": "All twelve batches passed: coefficient of variation <=5% and range/median <=10%; all samples retained.",
+        "validation": "All repeated states identical within each batch; maximum trajectory difference from committed references <0.1 mm. Validation archives keep their own provenance.",
+        "soromox_installation": {
+          "version": "0.6.0",
+          "repository": "https://github.com/phi-lab-research/soromox",
+          "revision": "2f48237bdf963ad88da0056f469a46a7c7ba0041"
+        },
+        "soromox_execution_backend": "jax",
+        "jax_platform": "cpu",
+        "measurement_provenance": {
+          "soromox": "Remeasured with the pinned origin/main revision on CPU 4, using the same dependencies and protocol.",
+          "sorosim_and_pyelastica": "Retained from the validated 2026-11-30T20:53:16.076268+00:00 batch on the same host and CPU 4, with unchanged implementations, model parameters, solvers and recording intervals. Its generator revision was c099ea659c39d37b9b3bc0d55f76b244ff20a10c; SoRoSim kernel hashes/build metadata in this report belong to that retained batch.",
+          "package_versions": "soromox_installation.revision identifies the installed Git source. Per-measurement metadata records package versions for each environment."
+        },
+        "excluded_attempts": "One complex GVS SoRoSim batch failed stability; full samples retained in report and excluded from plotted timings."
+      }
     }
   }
 }
