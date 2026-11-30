@@ -25,7 +25,7 @@ version alone cannot distinguish the historical implementations.
 
 ```bash
 uv run python paper_results/secIVc_differentiation/code/generate_derivative_benchmark.py \
-  --systems PCS --segment-counts 1 2 4 8 16 32 \
+  --systems PCS --segment-counts 1 2 4 6 8 10 12 14 16 20 24 28 32 \
   --output paper_results/secIVc_differentiation/data/cpu_derivatives.json
 ```
 
@@ -102,7 +102,9 @@ annotations are omitted. The caption also defines the encodings:
 query colors stay fixed; PCS uses solid lines/circles, GVS dashed lines/squares,
 and PlanarPCS dotted lines/triangles. The GPU panel reuses the canonical GPU plotter directly, preserving its
 shaded size envelopes, model colors, size styles, and both legends. CPU speedup is the ratio of median AD to median
-custom-mode runtime; one is parity. Lines connect measurements, not fits.
+custom-mode runtime; one is parity. Panel B uses a linear segment-count axis and a logarithmic speedup axis.
+Every measured size is marked, with sparse major ticks for readability. Lines
+connect measurements, not fits.
 
 The plotter rejects failed/incomplete grids, duplicate comparisons, nonfinite
 samples, altered speedup values, and incompatible measurement settings. Use

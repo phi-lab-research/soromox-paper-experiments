@@ -1,9 +1,9 @@
 {
   "inputs": [
     {
-      "file": "pcs_cpu_drl_hpz2_complete.json",
-      "sha256": "6b0871f1f99eabd914044ca677816a86c5d8b7ef89d370a836bbac974d71ef21",
-      "run_id": "d9fed0d7-7591-4ba8-b06e-50506fd61cf6"
+      "file": "pcs_cpu_drl_hpz2_expanded.json",
+      "sha256": "675a28cd86eaebd8e3515df70f0b0aa0c68bf75e2fa004dbe47c107b325d7edf",
+      "run_id": "3d69af98-3f02-4941-8897-dd0564452436"
     }
   ],
   "settings": {
@@ -274,6 +274,7 @@
     180,
     70
   ],
+  "derivative_xscale": "linear",
   "systems": [
     "pcs"
   ],
@@ -321,6 +322,6 @@
   },
   "metric": "median AD runtime / median custom-rule runtime",
   "custom_mode": "Analytical rules where supported, with AD fallback; not a claim of analytical support for every system",
-  "composer_sha256": "a8b9ecfa9b449611c705bb2f78fbf930431a82254d6b36b4279d3e7ae98c717f",
-  "pdf_sha256": "0f9b990ff8267222b37c6ccd47561059c6cb5536192d6944e4831aebacf8d3ff"
+  "composer_sha256": "b57de33d094a77a4e862c65a992412b22c7bed41b53fdd10c5d305569be65bed",
+  "pdf_sha256": "3ef92d7138da3e050322a194bed001e3751e683dfacfff4263ce808b779bbef1"
 }

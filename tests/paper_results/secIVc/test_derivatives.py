@@ -158,6 +158,9 @@ def test_combined_figure_preserves_gpu_bands_and_labels(tmp_path, monkeypatch):
 
     def check(fig, *args, **kwargs):
         assert len(fig.axes) == 2
+        assert fig.axes[0].get_xscale() == "log"
+        assert fig.axes[1].get_xscale() == "linear"
+        assert fig.axes[1].get_yscale() == "log"
         assert not fig.legends
         from matplotlib.legend import Legend
 

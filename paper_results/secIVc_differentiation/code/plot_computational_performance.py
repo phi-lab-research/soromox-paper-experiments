@@ -12,6 +12,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
+from matplotlib.ticker import MaxNLocator
 import numpy as np
 
 PAPER = Path(__file__).resolve().parents[2]
@@ -222,7 +223,7 @@ def compose(paths, gpu_csv, output, systems, queries, force=False):
         handlelength=1.8,
         handletextpad=0.55,
         borderaxespad=0.45,
-        labelspacing=0.3,
+        labelspacing=0.1,
     )
     if len(systems) > 1:
         ax.add_artist(query_legend)
@@ -251,10 +252,23 @@ def compose(paths, gpu_csv, output, systems, queries, force=False):
         )
     ax.axhline(1, color="#777777", ls=(0, (1, 2)), lw=0.7, zorder=0)
     sizes = sorted({r["segments"] for r in rows})
-    ax.set_xscale("log", base=2)
+    ax.set_xscale("linear")
     ax.set_yscale("log", base=2)
-    ax.set_xticks(sizes, [str(n) for n in sizes])
-    ax.set_xlim(min(sizes) / 1.2, max(sizes) * 1.2)
+    # Equal distances represent equal increases in system complexity. Keep
+    # ticks sparse while retaining markers at every measured segment count.
+    major_ticks = sorted(
+        {min(sizes), max(sizes)}
+        | {
+            int(n)
+            for n in MaxNLocator(nbins=4, integer=True).tick_values(
+                min(sizes), max(sizes)
+            )
+            if min(sizes) <= n <= max(sizes)
+        }
+    )
+    ax.set_xticks(major_ticks, [str(n) for n in major_ticks])
+    margin = max(0.5, 0.03 * (max(sizes) - min(sizes)))
+    ax.set_xlim(min(sizes) - margin, max(sizes) + margin)
     speedups = [r["speedup"] for r in rows] + [1.0]
     low, high = min(speedups) / 1.2, max(speedups) * 1.2
     ax.set_ylim(low, high)
@@ -290,6 +304,7 @@ def compose(paths, gpu_csv, output, systems, queries, force=False):
         gpu_envelope_opacity=0.035,
         gpu_envelope_meaning="Minimum and maximum throughput across tested sizes; not uncertainty",
         dimensions_mm=[180, 70],
+        derivative_xscale="linear",
         systems=systems,
         queries=queries,
         query_colors=QUERY_COLORS,
