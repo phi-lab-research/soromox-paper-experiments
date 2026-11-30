@@ -270,7 +270,8 @@ def compose(paths, gpu_csv, output, systems, queries, force=False):
     margin = max(0.5, 0.03 * (max(sizes) - min(sizes)))
     ax.set_xlim(min(sizes) - margin, max(sizes) + margin)
     speedups = [r["speedup"] for r in rows] + [1.0]
-    low, high = min(speedups) / 1.2, max(speedups) * 1.2
+    # Reserve space for the query legend above early Jacobian speedups.
+    low, high = min(speedups) / 1.2, max(speedups) * 2.2
     ax.set_ylim(low, high)
     ticks = [
         2.0**i
