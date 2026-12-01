@@ -62,13 +62,14 @@ this is recorded in new result metadata and is separate from the export fixes.
 
 ## Calibrate the PyElastica comparisons
 
-Spatial PCS and both GVS generators use calibrated damping and element counts
+All four generators use calibrated damping and element counts
 from `data/pyelastica_calibration.json`. All PyElastica generators accept
 `--num-elements` and `--damping-nu` overrides. The planar PCS defaults are
-12 elements and `damping_nu=0.048`.
+13 elements and `damping_nu=0.050020512938892724`.
 
 | Case | Elements | `damping_nu` | Full-rollout RMSE | Later-window RMSE |
 | --- | ---: | ---: | ---: | ---: |
+| Planar PCS | 13 | 0.050020512938892724 | 8.02 mm | 8.51 mm |
 | Spatial PCS | 11 | 0.05154979824443083 | 13.10 mm | 13.97 mm |
 | Complex GVS | 48 | 0.048915766310128554 | 5.02 mm | 4.34 mm |
 | Tendon-driven GVS | 96 | 0.030672356102077605 | 8.61 mm | 14.84 mm |
@@ -77,7 +78,7 @@ The reproducible search minimizes backbone position error against both
 SoRoSim and SoRoMoX, weighting both backends and all 21 points equally.
 Bounded scalar optimization searches log damping within `[0.005, 0.1]`
 for each candidate element count: 24, 48, 72, and 96 for the GVS cases;
-6, 8–14, 16, 24, 48, 72, and 96 for spatial PCS. Selection uses only the
+6, 8–14, 16, 24, 48, 72, and 96 for both PCS cases. Selection uses only the
 first 2 seconds, sampled every 5 ms. The remaining second checks temporal
 extrapolation within the same load case. Geometry, elastic properties,
 density, gravity, and the two 1 N tendon tensions stay fixed.
@@ -86,6 +87,13 @@ Halving the integration step from 0.1 ms to 0.05 ms changes the selected
 full-rollout RMSE by less than 1% in each case. The report stores every trial,
 reference archive hashes, software versions, and the generator revision for
 each case. A targeted rerun preserves the other cases and their source revisions.
+
+The new planar fit changes the earlier 12-element, damping-0.048 setting to
+13 elements and damping 0.05002. Fit-window RMSE drops from 9.07 to 7.77 mm,
+and later-window RMSE from 9.71 to 8.51 mm. These scores average the two reference
+backends. Halving the integration step changes full-rollout RMSE from 8.021 to
+8.038 mm (0.21%). The later-window score is reported without conditioning parameter
+selection on its improvement.
 
 These are effective damping settings for PyElastica's
 `AnalyticalLinearDamper(damping_constant=...)` protocol. They do not identify
@@ -101,14 +109,14 @@ To repeat the search and regenerate the calibrated archives:
 
 ```bash
 uv run --group paper-benchmarks python paper_results/secIVa_benchmarking_sequential_cpu/code/tune_pyelastica.py --force
-for case in spatial complex_gvs tendon_driven; do
+for case in planar spatial complex_gvs tendon_driven; do
   uv run --group paper-benchmarks python "paper_results/secIVa_benchmarking_sequential_cpu/code/pyelastica/simulate_${case}.py" --force
 done
 uv run python paper_results/secIVa_benchmarking_sequential_cpu/code/plot_pyelastica_calibration.py
 ```
 
-Use `--case spatial_pcs`, `--case complex_gvs`, or `--case tendon_driven_gvs`
-for a targeted search. Regenerate all three calibrated archives afterwards,
+Use `--case planar_pcs`, `--case spatial_pcs`, `--case complex_gvs`, or `--case tendon_driven_gvs`
+for a targeted search. Regenerate all four calibrated archives afterwards,
 because their metadata includes the hash of the combined report.
 
 ## Generate SoRoSim results
@@ -149,7 +157,7 @@ done
 
 ## Committed results and source provenance
 
-Seven NPZ archives were converted from PR #5 at
+Six current NPZ archives were converted from PR #5 at
 `306dcf1128867af164d83937fdc6c562bbfb742d`, without resampling times or changing
 numeric values. Source filenames and SHA-256 hashes are recorded in those
 archives. The planar and tendon-driven SoRoSim archives were regenerated
@@ -158,12 +166,13 @@ spatial points, using MATLAB R2026b and source implementations of the toolbox
 kernels. Their metadata records the generator revision, model hash, solver
 settings, and kernel implementation. The planar coordinates now have the
 six columns required by the stored model; both coordinates and positions
-come from the same new simulation. The three calibrated PyElastica archives were
+come from the same new simulation. The four calibrated PyElastica archives were
 regenerated with the calibrated settings above; their metadata records the
 calibration report hash and the actual damping and element count.
 
-All committed archives use the fields documented above, and figures
-use the tip trajectory `p_ts[:, -1, :]`. The original spreadsheets and
+All committed archives use the fields documented above, and the trajectory plots
+use the tip trajectory `p_ts[:, -1, :]`. The appendix agreement figure uses all
+21 backbone points. The original spreadsheets and
 independent tip exports remain recoverable from that Git revision.
 
 The old planar and spatial SoRoMoX tip exports differ from the corresponding
@@ -196,7 +205,7 @@ uv run --extra test --group paper-benchmarks python -m pytest -q tests/paper_res
 The four PNG plots and `outputs/rollout_comparison.gif` provide previews of
 the committed NPZ histories. The animation shows all four cases with fixed
 world axes and a fixed camera per case, using linear time interpolation for display
-at 20 frames per second. The spatial PCS and GVS comparisons use their calibrated
+at 20 frames per second. All four comparisons use their calibrated
 PyElastica results and are labeled accordingly. The additional
 `outputs/pyelastica_calibration.png` and `.pdf` show the calibrated errors in the fitting,
 later, and full time windows. Pass `--force` to replace an existing animation.
@@ -258,7 +267,11 @@ Whole-process sampled median frequencies range from 5.38 to 5.49 GHz;
 mean other-core utilization ranges from 0.93% to 14.17%.
 Every repeated trajectory is identical within its batch, and every regenerated
 trajectory differs from its committed reference by less than 0.1 mm.
-PyElastica uses 12, 11, 48, and 96 elements respectively.
+The archived timing measurements use 12, 11, 48, and 96 PyElastica elements
+respectively. The planar timing uses damping 0.048. The updated agreement figure
+and videos use the new 13-element, damping-0.05002 planar fit. The attempted timing
+refresh could not obtain the required quiet CPU interval, so the existing
+throughput measurements are retained.
 
 SoRoMoX is installed from `origin/main` revision
 `2f48237bdf963ad88da0056f469a46a7c7ba0041`, resolved November 30, 2026,
@@ -335,3 +348,86 @@ The plotting command writes `outputs/benchmark_cpu_runtime.pdf`, `.svg`, and
 LaTeX and `dvipng`. The calibration error chart and the throughput chart describe
 trajectory agreement and simulation throughput, respectively. Raw wall times
 remain in the measurement report for reproducibility.
+
+
+## Four-case appendix agreement figure
+
+`final_outputs/cpu_simulator_agreement.pdf` combines three matched-time shape
+snapshots and a full-backbone difference history for each case. The corresponding
+PNG and SVG provide previews and editable vector overlays. Colors and line styles
+identify PyElastica (teal, dashed), SoRoSim (blue, dash–dot), and SoRoMoX
+(coral, solid), in that legend order. Colors match the CPU throughput figure.
+Baseline strokes are drawn over the solid reference where backbones overlap.
+The shared RTX studio renders a translucent 30 mm radius SoRoMoX surface and a short 35 mm
+dark clamp on a neutral gray studio riser. The riser provides floor clearance
+for the deepest saved bend. These supports are display geometry. Vector backbones
+show the recorded world positions for all three methods.
+A fixed camera and physical scale are used across each case's three snapshots.
+
+The comparison uses the intersection of saved timestamps rounded to microseconds,
+without temporal or phase alignment. The instantaneous metric is the root-mean-square Euclidean
+position error (RMSE) across the 21 equally spaced reference-arc-length samples,
+relative to SoRoMoX. The three snapshots are selected using only SoRoMoX motion:
+half the time of the first prominent tip-deflection maximum, that maximum, and
+2.8 s, each snapped to a common saved timestamp. Gray vertical lines mark the 2 s
+PyElastica calibration boundary for all four cases. The JSON
+sidecar records selected times, full/early/late RMSE values, source hashes,
+camera parameters, and rendering provenance.
+
+Reproduce the geometry and compose the figure locally:
+
+```bash
+uv run python paper_results/secIVa_benchmarking_sequential_cpu/code/export_cpu_agreement_scene.py --force
+# Render each geometry archive on an RTX workstation with Newton, ovrtx, and Warp:
+for geometry in paper_results/secIVa_benchmarking_sequential_cpu/outputs/paper_snapshots/*_geometry.npz; do
+  python paper_results/secIVa_benchmarking_sequential_cpu/code/render_cpu_agreement_scene.py \
+    --geometry "$geometry" --output "${geometry%_geometry.npz}.png" --samples 128 --force
+done
+uv run python paper_results/secIVa_benchmarking_sequential_cpu/code/plot_cpu_agreement.py --force
+uv run --extra test python -m pytest -q tests/paper_results/secIVa/test_cpu_agreement.py
+```
+
+Each renderer output has a metadata sidecar. The composer checks its source,
+geometry, and shared-style hashes before using it. The checked-in snapshots allow
+recomposition without a GPU. Current snapshots use an RTX 5090 with 128 samples
+per pixel. Rendering does not rerun the dynamics.
+
+
+## Full shape videos
+
+`outputs/videos/` contains four MP4 files (`planar_pcs`, `spatial_pcs`,
+`complex_gvs`, and `tendon_driven_gvs`) and a four-case overview named
+`cpu_simulator_agreement.mp4`. They show the complete 0–3 s histories at half
+speed, using 181 frames at 30 fps. Each case uses a fixed camera fitted to its
+entire motion, the shared RTX studio, and the figure's method order, colors,
+and line styles. All methods are sampled at the same physical times by linear
+interpolation for display. The surface follows SoRoMoX, and the three backbone
+curves follow their respective stored trajectories.
+
+The short dark clamp rests on a gray riser. If the full motion requires more
+clearance than the selected snapshots, the exporter raises the display scene
+and extends only the gray riser. This does not change any recorded position
+comparison. Intermediate geometry and PNG frames are kept in `.cache/`.
+Final MP4 files use Git LFS. `videos.json` records input hashes, frame times,
+fixed cameras, rendering settings, and output hashes.
+
+```bash
+# Export locally after exporting the current snapshot geometry.
+uv run python paper_results/secIVa_benchmarking_sequential_cpu/code/animate_cpu_agreement.py export --force
+# Run on the same RTX workstation used for the static figure.
+python paper_results/secIVa_benchmarking_sequential_cpu/code/animate_cpu_agreement.py render --force
+# Compose with Matplotlib and ffmpeg on a CPU machine.
+uv run python paper_results/secIVa_benchmarking_sequential_cpu/code/animate_cpu_agreement.py compose --force
+```
+
+The export accepts `--fps`, `--speed`, and `--size`. The render accepts
+`--samples` (64 by default). Every stage accepts `--cases`, `--cache-dir`, and
+`--force`. Committed videos use 512-pixel studio frames with an 80-pixel header.
+Completed GPU frame buffers are released between frames to bound rendering memory.
+
+A scoped timing refresh can be written to a separate report with
+`benchmark_cpu.py --cases planar_pcs --backends pyelastica` plus the usual CPU,
+SoRoSim, and MEX-directory arguments. It preserves the full driver's quiet-core,
+affinity, warmup, sampling, and stability checks. Such a partial report contains
+only the requested measurement and should be reviewed before replacing a row in
+the archived combined report.

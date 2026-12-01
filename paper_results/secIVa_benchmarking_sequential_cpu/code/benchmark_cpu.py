@@ -1,4 +1,4 @@
-"""Rerun all CPU benchmarks on one idle Linux performance core."""
+"""Rerun selected CPU benchmarks on one idle Linux performance core."""
 
 import argparse
 import hashlib
@@ -266,6 +266,10 @@ def verify_soromox_installation():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cpu", type=int, required=True)
+    parser.add_argument("--cases", nargs="+", choices=CASES, default=list(CASES))
+    parser.add_argument(
+        "--backends", nargs="+", choices=BACKENDS, default=list(BACKENDS)
+    )
     parser.add_argument("--repeats", type=int, default=5)
     parser.add_argument("--duration", type=float, default=3.0)
     parser.add_argument("--save-dt", type=float, default=0.001)
@@ -318,6 +322,9 @@ def main():
         "jax_platform": "cpu",
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "source_revision": revision,
+        "code_sha256": {
+            str(p.relative_to(CODE)): digest(p) for p in sorted(CODE.rglob("*.py"))
+        },
         "simulation_duration_s": args.duration,
         "solver_dt_s": args.solver_dt,
         "save_dt_s": args.save_dt,
@@ -380,8 +387,12 @@ def main():
         )
     }
     for case, label in zip(CASES, LABELS):
+        if case not in args.cases:
+            continue
         row = {"case": case, "label": label, "measurements": {}}
         for backend in BACKENDS:
+            if backend not in args.backends:
+                continue
             target = args.raw_dir / f"{case}_{backend}.npz"
             env["NUMBA_CACHE_DIR"] = str(args.raw_dir / f"numba_{case}_{backend}")
             if backend == "sorosim":

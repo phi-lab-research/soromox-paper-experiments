@@ -16,3 +16,6 @@ paper_results/secVf_sampling_based_mpc/outputs/**/*.gif filter=lfs diff=lfs merg
 third_party/open3d/*.patch whitespace=-blank-at-eol
 # Keep the Section Vf full-sample run (every candidate rollout) out of normal Git object history.
 paper_results/secVf_sampling_based_mpc/data/square_icem_seed0.npz filter=lfs diff=lfs merge=lfs -text
+
+# Full CPU simulator agreement videos.
+paper_results/secIVa_benchmarking_sequential_cpu/outputs/videos/*.mp4 filter=lfs diff=lfs merge=lfs -text

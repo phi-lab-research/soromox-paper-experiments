@@ -18,6 +18,7 @@ def main():
     args = parser.parse_args()
     report = json.loads(args.report.read_text())
     cases = [
+        ("planar_pcs", "Planar PCS"),
         ("spatial_pcs", "Spatial PCS"),
         ("complex_gvs", "Complex GVS"),
         ("tendon_driven_gvs", "Tendon-driven GVS"),
@@ -34,7 +35,7 @@ def main():
                 1000 * report["cases"][case]["metrics"][metric] for case, _ in cases
             ]
             bars = ax.bar(
-                np.arange(3) + offset, values, width=0.23, label=label, color=color
+                np.arange(len(cases)) + offset, values, width=0.23, label=label, color=color
             )
             ax.bar_label(bars, fmt="%.2f", padding=3, fontsize=9)
         labels = []
@@ -43,7 +44,7 @@ def main():
             labels.append(
                 f"{title}\n{settings['num_elements']} elements, damping {settings['damping_nu']:.5f}"
             )
-        ax.set_xticks(np.arange(3), labels)
+        ax.set_xticks(np.arange(len(cases)), labels)
         ax.set_ylim(bottom=0, top=max(ax.get_ylim()[1], 17))
         ax.set_ylabel("Backbone position RMSE [mm]")
         ax.grid(axis="y", alpha=0.2)

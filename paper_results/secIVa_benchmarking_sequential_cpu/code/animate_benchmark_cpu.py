@@ -13,12 +13,9 @@ from plot_benchmark_cpu import CASES, DEFAULT_DATA_DIR, DEFAULT_OUTPUT_DIR
 from rollout_data import load_rollout
 from scipy.interpolate import interp1d
 
-STYLES = {
-    "SoRoSim": ("#006BA6", "-"),
-    "SoRoMoX": ("#f1552e", "--"),
-    "PyElastica": ("#7B2CBF", ":"),
-}
-TITLES = ("Planar PCS", "Spatial PCS", "Complex GVS", "Tendon-driven GVS")
+from cpu_agreement_data import LABELS, COLORS, STYLES as LINESTYLES, TITLES
+
+STYLES = dict(zip(LABELS, zip(COLORS, LINESTYLES)))
 
 
 def main():
@@ -78,7 +75,7 @@ def main():
             0.5,
             0.025,
             "Committed NPZ histories · 21 points per rod · world coordinates in metres\n"
-            "Time interpolation is for display only; PyElastica spatial PCS and GVS comparisons use calibrated settings.",
+            "Time interpolation is for display only; PyElastica uses settings calibrated over 0–2 s in each case.",
             ha="center",
             fontsize=9,
             color="#505050",

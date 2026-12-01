@@ -138,12 +138,12 @@
       "bytes": 421766
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/data/pyelastica_calibration.json": {
-      "sha256": "3e78619294ec00e972191e46a02afa8b5b4e3cc93ed7b48d5f5240663e74bce5",
-      "bytes": 50746
+      "sha256": "c594e46e39ff8b4c468b79d5e0c5d31c81f2924ba8d6852d3e61521bb1612ca6",
+      "bytes": 80184
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/data/rollouts/complex_gvs_pyelastica.npz": {
-      "sha256": "556286f4485f8b3b247e2fb2803228a8f8da718c3368fdf112c110e7f0d92e7a",
-      "bytes": 499095
+      "sha256": "b9270288a48af97ee662b3368e1e1fba23686237a6af7379916a5f922d32b79b",
+      "bytes": 499003
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/data/rollouts/complex_gvs_soromox.npz": {
       "sha256": "c36dbc10bbde26c370503af8c95be73bac9370a11a85b04c42e038a0d26602b4",
@@ -154,8 +154,8 @@
       "bytes": 12764091
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/data/rollouts/planar_pcs_pyelastica.npz": {
-      "sha256": "ab932c5503414e7ab4922292ece1305fcb2e2e6a47adfe521c968b768d4ee7e3",
-      "bytes": 474319
+      "sha256": "8f6e4a09bb1cda386bb52eb3dc468f869fec3aadaf5ec7c467626767a5b9d47b",
+      "bytes": 474227
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/data/rollouts/planar_pcs_soromox.npz": {
       "sha256": "c189d83d78d421ad4e59ff76c33314466bae6217f10244389b11a1eb929ce410",
@@ -166,8 +166,8 @@
       "bytes": 9538097
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/data/rollouts/spatial_pcs_pyelastica.npz": {
-      "sha256": "48c5e34fd6440b72624b6641baed188af6094be71fe6751a876dfab8a8c9d854",
-      "bytes": 498743
+      "sha256": "00d281a24a519f0cab1c8b93d084785de891b090bf104081422a25681c7bd989",
+      "bytes": 498689
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/data/rollouts/spatial_pcs_soromox.npz": {
       "sha256": "c945329b1f32de76b66ba97585165dbb5babc98bf2887f08802038711c72bc12",
@@ -178,8 +178,8 @@
       "bytes": 12754999
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/data/rollouts/tendon_driven_gvs_pyelastica.npz": {
-      "sha256": "a2fceb3d40c2f429a28a893a7f1ee1d43c7c7928c94739264134d3dcb75684bf",
-      "bytes": 9748521
+      "sha256": "1df9effbb72c729f66f38f04beb0d3e6647fce00426e0177166074b670c9010d",
+      "bytes": 9748323
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/data/rollouts/tendon_driven_gvs_soromox.npz": {
       "sha256": "714679d9e87f7617dd6cc0f0a4f651267ae077c9be1d469e10c11d07870fea57",
@@ -202,16 +202,16 @@
       "bytes": 54936
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/pyelastica_calibration.pdf": {
-      "sha256": "7ac04bb5e2baf8a0a23f6b9934e4035555b5da3c93599ed64f2472325c6784da",
-      "bytes": 29305
+      "sha256": "5192ccaa96e6cf473efb26e8a4a8f95aa13f1fb007d0290478abb7ca4340ba85",
+      "bytes": 29546
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/pyelastica_calibration.png": {
-      "sha256": "041d936cce42c06be99448709b357d338d2409f7f492ff5f28b39359509bccfc",
-      "bytes": 114945
+      "sha256": "1208639ee318f8ed0b466f685448849a57bc76db47b8be4b11337de69061ab22",
+      "bytes": 102672
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/rollout_comparison.gif": {
-      "sha256": "fdf047ec4174edbe9085a4edd21673bff6c370286db2abc6b8d73e4ec7834fef",
-      "bytes": 1241121
+      "sha256": "c1d23071994033abcf108f1d495ad299277a3de6b501b315bbfb85e3220e5a94",
+      "bytes": 1401696
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/rollout_complex_gvs.pdf": {
       "sha256": "e4e38ef1a949a4c9ad43384cd32780c45760a7a7e59b912d1570898028a7f316",
@@ -222,12 +222,12 @@
       "bytes": 154253
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/rollout_planar_pcs.pdf": {
-      "sha256": "9c63e62712cf431489121978ce38110801143d314a1f096d4926631c36bb7d3f",
-      "bytes": 173906
+      "sha256": "581a9348dd98c7ed6e4751dc56261e267484d8ceedc040f6bd4cf8c4c20ac82b",
+      "bytes": 173800
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/rollout_planar_pcs.png": {
-      "sha256": "4b9187c9127206ef5a7c1694069ff0c32ad0aff43909a18a70a711ac8c410801",
-      "bytes": 142219
+      "sha256": "42bb4986d205df7eaa3dedc7d6928ea579eb63c700018a48b1c3bd95679704c0",
+      "bytes": 137668
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/rollout_spatial_pcs.pdf": {
       "sha256": "3bfc494635ab58ec97ebc95f74de2ce0d35d664584f8a288ecacce6fadaece73",
@@ -936,6 +936,190 @@
     "paper_results/secVg_parallel_rl/outputs/rl_rollout_trained_64_envs.mp4": {
       "sha256": "1d221cf841ac0a1e124f94ff788006edeb4a2cfce02b697f94603ce448c874bf",
       "bytes": 5886688
+    },
+    "paper_results/final_outputs/cpu_simulator_agreement.json": {
+      "sha256": "053b80cc9e1c05ee2e02bc6a5460862429fac1f1de18147e6a67ccd1fb5f2f81",
+      "bytes": 44172
+    },
+    "paper_results/final_outputs/cpu_simulator_agreement.svg": {
+      "sha256": "1514ed97e9cc52571f064ae0f2639d4713151c03584538dfc33ff8158e8be267",
+      "bytes": 593814
+    },
+    "paper_results/final_outputs/cpu_simulator_agreement.png": {
+      "sha256": "32a59dbe6e0366cafc4c214acbea90a5f7bb0beb937e17755e0b7e0001feb419",
+      "bytes": 645055
+    },
+    "paper_results/final_outputs/cpu_simulator_agreement.pdf": {
+      "sha256": "1657db7f506f68867f6be38ae81642518df21673df8361b465647ee98a0fe36d",
+      "bytes": 386111
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/paper_snapshots/planar_pcs_2.png": {
+      "sha256": "902772827d13178d0201b9d0f7551aa7f9d87df5b5437c9627d3d65d0636dc53",
+      "bytes": 58324
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/paper_snapshots/complex_gvs_1.json": {
+      "sha256": "fd68529437a0c627322f366068b496646a3c62d77ae40391a6d604b72d2e116a",
+      "bytes": 2210
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/paper_snapshots/tendon_driven_gvs_2_geometry.npz": {
+      "sha256": "62eaecf4a4a28bf2fd286b5162a97e90dcbde8b4618b605ba300d67d7bb556f5",
+      "bytes": 58572
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/paper_snapshots/planar_pcs_1.png": {
+      "sha256": "ef0c9e3e4d459b8b85778cdca445c8c62e8f002e88dbe1f2eba28f68d1b7a386",
+      "bytes": 53040
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/paper_snapshots/tendon_driven_gvs_0.json": {
+      "sha256": "9e682761944bac795e60de52cfd7d84a5f445b9650eb9733ae4be95088cd45e1",
+      "bytes": 2229
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/paper_snapshots/spatial_pcs_2_geometry.npz": {
+      "sha256": "85857a1d9c4b2f8e409b745baf2eeceeae1597159c510ad0af22237239bc37b9",
+      "bytes": 58513
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/paper_snapshots/spatial_pcs_1.json": {
+      "sha256": "08612df07487f02c0898fb8a7dfd0bb6964078de8cc12de7baa76d2a001b0cc2",
+      "bytes": 2209
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/paper_snapshots/planar_pcs_0.png": {
+      "sha256": "b57085c93808d45fb54cd3313b494a4f070363e6d485b0cc0a28ce2a4d49f41a",
+      "bytes": 58108
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/paper_snapshots/spatial_pcs_0.json": {
+      "sha256": "f648e5f72aa4d26849600f171c4377cf1d093abf437c885154ea0fd87dfca47e",
+      "bytes": 2209
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/paper_snapshots/tendon_driven_gvs_1.json": {
+      "sha256": "c4bb7806dfeba131e6860cb0155f92dd086bed6981439bcfb3160367ab7fe67d",
+      "bytes": 2229
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/paper_snapshots/complex_gvs_0.json": {
+      "sha256": "363a1cfb69c8e2b19aaba61eacdef824e1f5b1d5d2ef8d0573057011b4619d76",
+      "bytes": 2210
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/paper_snapshots/planar_pcs_2_geometry.npz": {
+      "sha256": "38f4e3700b40c7199c373028405211df65dc136f9310d06ca05c9a2789fc8cd6",
+      "bytes": 44062
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/paper_snapshots/planar_pcs_0.json": {
+      "sha256": "ad890de3c8431df93f7623bb2d1689b18aff407bd7feaeb6b680ea7ce207d8db",
+      "bytes": 2189
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/paper_snapshots/planar_pcs_1.json": {
+      "sha256": "6814a200f9fff3d5e2cf8de06e1db034bac80ce54f68772dbf8f3aa04bd34359",
+      "bytes": 2189
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/paper_snapshots/complex_gvs_2_geometry.npz": {
+      "sha256": "470c22053cbc524e36f3ddc323a614167743a94aebf698d8ec80747b80792991",
+      "bytes": 58532
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/paper_snapshots/complex_gvs_0_geometry.npz": {
+      "sha256": "9bbe31fd423ffdb12ee9c545283fb37a7c2b0a7d18651862b99bc2b1291fb2ee",
+      "bytes": 58518
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/paper_snapshots/tendon_driven_gvs_2.png": {
+      "sha256": "39dcfecbc89d016056e4f213340a7ecf252aa1a9822807d9e26262cdf17311ef",
+      "bytes": 64416
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/paper_snapshots/planar_pcs_2.json": {
+      "sha256": "7a207a23c52020dbd6f2e9fc65e7b812d991bfb9acb2df3cdbeb712eea2b2c4b",
+      "bytes": 2187
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/paper_snapshots/tendon_driven_gvs_1.png": {
+      "sha256": "899c88db81736e3e398d20c6b8df1f0203abec1693d2d0da902434ff60b6d471",
+      "bytes": 61606
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/paper_snapshots/tendon_driven_gvs_0.png": {
+      "sha256": "7dc12436757e48f0550e0338e2f58ddf8accd5ed617f56e8d63af5a1dc2f5a85",
+      "bytes": 63546
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/paper_snapshots/complex_gvs_1_geometry.npz": {
+      "sha256": "6eb610811edb6af8886320b7f18c18b7c32d5d7c46fc266cc05baf3bb2733cb5",
+      "bytes": 58453
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/paper_snapshots/spatial_pcs_0.png": {
+      "sha256": "f08c1034edfaeb8b9a2b501dea3c67d348adbaa110e58d6a0d7f2181ddf2b825",
+      "bytes": 67404
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/paper_snapshots/tendon_driven_gvs_1_geometry.npz": {
+      "sha256": "ba6e24b2a3e1dd8f100ebf19537a50fc7b02f564747a51c7c7d1806b140b1d84",
+      "bytes": 58465
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/paper_snapshots/spatial_pcs_1.png": {
+      "sha256": "a600831589a2d6b674356a938717bc64d3fcb3f7533c3e9b5bd0213f6fb213d3",
+      "bytes": 65078
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/paper_snapshots/spatial_pcs_1_geometry.npz": {
+      "sha256": "487f7e0217c436aaf439ac446000e17fe73101d722d9a576cc71c30df8e98178",
+      "bytes": 58515
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/paper_snapshots/tendon_driven_gvs_2.json": {
+      "sha256": "19cf5179c6aacaf0dc32260e42cc0b98ef55aba4ae6bacb6d412d9d2d9cc1e51",
+      "bytes": 2229
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/paper_snapshots/planar_pcs_0_geometry.npz": {
+      "sha256": "36a4af6df588ee32f2b003cd8c5ffca36f27db53cde9c08d3343e995ce2c54ac",
+      "bytes": 44029
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/paper_snapshots/spatial_pcs_2.png": {
+      "sha256": "8c4e7afdf02e5ea23301717f4c3160337c783fe6cf7bc6511d2fb1c90e694af6",
+      "bytes": 64964
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/paper_snapshots/spatial_pcs_2.json": {
+      "sha256": "24d5df54cfa49307def58bc0241e3aef7fd420c6e5d63911cd3cf452a30d13be",
+      "bytes": 2207
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/paper_snapshots/tendon_driven_gvs_0_geometry.npz": {
+      "sha256": "1cadfd236ded1a1cb5a3d70f783cd8a0e6e968645a772c81fb35a8a9d9bc5b0e",
+      "bytes": 58768
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/paper_snapshots/complex_gvs_2.png": {
+      "sha256": "b2556477e02b9a2780f0be3c41670b82a1b9acc7f96c609c33e499e21844d822",
+      "bytes": 67924
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/paper_snapshots/complex_gvs_0.png": {
+      "sha256": "89efd941be02672c110f823307bc53b741e7f4304b76ecfa7f81a073be00b379",
+      "bytes": 68919
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/paper_snapshots/planar_pcs_1_geometry.npz": {
+      "sha256": "2833cb40479cd49997a2c86956c533f16bee7751cdc34b1bcac3158c9eb7faa9",
+      "bytes": 44289
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/paper_snapshots/complex_gvs_2.json": {
+      "sha256": "514bbd44a65bd67e67f17e7a81b11a4f39f08b469f63d13062dd91f550c2165a",
+      "bytes": 2208
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/paper_snapshots/complex_gvs_1.png": {
+      "sha256": "f985db17bdd8631ff13fdaee5a677f202c7a642e0103e7ca40e2879a8670c144",
+      "bytes": 66243
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/paper_snapshots/spatial_pcs_0_geometry.npz": {
+      "sha256": "1c218a7a10cda3babc03f5e0794b9fa976168e027185c0d697a781b3a80b79a2",
+      "bytes": 58531
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/videos/cpu_simulator_agreement.mp4": {
+      "sha256": "b350a68dfe62a3884d8f8b9208ea213cc011052efd8818cc2dce89d36b5c6cfc",
+      "bytes": 1240179
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/videos/complex_gvs.mp4": {
+      "sha256": "873d06ed0b2a67e0c6dbbe31d740cec31cac7825b8149992ed0929924ccc2594",
+      "bytes": 366416
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/videos/tendon_driven_gvs.mp4": {
+      "sha256": "aa950bb8a8621de05fa784bf3dc8b9f476a2a60216bf7a9d96b62f1898ed5ca7",
+      "bytes": 222163
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/videos/planar_pcs.mp4": {
+      "sha256": "5d54d7942635e60cf3b8be913f069512dde66129b395a9d32725cc2dec06e33d",
+      "bytes": 312718
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/videos/spatial_pcs.mp4": {
+      "sha256": "001de9c219f24e5790a95a558cbb93a8f54f02d3abe482f431a84c5d7e3b1b3b",
+      "bytes": 366978
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/videos/videos.json": {
+      "sha256": "42ef7f96b9b575b05da23eb07d4f0f9810a573619458254c655447c12c63ffa1",
+      "bytes": 31917
     }
   },
   "artifact_updates": {
