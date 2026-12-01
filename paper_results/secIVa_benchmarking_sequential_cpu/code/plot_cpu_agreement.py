@@ -68,7 +68,7 @@ def compose(data_dir, snapshots, output, force=False):
             "savefig.bbox": None,
         }
     )
-    width, height = 180.0, 146.0
+    width, height = 180.0, 148.0
     fig = plt.figure(figsize=(width / 25.4, height / 25.4))
 
     def axes(x, y, w, h):

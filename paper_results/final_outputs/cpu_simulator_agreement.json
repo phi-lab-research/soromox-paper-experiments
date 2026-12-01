@@ -1,7 +1,7 @@
 {
   "dimensions_mm": [
     180.0,
-    146.0
+    148.0
   ],
   "method_styles": [
     {
@@ -1255,7 +1255,7 @@
     "complex_gvs",
     "tendon_driven_gvs"
   ],
-  "composer_sha256": "f1bdc80983bae2c6a21ca4f4b3021aa7764154afc088749529989a30a5c20a43",
+  "composer_sha256": "15eb0acd20b4f656e2c052dd1a01945c7445e5124d2f5edab6596c9c415d42d1",
   "data_code_sha256": "e2dd32a854da06ff3014f15748a75bddfb411fb4b5913cbe3d5bfb4538846d9e",
-  "pdf_sha256": "1657db7f506f68867f6be38ae81642518df21673df8361b465647ee98a0fe36d"
+  "pdf_sha256": "59a82ac4ca47b4bedbbe67fcc60b673ddf6040e24b3bbdc277cfcb3323d08b7d"
 }
