@@ -202,16 +202,12 @@
       "bytes": 54936
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/pyelastica_calibration.pdf": {
-      "sha256": "5192ccaa96e6cf473efb26e8a4a8f95aa13f1fb007d0290478abb7ca4340ba85",
-      "bytes": 29546
+      "sha256": "f0426abda4da523540ab1a3bf767aa7e8acebe0c100c75177ab881c236f21825",
+      "bytes": 10849
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/pyelastica_calibration.png": {
-      "sha256": "1208639ee318f8ed0b466f685448849a57bc76db47b8be4b11337de69061ab22",
-      "bytes": 102672
-    },
-    "paper_results/secIVa_benchmarking_sequential_cpu/outputs/rollout_comparison.gif": {
-      "sha256": "c1d23071994033abcf108f1d495ad299277a3de6b501b315bbfb85e3220e5a94",
-      "bytes": 1401696
+      "sha256": "989c96a7caec63d409d205bf540fe93873170cb3beeb00fc91ff9023c13cde69",
+      "bytes": 49181
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/rollout_complex_gvs.pdf": {
       "sha256": "e4e38ef1a949a4c9ad43384cd32780c45760a7a7e59b912d1570898028a7f316",
@@ -1118,8 +1114,8 @@
       "bytes": 366978
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/videos/videos.json": {
-      "sha256": "42ef7f96b9b575b05da23eb07d4f0f9810a573619458254c655447c12c63ffa1",
-      "bytes": 31917
+      "sha256": "eacc1b88a515e1da90254385e241bd5d84d4b5b706f646c0b8b91510ac03bdac",
+      "bytes": 32797
     }
   },
   "artifact_updates": {

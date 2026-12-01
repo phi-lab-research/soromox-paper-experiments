@@ -1,7 +1,7 @@
-"""Export, RTX-render, and encode the CPU figure's full 0–3 s shape histories.
+"""Export and encode the CPU figure's full 0–3 s shape histories.
 
 Run the export and compose stages on a CPU machine. Render requires the same
-Newton/ovrtx installation as render_cpu_agreement_scene.py. Intermediate frames
+Newton/ovrtx installation as render_cpu_agreement_scene.py and runs through render_cpu_agreement_video.py. Intermediate frames
 live in .cache; only the final MP4 files and provenance JSON belong in the repo.
 """
 
@@ -14,6 +14,12 @@ import shutil
 import subprocess
 import sys
 
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.animation import FFMpegWriter
+from matplotlib.lines import Line2D
 import numpy as np
 
 from cpu_agreement_data import (
@@ -30,6 +36,9 @@ from cpu_agreement_data import (
 )
 from export_cpu_agreement_scene import tube, fit_camera
 from plot_cpu_agreement import project
+
+sys.path.insert(0, str(PAPER))
+from paper_style import PAPER_STYLE_PATH
 
 CACHE = PAPER.parent / ".cache/cpu_agreement_videos"
 OUTPUT = CASE / "outputs/videos"
@@ -119,220 +128,171 @@ def export(args):
         print(path, flush=True)
 
 
-def render(args):
-    # Keep graphics dependencies optional for export, composition, and tests.
-    import newton
-    import warp as wp
-
-    sys.path.insert(0, str(PAPER))
-    from paper_render_style import PAPER_STUDIO, rgb
-    from paper_rtx_studio import PaperViewerRTX, look_at
-
-    for case in args.cases:
-        path = args.cache_dir / f"{case}_sequence.npz"
-        frames = args.cache_dir / f"{case}_frames"
-        if frames.exists() and not args.force:
-            raise FileExistsError(f"{frames} exists; pass --force")
-        frames.mkdir(parents=True, exist_ok=True)
-        with np.load(path) as data:
-            meta = json.loads(str(data["metadata"]))
-            viewer = PaperViewerRTX(
-                width=meta["width"],
-                height=meta["height"],
-                headless=True,
-                fps=meta["fps"],
-                samples_per_pixel=args.samples,
-            )
-            model = newton.ModelBuilder().finalize(device="cuda")
-            viewer.set_model(model)
-            look_at(viewer, meta["camera_eye"], meta["camera_target"])
-            viewer.shadow_excluded_mesh_names = ("robot",)
-            try:
-                for frame, time in enumerate(meta["times_s"]):
-                    viewer.begin_frame(time)
-                    for name in meta["mesh_names"]:
-                        if frame and name != "robot":
-                            continue
-                        points = (
-                            data["robot_points_ts"][frame]
-                            if name == "robot"
-                            else data[name + "_points"]
-                        )
-                        normals = (
-                            data["robot_normals_ts"][frame]
-                            if name == "robot"
-                            else data[name + "_normals"]
-                        )
-                        viewer.log_mesh(
-                            name,
-                            wp.array(points, dtype=wp.vec3),
-                            wp.array(data[name + "_indices"].flatten(), dtype=wp.int32),
-                            normals=wp.array(normals, dtype=wp.vec3),
-                            color=rgb(meta["mesh_colors"][name], linear=True),
-                            roughness=PAPER_STUDIO.robot_roughness,
-                            metallic=0.0,
-                            opacity=meta["mesh_opacity"].get(name, 1.0),
-                        )
-                    # All meshes remain visible throughout this sequence. Newer
-                    # ovstage token handles are incompatible with Newton's
-                    # redundant per-frame visibility write, so leave that static
-                    # attribute untouched while updating points and normals.
-                    if frame and hasattr(viewer, "_pending_mesh_visibility"):
-                        viewer._pending_mesh_visibility.clear()
-                    viewer.log_state(model.state())
-                    viewer.end_frame()
-                    viewer.save_screenshot(str(frames / f"{frame:05d}.png"))
-                    # The pixels are now on disk. Release GPU render products
-                    # before the next path-traced frame allocates its buffers.
-                    viewer._render_products = {}
-                    if frame % 30 == 0:
-                        print(
-                            f"{case}: frame {frame + 1}/{len(meta['times_s'])}",
-                            flush=True,
-                        )
-            finally:
-                viewer.close()
-        (frames / "render.json").write_text(
-            json.dumps(
-                dict(
-                    geometry_sha256=sha256(path),
-                    frames=len(meta["times_s"]),
-                    samples_per_pixel=args.samples,
-                    renderer_sha256=sha256(__file__),
-                    studio=PAPER_STUDIO.manifest(),
-                    studio_renderer_sha256=sha256(PAPER / "paper_rtx_studio.py"),
-                ),
-                indent=2,
-            )
-            + "\n"
+def compose_case(args, case):
+    output = args.output_dir / f"{case}.mp4"
+    if output.exists() and not args.force:
+        raise FileExistsError(f"{output} exists; pass --force")
+    path = args.cache_dir / f"{case}_sequence.npz"
+    frames = args.cache_dir / f"{case}_frames"
+    render_meta = json.loads((frames / "render.json").read_text())
+    if render_meta["geometry_sha256"] != sha256(path):
+        raise ValueError("Render geometry is stale")
+    c = load_comparison(args.data_dir, case)
+    with np.load(path) as data:
+        meta = json.loads(str(data["metadata"]))
+        if meta["source_sha256"] != c["source_sha256"]:
+            raise ValueError("Video source data are stale")
+        if render_meta["frames"] != len(meta["times_s"]):
+            raise ValueError("Incomplete rendered history")
+        size = meta["width"]
+        fig = plt.figure(figsize=(size / 100, (size + 80) / 100), dpi=100)
+        ax = fig.add_axes([0, 0, 1, size / (size + 80)])
+        img = ax.imshow(plt.imread(frames / "00000.png"))
+        ax.set(xlim=(0, size), ylim=(size, 0))
+        ax.set_axis_off()
+        fig.text(0.03, 0.97, TITLES[CASES.index(case)], va="top", fontsize=13)
+        stamp = fig.text(0.97, 0.97, "", va="top", ha="right", fontsize=12)
+        fig.legend(
+            [
+                Line2D([], [], color=color, ls=style, lw=1.8)
+                for color, style in zip(COLORS, STYLES)
+            ],
+            LABELS,
+            loc="upper center",
+            bbox_to_anchor=(0.5, 0.935),
+            ncol=3,
+            frameon=False,
         )
+        lines = {}
+        for b, color, style in reversed(list(zip(BACKENDS, COLORS, STYLES))):
+            (lines[b],) = ax.plot([], [], color=color, ls=style, lw=1.8)
+        writer = FFMpegWriter(
+            fps=meta["fps"],
+            codec="libx264",
+            extra_args=[
+                "-crf",
+                "18",
+                "-pix_fmt",
+                "yuv420p",
+                "-movflags",
+                "+faststart",
+            ],
+        )
+        try:
+            with writer.saving(fig, str(output.with_suffix(".partial.mp4")), dpi=100):
+                for i, time in enumerate(meta["times_s"]):
+                    img.set_data(plt.imread(frames / f"{i:05d}.png"))
+                    stamp.set_text(f"t = {time:.2f} s")
+                    for b in BACKENDS:
+                        xy = project(data[b + "_backbones"][i], meta)
+                        lines[b].set_data(xy[:, 0], xy[:, 1])
+                    writer.grab_frame()
+        finally:
+            plt.close(fig)
+    output.with_suffix(".partial.mp4").replace(output)
+    return dict(
+        file=output.name,
+        sha256=sha256(output),
+        geometry_sha256=sha256(path),
+        metadata=meta,
+        rendering=render_meta,
+        composer_sha256=sha256(__file__),
+    )
+
+
+def compose_overview(output_dir, records):
+    output = output_dir / "cpu_simulator_agreement.mp4"
+    command = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y"]
+    for case in CASES:
+        command += ["-i", str(output_dir / f"{case}.mp4")]
+    command += [
+        "-filter_complex",
+        "[0:v][1:v][2:v][3:v]xstack=inputs=4:layout=0_0|w0_0|0_h0|w0_h0[v]",
+        "-map",
+        "[v]",
+        "-c:v",
+        "libx264",
+        "-crf",
+        "18",
+        "-pix_fmt",
+        "yuv420p",
+        "-movflags",
+        "+faststart",
+        str(output.with_suffix(".partial.mp4")),
+    ]
+    subprocess.run(command, check=True)
+    output.with_suffix(".partial.mp4").replace(output)
+    return dict(
+        file=output.name,
+        sha256=sha256(output),
+        composer_sha256=sha256(__file__),
+        components={r["file"]: r["sha256"] for r in records},
+    )
 
 
 def compose(args):
-    import matplotlib.pyplot as plt
-    from matplotlib.animation import FFMpegWriter
-    from matplotlib.lines import Line2D
-
-    sys.path.insert(0, str(PAPER))
-    from paper_style import PAPER_STYLE_PATH
-
     if not shutil.which("ffmpeg"):
         raise RuntimeError("ffmpeg is required to encode MP4 videos")
     args.output_dir.mkdir(parents=True, exist_ok=True)
     plt.style.use(PAPER_STYLE_PATH)
     plt.rcParams.update({"text.usetex": False, "font.size": 10, "savefig.bbox": None})
-    records = []
+    manifest_path = args.output_dir / "videos.json"
+    previous = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
+    records = {r["file"]: dict(r) for r in previous.get("videos", [])}
+    selected = {f"{case}.mp4" for case in args.cases}
+    overview_name = "cpu_simulator_agreement.mp4"
+    for name, record in records.items():
+        if name not in selected and name != overview_name:
+            path = args.output_dir / name
+            if not path.is_file() or sha256(path) != record["sha256"]:
+                raise ValueError(f"Untouched video differs from its provenance: {name}")
+        # Retain the composer revision of clips generated by the original script.
+        record.setdefault("composer_sha256", previous.get("composer_sha256"))
+    for name in selected:
+        if (args.output_dir / name).exists() and not args.force:
+            raise FileExistsError(f"{name} exists; pass --force")
+
+    def save_manifest():
+        path = manifest_path.with_suffix(".tmp")
+        path.write_text(
+            json.dumps(
+                dict(
+                    composer_sha256=sha256(__file__),
+                    videos=list(records.values()),
+                    method_order=list(LABELS),
+                ),
+                indent=2,
+            )
+            + "\n"
+        )
+        path.replace(manifest_path)
+
+    # Invalidate before changing a component so a failed encoding cannot leave a
+    # stale overview advertised alongside the updated case videos.
+    records.pop(overview_name, None)
+    (args.output_dir / overview_name).unlink(missing_ok=True)
+    save_manifest()
     for case in args.cases:
-        output = args.output_dir / f"{case}.mp4"
-        if output.exists() and not args.force:
-            raise FileExistsError(f"{output} exists; pass --force")
-        path = args.cache_dir / f"{case}_sequence.npz"
-        frames = args.cache_dir / f"{case}_frames"
-        render_meta = json.loads((frames / "render.json").read_text())
-        if render_meta["geometry_sha256"] != sha256(path):
-            raise ValueError("Render geometry is stale")
-        c = load_comparison(args.data_dir, case)
-        with np.load(path) as data:
-            meta = json.loads(str(data["metadata"]))
-            if meta["source_sha256"] != c["source_sha256"]:
-                raise ValueError("Video source data are stale")
-            if render_meta["frames"] != len(meta["times_s"]):
-                raise ValueError("Incomplete rendered history")
-            size = meta["width"]
-            fig = plt.figure(figsize=(size / 100, (size + 80) / 100), dpi=100)
-            ax = fig.add_axes([0, 0, 1, size / (size + 80)])
-            img = ax.imshow(plt.imread(frames / "00000.png"))
-            ax.set(xlim=(0, size), ylim=(size, 0))
-            ax.set_axis_off()
-            fig.text(0.03, 0.97, TITLES[CASES.index(case)], va="top", fontsize=13)
-            stamp = fig.text(0.97, 0.97, "", va="top", ha="right", fontsize=12)
-            fig.legend(
-                [
-                    Line2D([], [], color=color, ls=style, lw=1.8)
-                    for color, style in zip(COLORS, STYLES)
-                ],
-                LABELS,
-                loc="upper center",
-                bbox_to_anchor=(0.5, 0.935),
-                ncol=3,
-                frameon=False,
-            )
-            lines = {}
-            for b, color, style in reversed(list(zip(BACKENDS, COLORS, STYLES))):
-                (lines[b],) = ax.plot([], [], color=color, ls=style, lw=1.8)
-            writer = FFMpegWriter(
-                fps=meta["fps"],
-                codec="libx264",
-                extra_args=[
-                    "-crf",
-                    "18",
-                    "-pix_fmt",
-                    "yuv420p",
-                    "-movflags",
-                    "+faststart",
-                ],
-            )
-            try:
-                with writer.saving(fig, str(output), dpi=100):
-                    for i, time in enumerate(meta["times_s"]):
-                        img.set_data(plt.imread(frames / f"{i:05d}.png"))
-                        stamp.set_text(f"t = {time:.2f} s")
-                        for b in BACKENDS:
-                            xy = project(data[b + "_backbones"][i], meta)
-                            lines[b].set_data(xy[:, 0], xy[:, 1])
-                        writer.grab_frame()
-            finally:
-                plt.close(fig)
-        records.append(
-            dict(
-                file=output.name,
-                sha256=sha256(output),
-                geometry_sha256=sha256(path),
-                metadata=meta,
-                rendering=render_meta,
-            )
-        )
-        print(output, flush=True)
-    if tuple(args.cases) == CASES:
-        output = args.output_dir / "cpu_simulator_agreement.mp4"
-        if output.exists() and not args.force:
-            raise FileExistsError(f"{output} exists; pass --force")
-        command = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y"]
-        for case in CASES:
-            command += ["-i", str(args.output_dir / f"{case}.mp4")]
-        command += [
-            "-filter_complex",
-            "[0:v][1:v][2:v][3:v]xstack=inputs=4:layout=0_0|w0_0|0_h0|w0_h0[v]",
-            "-map",
-            "[v]",
-            "-c:v",
-            "libx264",
-            "-crf",
-            "18",
-            "-pix_fmt",
-            "yuv420p",
-            "-movflags",
-            "+faststart",
-            str(output),
-        ]
-        subprocess.run(command, check=True)
-        records.append(dict(file=output.name, sha256=sha256(output)))
-    (args.output_dir / "videos.json").write_text(
-        json.dumps(
-            dict(
-                composer_sha256=sha256(__file__),
-                videos=records,
-                method_order=list(LABELS),
-            ),
-            indent=2,
-        )
-        + "\n"
-    )
+        record = compose_case(args, case)
+        records[record["file"]] = record
+        save_manifest()
+        print(args.output_dir / record["file"], flush=True)
+    components = [records.get(f"{case}.mp4") for case in CASES]
+    if all(components):
+        keys = ("fps", "times_s", "width", "height")
+        reference = components[0]["metadata"]
+        if all(
+            all(r["metadata"][key] == reference[key] for key in keys)
+            for r in components
+        ):
+            record = compose_overview(args.output_dir, components)
+            records[record["file"]] = record
+            save_manifest()
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("stage", choices=("export", "render", "compose"))
+    p.add_argument("stage", choices=("export", "compose"))
     p.add_argument("--data-dir", type=Path, default=CASE / "data/rollouts")
     p.add_argument(
         "--snapshot-dir", type=Path, default=CASE / "outputs/paper_snapshots"
@@ -345,12 +305,11 @@ def main():
         "--speed", type=float, default=0.5, help="simulation seconds per video second"
     )
     p.add_argument("--size", type=int, default=512)
-    p.add_argument("--samples", type=int, default=64)
     p.add_argument("--force", action="store_true")
     args = p.parse_args()
     if args.size < 128 or args.size % 2:
         p.error("size must be even and at least 128")
-    {"export": export, "render": render, "compose": compose}[args.stage](args)
+    {"export": export, "compose": compose}[args.stage](args)
 
 
 if __name__ == "__main__":

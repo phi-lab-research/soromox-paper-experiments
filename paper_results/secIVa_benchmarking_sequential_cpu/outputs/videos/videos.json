@@ -1,5 +1,5 @@
 {
-  "composer_sha256": "a6ac25ad0dca8a994160252968e65ecd01d210471598996875dfe973e4fa014a",
+  "composer_sha256": "5d7f323fa06c06d9c67d73491056094c134ed10dd856f01ac16fd104d3586460",
   "videos": [
     {
       "file": "planar_pcs.mp4",
@@ -281,7 +281,8 @@
           "rtx_backdrop_emission": 0.08
         },
         "studio_renderer_sha256": "0a2d604c79d476e65612163bb275921822272346a588a5abb9a66e63813fe296"
-      }
+      },
+      "composer_sha256": "5d7f323fa06c06d9c67d73491056094c134ed10dd856f01ac16fd104d3586460"
     },
     {
       "file": "spatial_pcs.mp4",
@@ -563,7 +564,8 @@
           "rtx_backdrop_emission": 0.08
         },
         "studio_renderer_sha256": "0a2d604c79d476e65612163bb275921822272346a588a5abb9a66e63813fe296"
-      }
+      },
+      "composer_sha256": "a6ac25ad0dca8a994160252968e65ecd01d210471598996875dfe973e4fa014a"
     },
     {
       "file": "complex_gvs.mp4",
@@ -845,7 +847,8 @@
           "rtx_backdrop_emission": 0.08
         },
         "studio_renderer_sha256": "0a2d604c79d476e65612163bb275921822272346a588a5abb9a66e63813fe296"
-      }
+      },
+      "composer_sha256": "a6ac25ad0dca8a994160252968e65ecd01d210471598996875dfe973e4fa014a"
     },
     {
       "file": "tendon_driven_gvs.mp4",
@@ -1127,11 +1130,19 @@
           "rtx_backdrop_emission": 0.08
         },
         "studio_renderer_sha256": "0a2d604c79d476e65612163bb275921822272346a588a5abb9a66e63813fe296"
-      }
+      },
+      "composer_sha256": "a6ac25ad0dca8a994160252968e65ecd01d210471598996875dfe973e4fa014a"
     },
     {
       "file": "cpu_simulator_agreement.mp4",
-      "sha256": "b350a68dfe62a3884d8f8b9208ea213cc011052efd8818cc2dce89d36b5c6cfc"
+      "sha256": "b350a68dfe62a3884d8f8b9208ea213cc011052efd8818cc2dce89d36b5c6cfc",
+      "composer_sha256": "5d7f323fa06c06d9c67d73491056094c134ed10dd856f01ac16fd104d3586460",
+      "components": {
+        "planar_pcs.mp4": "5d54d7942635e60cf3b8be913f069512dde66129b395a9d32725cc2dec06e33d",
+        "spatial_pcs.mp4": "001de9c219f24e5790a95a558cbb93a8f54f02d3abe482f431a84c5d7e3b1b3b",
+        "complex_gvs.mp4": "873d06ed0b2a67e0c6dbbe31d740cec31cac7825b8149992ed0929924ccc2594",
+        "tendon_driven_gvs.mp4": "aa950bb8a8621de05fa784bf3dc8b9f476a2a60216bf7a9d96b62f1898ed5ca7"
+      }
     }
   ],
   "method_order": [

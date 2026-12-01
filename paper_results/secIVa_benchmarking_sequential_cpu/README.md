@@ -198,17 +198,14 @@ MAT-to-NPZ step above for MATLAB.
 ```bash
 uv run python paper_results/secIVa_benchmarking_sequential_cpu/code/plot_benchmark_cpu.py
 uv run python paper_results/secIVa_benchmarking_sequential_cpu/code/plot_benchmark_cpu.py --format png
-uv run python paper_results/secIVa_benchmarking_sequential_cpu/code/animate_benchmark_cpu.py
 uv run --extra test --group paper-benchmarks python -m pytest -q tests/paper_results/secIVa
 ```
 
-The four PNG plots and `outputs/rollout_comparison.gif` provide previews of
-the committed NPZ histories. The animation shows all four cases with fixed
-world axes and a fixed camera per case, using linear time interpolation for display
-at 20 frames per second. All four comparisons use their calibrated
-PyElastica results and are labeled accordingly. The additional
-`outputs/pyelastica_calibration.png` and `.pdf` show the calibrated errors in the fitting,
-later, and full time windows. Pass `--force` to replace an existing animation.
+The four PNG plots provide previews of the committed NPZ histories.
+`outputs/pyelastica_calibration.png` and `.pdf` show the calibrated errors in
+0–2 s, 2–3 s, and 0–3 s. These are RMS Euclidean position errors
+with equal weights for SoRoSim, SoRoMoX, and all 21 backbone points. Parameters
+are fitted using only 0–2 s. The full-motion videos are described below.
 
 Plotting reads the NPZ files directly. Use `--data-dir` and `--output-dir` for
 new simulations. Results validate array dimensions, finite values, and strictly
@@ -415,7 +412,7 @@ fixed cameras, rendering settings, and output hashes.
 # Export locally after exporting the current snapshot geometry.
 uv run python paper_results/secIVa_benchmarking_sequential_cpu/code/animate_cpu_agreement.py export --force
 # Run on the same RTX workstation used for the static figure.
-python paper_results/secIVa_benchmarking_sequential_cpu/code/animate_cpu_agreement.py render --force
+python paper_results/secIVa_benchmarking_sequential_cpu/code/render_cpu_agreement_video.py --force
 # Compose with Matplotlib and ffmpeg on a CPU machine.
 uv run python paper_results/secIVa_benchmarking_sequential_cpu/code/animate_cpu_agreement.py compose --force
 ```
@@ -423,6 +420,9 @@ uv run python paper_results/secIVa_benchmarking_sequential_cpu/code/animate_cpu_
 The export accepts `--fps`, `--speed`, and `--size`. The render accepts
 `--samples` (64 by default). Every stage accepts `--cases`, `--cache-dir`, and
 `--force`. Committed videos use 512-pixel studio frames with an 80-pixel header.
+Scoped composition preserves the other case records and rebuilds the overview
+when all four clips have matching frame times, frame rates, and dimensions.
+Otherwise, it removes the overview until compatible clips are available.
 Completed GPU frame buffers are released between frames to bound rendering memory.
 
 A scoped timing refresh can be written to a separate report with
