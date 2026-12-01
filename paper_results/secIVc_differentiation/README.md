@@ -7,8 +7,8 @@ CPU derivative speedup versus segment count. No figure is copied to Overleaf.
 ## Setup
 
 Use a SoRoMoX checkout containing the derivative support from merged PR #261.
-The current workstation figure uses PR #264 at
-`70ddbde6d01c4868f73e8b4fe9f4c3d738e4a8b6`, which uses contracted CPU state
+The current workstation figure uses merged PR #264 at
+`48903ad85c25dede3ff9a94dcd51a9bfa7a04d5e`, which uses contracted CPU state
 derivatives at every size. See [the run notes](RESULTS_drl_hpz2.md) for the pinned
 source, results, and reproduction commands. The experiments project's
 published `soromox==0.6.0` dependency alone does not identify that implementation.
