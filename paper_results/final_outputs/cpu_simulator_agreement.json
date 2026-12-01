@@ -1,0 +1,1261 @@
+{
+  "dimensions_mm": [
+    180.0,
+    148.0
+  ],
+  "method_styles": [
+    {
+      "backend": "pyelastica",
+      "label": "PyElastica",
+      "color": "#2a9d8f",
+      "linestyle": "--"
+    },
+    {
+      "backend": "sorosim",
+      "label": "SoRoSim",
+      "color": "#006BA6",
+      "linestyle": "-."
+    },
+    {
+      "backend": "soromox",
+      "label": "SoRoMoX",
+      "color": "#f1552e",
+      "linestyle": "-"
+    }
+  ],
+  "cases": [
+    {
+      "case": "planar_pcs",
+      "source_sha256": {
+        "planar_pcs_pyelastica.npz": "8f6e4a09bb1cda386bb52eb3dc468f869fec3aadaf5ec7c467626767a5b9d47b",
+        "planar_pcs_sorosim.npz": "fde04898b01f9592c9780e081b519d22668262d516c0f5321ad145ffbf245157",
+        "planar_pcs_soromox.npz": "c189d83d78d421ad4e59ff76c33314466bae6217f10244389b11a1eb929ce410"
+      },
+      "snapshot_times_s": [
+        0.242,
+        0.486,
+        2.8
+      ],
+      "sample_count": 1501,
+      "sample_interval_s": 0.0020000000000000018,
+      "metrics": {
+        "pyelastica": {
+          "full_rmse_mm": 8.039704716801678,
+          "early_window_rmse_mm": 7.747343042639093,
+          "late_window_rmse_mm": 8.595181115884575
+        },
+        "sorosim": {
+          "full_rmse_mm": 1.4945948825791033,
+          "early_window_rmse_mm": 1.3096358604073415,
+          "late_window_rmse_mm": 1.8089186689615175
+        }
+      },
+      "snapshots": [
+        {
+          "file": "planar_pcs_0.png",
+          "image_sha256": "b57085c93808d45fb54cd3313b494a4f070363e6d485b0cc0a28ce2a4d49f41a",
+          "metadata": {
+            "case": "planar_pcs",
+            "snapshot": 0,
+            "time_s": 0.242,
+            "width": 500,
+            "height": 500,
+            "camera_eye": [
+              -0.21631528857928609,
+              -0.8631139033885769,
+              0.4543966308068418
+            ],
+            "camera_target": [
+              -0.21631528857928609,
+              0.0,
+              0.2645115720613549
+            ],
+            "vertical_fov_degrees": 45.0,
+            "display_translation": [
+              0.0,
+              0.0,
+              0.05
+            ],
+            "mesh_names": [
+              "robot",
+              "mount",
+              "support"
+            ],
+            "floor_height_m": -0.05,
+            "mount_height_m": 0.035,
+            "support_height_m": 0.065,
+            "mesh_colors": {
+              "robot": "#F1552E",
+              "mount": "#33363B",
+              "support": "#C9CDD2"
+            },
+            "mesh_opacity": {
+              "robot": 0.35
+            },
+            "source_sha256": {
+              "planar_pcs_pyelastica.npz": "8f6e4a09bb1cda386bb52eb3dc468f869fec3aadaf5ec7c467626767a5b9d47b",
+              "planar_pcs_sorosim.npz": "fde04898b01f9592c9780e081b519d22668262d516c0f5321ad145ffbf245157",
+              "planar_pcs_soromox.npz": "c189d83d78d421ad4e59ff76c33314466bae6217f10244389b11a1eb929ce410"
+            },
+            "exporter_sha256": "49ce4c39140b7d79b8d65068b1225a4e84ff78605eed649aaf0044da482020c3",
+            "surface": "constant-radius tube around recorded backbone",
+            "studio": {
+              "version": "paper-studio-v1",
+              "robot": "#F1552E",
+              "mount": "#33363B",
+              "target": "#0EAD69",
+              "obstacle": "#7B2CBF",
+              "manipulated_object": "#E7AC42",
+              "surface": "#DEE1E5",
+              "backdrop": "#C9CDD2",
+              "robot_roughness": 0.72,
+              "backdrop_start": 3.0,
+              "backdrop_radius": [
+                2.0,
+                2.0
+              ],
+              "key_rotation_degrees": [
+                29.0,
+                14.0,
+                0.0
+              ],
+              "key_angle_degrees": 28.0,
+              "fill_rotation_degrees": [
+                -30.0,
+                -25.0,
+                0.0
+              ],
+              "rim_rotation_degrees": [
+                40.0,
+                15.0,
+                180.0
+              ],
+              "fill_angle_degrees": 50.0,
+              "rtx_ambient": 60.0,
+              "rtx_key": 1000.0,
+              "rtx_fill": 160.0,
+              "rtx_rim": 160.0,
+              "rtx_backdrop_emission": 0.08
+            },
+            "samples_per_pixel": 128,
+            "renderer_sha256": "6b5a973c1971e8aace471e6e087fff9fc01ceedca8231094de22ce6998bd5fc6",
+            "studio_renderer_sha256": "0a2d604c79d476e65612163bb275921822272346a588a5abb9a66e63813fe296",
+            "geometry_sha256": "36a4af6df588ee32f2b003cd8c5ffca36f27db53cde9c08d3343e995ce2c54ac"
+          }
+        },
+        {
+          "file": "planar_pcs_1.png",
+          "image_sha256": "ef0c9e3e4d459b8b85778cdca445c8c62e8f002e88dbe1f2eba28f68d1b7a386",
+          "metadata": {
+            "case": "planar_pcs",
+            "snapshot": 1,
+            "time_s": 0.486,
+            "width": 500,
+            "height": 500,
+            "camera_eye": [
+              -0.21631528857928609,
+              -0.8631139033885769,
+              0.4543966308068418
+            ],
+            "camera_target": [
+              -0.21631528857928609,
+              0.0,
+              0.2645115720613549
+            ],
+            "vertical_fov_degrees": 45.0,
+            "display_translation": [
+              0.0,
+              0.0,
+              0.05
+            ],
+            "mesh_names": [
+              "robot",
+              "mount",
+              "support"
+            ],
+            "floor_height_m": -0.05,
+            "mount_height_m": 0.035,
+            "support_height_m": 0.065,
+            "mesh_colors": {
+              "robot": "#F1552E",
+              "mount": "#33363B",
+              "support": "#C9CDD2"
+            },
+            "mesh_opacity": {
+              "robot": 0.35
+            },
+            "source_sha256": {
+              "planar_pcs_pyelastica.npz": "8f6e4a09bb1cda386bb52eb3dc468f869fec3aadaf5ec7c467626767a5b9d47b",
+              "planar_pcs_sorosim.npz": "fde04898b01f9592c9780e081b519d22668262d516c0f5321ad145ffbf245157",
+              "planar_pcs_soromox.npz": "c189d83d78d421ad4e59ff76c33314466bae6217f10244389b11a1eb929ce410"
+            },
+            "exporter_sha256": "49ce4c39140b7d79b8d65068b1225a4e84ff78605eed649aaf0044da482020c3",
+            "surface": "constant-radius tube around recorded backbone",
+            "studio": {
+              "version": "paper-studio-v1",
+              "robot": "#F1552E",
+              "mount": "#33363B",
+              "target": "#0EAD69",
+              "obstacle": "#7B2CBF",
+              "manipulated_object": "#E7AC42",
+              "surface": "#DEE1E5",
+              "backdrop": "#C9CDD2",
+              "robot_roughness": 0.72,
+              "backdrop_start": 3.0,
+              "backdrop_radius": [
+                2.0,
+                2.0
+              ],
+              "key_rotation_degrees": [
+                29.0,
+                14.0,
+                0.0
+              ],
+              "key_angle_degrees": 28.0,
+              "fill_rotation_degrees": [
+                -30.0,
+                -25.0,
+                0.0
+              ],
+              "rim_rotation_degrees": [
+                40.0,
+                15.0,
+                180.0
+              ],
+              "fill_angle_degrees": 50.0,
+              "rtx_ambient": 60.0,
+              "rtx_key": 1000.0,
+              "rtx_fill": 160.0,
+              "rtx_rim": 160.0,
+              "rtx_backdrop_emission": 0.08
+            },
+            "samples_per_pixel": 128,
+            "renderer_sha256": "6b5a973c1971e8aace471e6e087fff9fc01ceedca8231094de22ce6998bd5fc6",
+            "studio_renderer_sha256": "0a2d604c79d476e65612163bb275921822272346a588a5abb9a66e63813fe296",
+            "geometry_sha256": "2833cb40479cd49997a2c86956c533f16bee7751cdc34b1bcac3158c9eb7faa9"
+          }
+        },
+        {
+          "file": "planar_pcs_2.png",
+          "image_sha256": "902772827d13178d0201b9d0f7551aa7f9d87df5b5437c9627d3d65d0636dc53",
+          "metadata": {
+            "case": "planar_pcs",
+            "snapshot": 2,
+            "time_s": 2.8,
+            "width": 500,
+            "height": 500,
+            "camera_eye": [
+              -0.21631528857928609,
+              -0.8631139033885769,
+              0.4543966308068418
+            ],
+            "camera_target": [
+              -0.21631528857928609,
+              0.0,
+              0.2645115720613549
+            ],
+            "vertical_fov_degrees": 45.0,
+            "display_translation": [
+              0.0,
+              0.0,
+              0.05
+            ],
+            "mesh_names": [
+              "robot",
+              "mount",
+              "support"
+            ],
+            "floor_height_m": -0.05,
+            "mount_height_m": 0.035,
+            "support_height_m": 0.065,
+            "mesh_colors": {
+              "robot": "#F1552E",
+              "mount": "#33363B",
+              "support": "#C9CDD2"
+            },
+            "mesh_opacity": {
+              "robot": 0.35
+            },
+            "source_sha256": {
+              "planar_pcs_pyelastica.npz": "8f6e4a09bb1cda386bb52eb3dc468f869fec3aadaf5ec7c467626767a5b9d47b",
+              "planar_pcs_sorosim.npz": "fde04898b01f9592c9780e081b519d22668262d516c0f5321ad145ffbf245157",
+              "planar_pcs_soromox.npz": "c189d83d78d421ad4e59ff76c33314466bae6217f10244389b11a1eb929ce410"
+            },
+            "exporter_sha256": "49ce4c39140b7d79b8d65068b1225a4e84ff78605eed649aaf0044da482020c3",
+            "surface": "constant-radius tube around recorded backbone",
+            "studio": {
+              "version": "paper-studio-v1",
+              "robot": "#F1552E",
+              "mount": "#33363B",
+              "target": "#0EAD69",
+              "obstacle": "#7B2CBF",
+              "manipulated_object": "#E7AC42",
+              "surface": "#DEE1E5",
+              "backdrop": "#C9CDD2",
+              "robot_roughness": 0.72,
+              "backdrop_start": 3.0,
+              "backdrop_radius": [
+                2.0,
+                2.0
+              ],
+              "key_rotation_degrees": [
+                29.0,
+                14.0,
+                0.0
+              ],
+              "key_angle_degrees": 28.0,
+              "fill_rotation_degrees": [
+                -30.0,
+                -25.0,
+                0.0
+              ],
+              "rim_rotation_degrees": [
+                40.0,
+                15.0,
+                180.0
+              ],
+              "fill_angle_degrees": 50.0,
+              "rtx_ambient": 60.0,
+              "rtx_key": 1000.0,
+              "rtx_fill": 160.0,
+              "rtx_rim": 160.0,
+              "rtx_backdrop_emission": 0.08
+            },
+            "samples_per_pixel": 128,
+            "renderer_sha256": "6b5a973c1971e8aace471e6e087fff9fc01ceedca8231094de22ce6998bd5fc6",
+            "studio_renderer_sha256": "0a2d604c79d476e65612163bb275921822272346a588a5abb9a66e63813fe296",
+            "geometry_sha256": "38f4e3700b40c7199c373028405211df65dc136f9310d06ca05c9a2789fc8cd6"
+          }
+        }
+      ]
+    },
+    {
+      "case": "spatial_pcs",
+      "source_sha256": {
+        "spatial_pcs_pyelastica.npz": "00d281a24a519f0cab1c8b93d084785de891b090bf104081422a25681c7bd989",
+        "spatial_pcs_sorosim.npz": "38299111e548e66547caf10a35ac043f158cc213e1da7df0b371b95af96b5012",
+        "spatial_pcs_soromox.npz": "c945329b1f32de76b66ba97585165dbb5babc98bf2887f08802038711c72bc12"
+      },
+      "snapshot_times_s": [
+        0.216,
+        0.434,
+        2.8
+      ],
+      "sample_count": 1501,
+      "sample_interval_s": 0.0020000000000000018,
+      "metrics": {
+        "pyelastica": {
+          "full_rmse_mm": 12.913952644990571,
+          "early_window_rmse_mm": 12.505401260741,
+          "late_window_rmse_mm": 13.695297280137499
+        },
+        "sorosim": {
+          "full_rmse_mm": 1.3483870074173598,
+          "early_window_rmse_mm": 1.1157120232626914,
+          "late_window_rmse_mm": 1.7221970258991304
+        }
+      },
+      "snapshots": [
+        {
+          "file": "spatial_pcs_0.png",
+          "image_sha256": "f08c1034edfaeb8b9a2b501dea3c67d348adbaa110e58d6a0d7f2181ddf2b825",
+          "metadata": {
+            "case": "spatial_pcs",
+            "snapshot": 0,
+            "time_s": 0.216,
+            "width": 500,
+            "height": 500,
+            "camera_eye": [
+              0.4294349596830229,
+              -0.7177063973700264,
+              0.3924561718773897
+            ],
+            "camera_target": [
+              -0.14412615684372135,
+              -0.14414528084328218,
+              0.23185905924990127
+            ],
+            "vertical_fov_degrees": 45.0,
+            "display_translation": [
+              0.0,
+              0.0,
+              0.05
+            ],
+            "mesh_names": [
+              "robot",
+              "mount",
+              "support"
+            ],
+            "floor_height_m": -0.05,
+            "mount_height_m": 0.035,
+            "support_height_m": 0.065,
+            "mesh_colors": {
+              "robot": "#F1552E",
+              "mount": "#33363B",
+              "support": "#C9CDD2"
+            },
+            "mesh_opacity": {
+              "robot": 0.35
+            },
+            "source_sha256": {
+              "spatial_pcs_pyelastica.npz": "00d281a24a519f0cab1c8b93d084785de891b090bf104081422a25681c7bd989",
+              "spatial_pcs_sorosim.npz": "38299111e548e66547caf10a35ac043f158cc213e1da7df0b371b95af96b5012",
+              "spatial_pcs_soromox.npz": "c945329b1f32de76b66ba97585165dbb5babc98bf2887f08802038711c72bc12"
+            },
+            "exporter_sha256": "49ce4c39140b7d79b8d65068b1225a4e84ff78605eed649aaf0044da482020c3",
+            "surface": "constant-radius tube around recorded backbone",
+            "studio": {
+              "version": "paper-studio-v1",
+              "robot": "#F1552E",
+              "mount": "#33363B",
+              "target": "#0EAD69",
+              "obstacle": "#7B2CBF",
+              "manipulated_object": "#E7AC42",
+              "surface": "#DEE1E5",
+              "backdrop": "#C9CDD2",
+              "robot_roughness": 0.72,
+              "backdrop_start": 3.0,
+              "backdrop_radius": [
+                2.0,
+                2.0
+              ],
+              "key_rotation_degrees": [
+                29.0,
+                14.0,
+                0.0
+              ],
+              "key_angle_degrees": 28.0,
+              "fill_rotation_degrees": [
+                -30.0,
+                -25.0,
+                0.0
+              ],
+              "rim_rotation_degrees": [
+                40.0,
+                15.0,
+                180.0
+              ],
+              "fill_angle_degrees": 50.0,
+              "rtx_ambient": 60.0,
+              "rtx_key": 1000.0,
+              "rtx_fill": 160.0,
+              "rtx_rim": 160.0,
+              "rtx_backdrop_emission": 0.08
+            },
+            "samples_per_pixel": 128,
+            "renderer_sha256": "6b5a973c1971e8aace471e6e087fff9fc01ceedca8231094de22ce6998bd5fc6",
+            "studio_renderer_sha256": "0a2d604c79d476e65612163bb275921822272346a588a5abb9a66e63813fe296",
+            "geometry_sha256": "1c218a7a10cda3babc03f5e0794b9fa976168e027185c0d697a781b3a80b79a2"
+          }
+        },
+        {
+          "file": "spatial_pcs_1.png",
+          "image_sha256": "a600831589a2d6b674356a938717bc64d3fcb3f7533c3e9b5bd0213f6fb213d3",
+          "metadata": {
+            "case": "spatial_pcs",
+            "snapshot": 1,
+            "time_s": 0.434,
+            "width": 500,
+            "height": 500,
+            "camera_eye": [
+              0.4294349596830229,
+              -0.7177063973700264,
+              0.3924561718773897
+            ],
+            "camera_target": [
+              -0.14412615684372135,
+              -0.14414528084328218,
+              0.23185905924990127
+            ],
+            "vertical_fov_degrees": 45.0,
+            "display_translation": [
+              0.0,
+              0.0,
+              0.05
+            ],
+            "mesh_names": [
+              "robot",
+              "mount",
+              "support"
+            ],
+            "floor_height_m": -0.05,
+            "mount_height_m": 0.035,
+            "support_height_m": 0.065,
+            "mesh_colors": {
+              "robot": "#F1552E",
+              "mount": "#33363B",
+              "support": "#C9CDD2"
+            },
+            "mesh_opacity": {
+              "robot": 0.35
+            },
+            "source_sha256": {
+              "spatial_pcs_pyelastica.npz": "00d281a24a519f0cab1c8b93d084785de891b090bf104081422a25681c7bd989",
+              "spatial_pcs_sorosim.npz": "38299111e548e66547caf10a35ac043f158cc213e1da7df0b371b95af96b5012",
+              "spatial_pcs_soromox.npz": "c945329b1f32de76b66ba97585165dbb5babc98bf2887f08802038711c72bc12"
+            },
+            "exporter_sha256": "49ce4c39140b7d79b8d65068b1225a4e84ff78605eed649aaf0044da482020c3",
+            "surface": "constant-radius tube around recorded backbone",
+            "studio": {
+              "version": "paper-studio-v1",
+              "robot": "#F1552E",
+              "mount": "#33363B",
+              "target": "#0EAD69",
+              "obstacle": "#7B2CBF",
+              "manipulated_object": "#E7AC42",
+              "surface": "#DEE1E5",
+              "backdrop": "#C9CDD2",
+              "robot_roughness": 0.72,
+              "backdrop_start": 3.0,
+              "backdrop_radius": [
+                2.0,
+                2.0
+              ],
+              "key_rotation_degrees": [
+                29.0,
+                14.0,
+                0.0
+              ],
+              "key_angle_degrees": 28.0,
+              "fill_rotation_degrees": [
+                -30.0,
+                -25.0,
+                0.0
+              ],
+              "rim_rotation_degrees": [
+                40.0,
+                15.0,
+                180.0
+              ],
+              "fill_angle_degrees": 50.0,
+              "rtx_ambient": 60.0,
+              "rtx_key": 1000.0,
+              "rtx_fill": 160.0,
+              "rtx_rim": 160.0,
+              "rtx_backdrop_emission": 0.08
+            },
+            "samples_per_pixel": 128,
+            "renderer_sha256": "6b5a973c1971e8aace471e6e087fff9fc01ceedca8231094de22ce6998bd5fc6",
+            "studio_renderer_sha256": "0a2d604c79d476e65612163bb275921822272346a588a5abb9a66e63813fe296",
+            "geometry_sha256": "487f7e0217c436aaf439ac446000e17fe73101d722d9a576cc71c30df8e98178"
+          }
+        },
+        {
+          "file": "spatial_pcs_2.png",
+          "image_sha256": "8c4e7afdf02e5ea23301717f4c3160337c783fe6cf7bc6511d2fb1c90e694af6",
+          "metadata": {
+            "case": "spatial_pcs",
+            "snapshot": 2,
+            "time_s": 2.8,
+            "width": 500,
+            "height": 500,
+            "camera_eye": [
+              0.4294349596830229,
+              -0.7177063973700264,
+              0.3924561718773897
+            ],
+            "camera_target": [
+              -0.14412615684372135,
+              -0.14414528084328218,
+              0.23185905924990127
+            ],
+            "vertical_fov_degrees": 45.0,
+            "display_translation": [
+              0.0,
+              0.0,
+              0.05
+            ],
+            "mesh_names": [
+              "robot",
+              "mount",
+              "support"
+            ],
+            "floor_height_m": -0.05,
+            "mount_height_m": 0.035,
+            "support_height_m": 0.065,
+            "mesh_colors": {
+              "robot": "#F1552E",
+              "mount": "#33363B",
+              "support": "#C9CDD2"
+            },
+            "mesh_opacity": {
+              "robot": 0.35
+            },
+            "source_sha256": {
+              "spatial_pcs_pyelastica.npz": "00d281a24a519f0cab1c8b93d084785de891b090bf104081422a25681c7bd989",
+              "spatial_pcs_sorosim.npz": "38299111e548e66547caf10a35ac043f158cc213e1da7df0b371b95af96b5012",
+              "spatial_pcs_soromox.npz": "c945329b1f32de76b66ba97585165dbb5babc98bf2887f08802038711c72bc12"
+            },
+            "exporter_sha256": "49ce4c39140b7d79b8d65068b1225a4e84ff78605eed649aaf0044da482020c3",
+            "surface": "constant-radius tube around recorded backbone",
+            "studio": {
+              "version": "paper-studio-v1",
+              "robot": "#F1552E",
+              "mount": "#33363B",
+              "target": "#0EAD69",
+              "obstacle": "#7B2CBF",
+              "manipulated_object": "#E7AC42",
+              "surface": "#DEE1E5",
+              "backdrop": "#C9CDD2",
+              "robot_roughness": 0.72,
+              "backdrop_start": 3.0,
+              "backdrop_radius": [
+                2.0,
+                2.0
+              ],
+              "key_rotation_degrees": [
+                29.0,
+                14.0,
+                0.0
+              ],
+              "key_angle_degrees": 28.0,
+              "fill_rotation_degrees": [
+                -30.0,
+                -25.0,
+                0.0
+              ],
+              "rim_rotation_degrees": [
+                40.0,
+                15.0,
+                180.0
+              ],
+              "fill_angle_degrees": 50.0,
+              "rtx_ambient": 60.0,
+              "rtx_key": 1000.0,
+              "rtx_fill": 160.0,
+              "rtx_rim": 160.0,
+              "rtx_backdrop_emission": 0.08
+            },
+            "samples_per_pixel": 128,
+            "renderer_sha256": "6b5a973c1971e8aace471e6e087fff9fc01ceedca8231094de22ce6998bd5fc6",
+            "studio_renderer_sha256": "0a2d604c79d476e65612163bb275921822272346a588a5abb9a66e63813fe296",
+            "geometry_sha256": "85857a1d9c4b2f8e409b745baf2eeceeae1597159c510ad0af22237239bc37b9"
+          }
+        }
+      ]
+    },
+    {
+      "case": "complex_gvs",
+      "source_sha256": {
+        "complex_gvs_pyelastica.npz": "b9270288a48af97ee662b3368e1e1fba23686237a6af7379916a5f922d32b79b",
+        "complex_gvs_sorosim.npz": "22d7ffcc7f017d76f610aca97f3824fb2b604bc618db55b56175d4f712639acc",
+        "complex_gvs_soromox.npz": "c36dbc10bbde26c370503af8c95be73bac9370a11a85b04c42e038a0d26602b4"
+      },
+      "snapshot_times_s": [
+        0.226,
+        0.452,
+        2.8
+      ],
+      "sample_count": 1501,
+      "sample_interval_s": 0.0020000000000000018,
+      "metrics": {
+        "pyelastica": {
+          "full_rmse_mm": 5.026803277052622,
+          "early_window_rmse_mm": 5.33449897633874,
+          "late_window_rmse_mm": 4.345816223122886
+        },
+        "sorosim": {
+          "full_rmse_mm": 0.034429856484073706,
+          "early_window_rmse_mm": 0.03232508005401633,
+          "late_window_rmse_mm": 0.03829757772991182
+        }
+      },
+      "snapshots": [
+        {
+          "file": "complex_gvs_0.png",
+          "image_sha256": "89efd941be02672c110f823307bc53b741e7f4304b76ecfa7f81a073be00b379",
+          "metadata": {
+            "case": "complex_gvs",
+            "snapshot": 0,
+            "time_s": 0.226,
+            "width": 500,
+            "height": 500,
+            "camera_eye": [
+              0.4082024579194199,
+              -0.7141946966080974,
+              0.38158557754727407
+            ],
+            "camera_target": [
+              -0.15299579421244583,
+              -0.15299644447623173,
+              0.22445006695035163
+            ],
+            "vertical_fov_degrees": 45.0,
+            "display_translation": [
+              0.0,
+              0.0,
+              0.05
+            ],
+            "mesh_names": [
+              "robot",
+              "mount",
+              "support"
+            ],
+            "floor_height_m": -0.05,
+            "mount_height_m": 0.035,
+            "support_height_m": 0.065,
+            "mesh_colors": {
+              "robot": "#F1552E",
+              "mount": "#33363B",
+              "support": "#C9CDD2"
+            },
+            "mesh_opacity": {
+              "robot": 0.35
+            },
+            "source_sha256": {
+              "complex_gvs_pyelastica.npz": "b9270288a48af97ee662b3368e1e1fba23686237a6af7379916a5f922d32b79b",
+              "complex_gvs_sorosim.npz": "22d7ffcc7f017d76f610aca97f3824fb2b604bc618db55b56175d4f712639acc",
+              "complex_gvs_soromox.npz": "c36dbc10bbde26c370503af8c95be73bac9370a11a85b04c42e038a0d26602b4"
+            },
+            "exporter_sha256": "49ce4c39140b7d79b8d65068b1225a4e84ff78605eed649aaf0044da482020c3",
+            "surface": "constant-radius tube around recorded backbone",
+            "studio": {
+              "version": "paper-studio-v1",
+              "robot": "#F1552E",
+              "mount": "#33363B",
+              "target": "#0EAD69",
+              "obstacle": "#7B2CBF",
+              "manipulated_object": "#E7AC42",
+              "surface": "#DEE1E5",
+              "backdrop": "#C9CDD2",
+              "robot_roughness": 0.72,
+              "backdrop_start": 3.0,
+              "backdrop_radius": [
+                2.0,
+                2.0
+              ],
+              "key_rotation_degrees": [
+                29.0,
+                14.0,
+                0.0
+              ],
+              "key_angle_degrees": 28.0,
+              "fill_rotation_degrees": [
+                -30.0,
+                -25.0,
+                0.0
+              ],
+              "rim_rotation_degrees": [
+                40.0,
+                15.0,
+                180.0
+              ],
+              "fill_angle_degrees": 50.0,
+              "rtx_ambient": 60.0,
+              "rtx_key": 1000.0,
+              "rtx_fill": 160.0,
+              "rtx_rim": 160.0,
+              "rtx_backdrop_emission": 0.08
+            },
+            "samples_per_pixel": 128,
+            "renderer_sha256": "6b5a973c1971e8aace471e6e087fff9fc01ceedca8231094de22ce6998bd5fc6",
+            "studio_renderer_sha256": "0a2d604c79d476e65612163bb275921822272346a588a5abb9a66e63813fe296",
+            "geometry_sha256": "9bbe31fd423ffdb12ee9c545283fb37a7c2b0a7d18651862b99bc2b1291fb2ee"
+          }
+        },
+        {
+          "file": "complex_gvs_1.png",
+          "image_sha256": "f985db17bdd8631ff13fdaee5a677f202c7a642e0103e7ca40e2879a8670c144",
+          "metadata": {
+            "case": "complex_gvs",
+            "snapshot": 1,
+            "time_s": 0.452,
+            "width": 500,
+            "height": 500,
+            "camera_eye": [
+              0.4082024579194199,
+              -0.7141946966080974,
+              0.38158557754727407
+            ],
+            "camera_target": [
+              -0.15299579421244583,
+              -0.15299644447623173,
+              0.22445006695035163
+            ],
+            "vertical_fov_degrees": 45.0,
+            "display_translation": [
+              0.0,
+              0.0,
+              0.05
+            ],
+            "mesh_names": [
+              "robot",
+              "mount",
+              "support"
+            ],
+            "floor_height_m": -0.05,
+            "mount_height_m": 0.035,
+            "support_height_m": 0.065,
+            "mesh_colors": {
+              "robot": "#F1552E",
+              "mount": "#33363B",
+              "support": "#C9CDD2"
+            },
+            "mesh_opacity": {
+              "robot": 0.35
+            },
+            "source_sha256": {
+              "complex_gvs_pyelastica.npz": "b9270288a48af97ee662b3368e1e1fba23686237a6af7379916a5f922d32b79b",
+              "complex_gvs_sorosim.npz": "22d7ffcc7f017d76f610aca97f3824fb2b604bc618db55b56175d4f712639acc",
+              "complex_gvs_soromox.npz": "c36dbc10bbde26c370503af8c95be73bac9370a11a85b04c42e038a0d26602b4"
+            },
+            "exporter_sha256": "49ce4c39140b7d79b8d65068b1225a4e84ff78605eed649aaf0044da482020c3",
+            "surface": "constant-radius tube around recorded backbone",
+            "studio": {
+              "version": "paper-studio-v1",
+              "robot": "#F1552E",
+              "mount": "#33363B",
+              "target": "#0EAD69",
+              "obstacle": "#7B2CBF",
+              "manipulated_object": "#E7AC42",
+              "surface": "#DEE1E5",
+              "backdrop": "#C9CDD2",
+              "robot_roughness": 0.72,
+              "backdrop_start": 3.0,
+              "backdrop_radius": [
+                2.0,
+                2.0
+              ],
+              "key_rotation_degrees": [
+                29.0,
+                14.0,
+                0.0
+              ],
+              "key_angle_degrees": 28.0,
+              "fill_rotation_degrees": [
+                -30.0,
+                -25.0,
+                0.0
+              ],
+              "rim_rotation_degrees": [
+                40.0,
+                15.0,
+                180.0
+              ],
+              "fill_angle_degrees": 50.0,
+              "rtx_ambient": 60.0,
+              "rtx_key": 1000.0,
+              "rtx_fill": 160.0,
+              "rtx_rim": 160.0,
+              "rtx_backdrop_emission": 0.08
+            },
+            "samples_per_pixel": 128,
+            "renderer_sha256": "6b5a973c1971e8aace471e6e087fff9fc01ceedca8231094de22ce6998bd5fc6",
+            "studio_renderer_sha256": "0a2d604c79d476e65612163bb275921822272346a588a5abb9a66e63813fe296",
+            "geometry_sha256": "6eb610811edb6af8886320b7f18c18b7c32d5d7c46fc266cc05baf3bb2733cb5"
+          }
+        },
+        {
+          "file": "complex_gvs_2.png",
+          "image_sha256": "b2556477e02b9a2780f0be3c41670b82a1b9acc7f96c609c33e499e21844d822",
+          "metadata": {
+            "case": "complex_gvs",
+            "snapshot": 2,
+            "time_s": 2.8,
+            "width": 500,
+            "height": 500,
+            "camera_eye": [
+              0.4082024579194199,
+              -0.7141946966080974,
+              0.38158557754727407
+            ],
+            "camera_target": [
+              -0.15299579421244583,
+              -0.15299644447623173,
+              0.22445006695035163
+            ],
+            "vertical_fov_degrees": 45.0,
+            "display_translation": [
+              0.0,
+              0.0,
+              0.05
+            ],
+            "mesh_names": [
+              "robot",
+              "mount",
+              "support"
+            ],
+            "floor_height_m": -0.05,
+            "mount_height_m": 0.035,
+            "support_height_m": 0.065,
+            "mesh_colors": {
+              "robot": "#F1552E",
+              "mount": "#33363B",
+              "support": "#C9CDD2"
+            },
+            "mesh_opacity": {
+              "robot": 0.35
+            },
+            "source_sha256": {
+              "complex_gvs_pyelastica.npz": "b9270288a48af97ee662b3368e1e1fba23686237a6af7379916a5f922d32b79b",
+              "complex_gvs_sorosim.npz": "22d7ffcc7f017d76f610aca97f3824fb2b604bc618db55b56175d4f712639acc",
+              "complex_gvs_soromox.npz": "c36dbc10bbde26c370503af8c95be73bac9370a11a85b04c42e038a0d26602b4"
+            },
+            "exporter_sha256": "49ce4c39140b7d79b8d65068b1225a4e84ff78605eed649aaf0044da482020c3",
+            "surface": "constant-radius tube around recorded backbone",
+            "studio": {
+              "version": "paper-studio-v1",
+              "robot": "#F1552E",
+              "mount": "#33363B",
+              "target": "#0EAD69",
+              "obstacle": "#7B2CBF",
+              "manipulated_object": "#E7AC42",
+              "surface": "#DEE1E5",
+              "backdrop": "#C9CDD2",
+              "robot_roughness": 0.72,
+              "backdrop_start": 3.0,
+              "backdrop_radius": [
+                2.0,
+                2.0
+              ],
+              "key_rotation_degrees": [
+                29.0,
+                14.0,
+                0.0
+              ],
+              "key_angle_degrees": 28.0,
+              "fill_rotation_degrees": [
+                -30.0,
+                -25.0,
+                0.0
+              ],
+              "rim_rotation_degrees": [
+                40.0,
+                15.0,
+                180.0
+              ],
+              "fill_angle_degrees": 50.0,
+              "rtx_ambient": 60.0,
+              "rtx_key": 1000.0,
+              "rtx_fill": 160.0,
+              "rtx_rim": 160.0,
+              "rtx_backdrop_emission": 0.08
+            },
+            "samples_per_pixel": 128,
+            "renderer_sha256": "6b5a973c1971e8aace471e6e087fff9fc01ceedca8231094de22ce6998bd5fc6",
+            "studio_renderer_sha256": "0a2d604c79d476e65612163bb275921822272346a588a5abb9a66e63813fe296",
+            "geometry_sha256": "470c22053cbc524e36f3ddc323a614167743a94aebf698d8ec80747b80792991"
+          }
+        }
+      ]
+    },
+    {
+      "case": "tendon_driven_gvs",
+      "source_sha256": {
+        "tendon_driven_gvs_pyelastica.npz": "1df9effbb72c729f66f38f04beb0d3e6647fce00426e0177166074b670c9010d",
+        "tendon_driven_gvs_sorosim.npz": "3b08cd31e06abdbb1af55ac6f581c71e20fa89e579d45a87451b343c6b23f748",
+        "tendon_driven_gvs_soromox.npz": "714679d9e87f7617dd6cc0f0a4f651267ae077c9be1d469e10c11d07870fea57"
+      },
+      "snapshot_times_s": [
+        1.2,
+        2.4,
+        2.8
+      ],
+      "sample_count": 301,
+      "sample_interval_s": 0.010000000000000009,
+      "metrics": {
+        "pyelastica": {
+          "full_rmse_mm": 8.636548591259345,
+          "early_window_rmse_mm": 1.1721091316983374,
+          "late_window_rmse_mm": 14.89142022749529
+        },
+        "sorosim": {
+          "full_rmse_mm": 0.0031076614971383473,
+          "early_window_rmse_mm": 0.00102328870720185,
+          "late_window_rmse_mm": 0.00519273962257303
+        }
+      },
+      "snapshots": [
+        {
+          "file": "tendon_driven_gvs_0.png",
+          "image_sha256": "7dc12436757e48f0550e0338e2f58ddf8accd5ed617f56e8d63af5a1dc2f5a85",
+          "metadata": {
+            "case": "tendon_driven_gvs",
+            "snapshot": 0,
+            "time_s": 1.2,
+            "width": 500,
+            "height": 500,
+            "camera_eye": [
+              -0.830127497612418,
+              -0.5251463134651485,
+              0.4838926799765033
+            ],
+            "camera_target": [
+              -0.1524854513134657,
+              0.15249573283380383,
+              0.29415290701279667
+            ],
+            "vertical_fov_degrees": 45.0,
+            "display_translation": [
+              0.0,
+              0.0,
+              0.05
+            ],
+            "mesh_names": [
+              "robot",
+              "mount",
+              "support"
+            ],
+            "floor_height_m": -0.05,
+            "mount_height_m": 0.035,
+            "support_height_m": 0.065,
+            "mesh_colors": {
+              "robot": "#F1552E",
+              "mount": "#33363B",
+              "support": "#C9CDD2"
+            },
+            "mesh_opacity": {
+              "robot": 0.35
+            },
+            "source_sha256": {
+              "tendon_driven_gvs_pyelastica.npz": "1df9effbb72c729f66f38f04beb0d3e6647fce00426e0177166074b670c9010d",
+              "tendon_driven_gvs_sorosim.npz": "3b08cd31e06abdbb1af55ac6f581c71e20fa89e579d45a87451b343c6b23f748",
+              "tendon_driven_gvs_soromox.npz": "714679d9e87f7617dd6cc0f0a4f651267ae077c9be1d469e10c11d07870fea57"
+            },
+            "exporter_sha256": "49ce4c39140b7d79b8d65068b1225a4e84ff78605eed649aaf0044da482020c3",
+            "surface": "constant-radius tube around recorded backbone",
+            "studio": {
+              "version": "paper-studio-v1",
+              "robot": "#F1552E",
+              "mount": "#33363B",
+              "target": "#0EAD69",
+              "obstacle": "#7B2CBF",
+              "manipulated_object": "#E7AC42",
+              "surface": "#DEE1E5",
+              "backdrop": "#C9CDD2",
+              "robot_roughness": 0.72,
+              "backdrop_start": 3.0,
+              "backdrop_radius": [
+                2.0,
+                2.0
+              ],
+              "key_rotation_degrees": [
+                29.0,
+                14.0,
+                0.0
+              ],
+              "key_angle_degrees": 28.0,
+              "fill_rotation_degrees": [
+                -30.0,
+                -25.0,
+                0.0
+              ],
+              "rim_rotation_degrees": [
+                40.0,
+                15.0,
+                180.0
+              ],
+              "fill_angle_degrees": 50.0,
+              "rtx_ambient": 60.0,
+              "rtx_key": 1000.0,
+              "rtx_fill": 160.0,
+              "rtx_rim": 160.0,
+              "rtx_backdrop_emission": 0.08
+            },
+            "samples_per_pixel": 128,
+            "renderer_sha256": "6b5a973c1971e8aace471e6e087fff9fc01ceedca8231094de22ce6998bd5fc6",
+            "studio_renderer_sha256": "0a2d604c79d476e65612163bb275921822272346a588a5abb9a66e63813fe296",
+            "geometry_sha256": "1cadfd236ded1a1cb5a3d70f783cd8a0e6e968645a772c81fb35a8a9d9bc5b0e"
+          }
+        },
+        {
+          "file": "tendon_driven_gvs_1.png",
+          "image_sha256": "899c88db81736e3e398d20c6b8df1f0203abec1693d2d0da902434ff60b6d471",
+          "metadata": {
+            "case": "tendon_driven_gvs",
+            "snapshot": 1,
+            "time_s": 2.4,
+            "width": 500,
+            "height": 500,
+            "camera_eye": [
+              -0.830127497612418,
+              -0.5251463134651485,
+              0.4838926799765033
+            ],
+            "camera_target": [
+              -0.1524854513134657,
+              0.15249573283380383,
+              0.29415290701279667
+            ],
+            "vertical_fov_degrees": 45.0,
+            "display_translation": [
+              0.0,
+              0.0,
+              0.05
+            ],
+            "mesh_names": [
+              "robot",
+              "mount",
+              "support"
+            ],
+            "floor_height_m": -0.05,
+            "mount_height_m": 0.035,
+            "support_height_m": 0.065,
+            "mesh_colors": {
+              "robot": "#F1552E",
+              "mount": "#33363B",
+              "support": "#C9CDD2"
+            },
+            "mesh_opacity": {
+              "robot": 0.35
+            },
+            "source_sha256": {
+              "tendon_driven_gvs_pyelastica.npz": "1df9effbb72c729f66f38f04beb0d3e6647fce00426e0177166074b670c9010d",
+              "tendon_driven_gvs_sorosim.npz": "3b08cd31e06abdbb1af55ac6f581c71e20fa89e579d45a87451b343c6b23f748",
+              "tendon_driven_gvs_soromox.npz": "714679d9e87f7617dd6cc0f0a4f651267ae077c9be1d469e10c11d07870fea57"
+            },
+            "exporter_sha256": "49ce4c39140b7d79b8d65068b1225a4e84ff78605eed649aaf0044da482020c3",
+            "surface": "constant-radius tube around recorded backbone",
+            "studio": {
+              "version": "paper-studio-v1",
+              "robot": "#F1552E",
+              "mount": "#33363B",
+              "target": "#0EAD69",
+              "obstacle": "#7B2CBF",
+              "manipulated_object": "#E7AC42",
+              "surface": "#DEE1E5",
+              "backdrop": "#C9CDD2",
+              "robot_roughness": 0.72,
+              "backdrop_start": 3.0,
+              "backdrop_radius": [
+                2.0,
+                2.0
+              ],
+              "key_rotation_degrees": [
+                29.0,
+                14.0,
+                0.0
+              ],
+              "key_angle_degrees": 28.0,
+              "fill_rotation_degrees": [
+                -30.0,
+                -25.0,
+                0.0
+              ],
+              "rim_rotation_degrees": [
+                40.0,
+                15.0,
+                180.0
+              ],
+              "fill_angle_degrees": 50.0,
+              "rtx_ambient": 60.0,
+              "rtx_key": 1000.0,
+              "rtx_fill": 160.0,
+              "rtx_rim": 160.0,
+              "rtx_backdrop_emission": 0.08
+            },
+            "samples_per_pixel": 128,
+            "renderer_sha256": "6b5a973c1971e8aace471e6e087fff9fc01ceedca8231094de22ce6998bd5fc6",
+            "studio_renderer_sha256": "0a2d604c79d476e65612163bb275921822272346a588a5abb9a66e63813fe296",
+            "geometry_sha256": "ba6e24b2a3e1dd8f100ebf19537a50fc7b02f564747a51c7c7d1806b140b1d84"
+          }
+        },
+        {
+          "file": "tendon_driven_gvs_2.png",
+          "image_sha256": "39dcfecbc89d016056e4f213340a7ecf252aa1a9822807d9e26262cdf17311ef",
+          "metadata": {
+            "case": "tendon_driven_gvs",
+            "snapshot": 2,
+            "time_s": 2.8,
+            "width": 500,
+            "height": 500,
+            "camera_eye": [
+              -0.830127497612418,
+              -0.5251463134651485,
+              0.4838926799765033
+            ],
+            "camera_target": [
+              -0.1524854513134657,
+              0.15249573283380383,
+              0.29415290701279667
+            ],
+            "vertical_fov_degrees": 45.0,
+            "display_translation": [
+              0.0,
+              0.0,
+              0.05
+            ],
+            "mesh_names": [
+              "robot",
+              "mount",
+              "support"
+            ],
+            "floor_height_m": -0.05,
+            "mount_height_m": 0.035,
+            "support_height_m": 0.065,
+            "mesh_colors": {
+              "robot": "#F1552E",
+              "mount": "#33363B",
+              "support": "#C9CDD2"
+            },
+            "mesh_opacity": {
+              "robot": 0.35
+            },
+            "source_sha256": {
+              "tendon_driven_gvs_pyelastica.npz": "1df9effbb72c729f66f38f04beb0d3e6647fce00426e0177166074b670c9010d",
+              "tendon_driven_gvs_sorosim.npz": "3b08cd31e06abdbb1af55ac6f581c71e20fa89e579d45a87451b343c6b23f748",
+              "tendon_driven_gvs_soromox.npz": "714679d9e87f7617dd6cc0f0a4f651267ae077c9be1d469e10c11d07870fea57"
+            },
+            "exporter_sha256": "49ce4c39140b7d79b8d65068b1225a4e84ff78605eed649aaf0044da482020c3",
+            "surface": "constant-radius tube around recorded backbone",
+            "studio": {
+              "version": "paper-studio-v1",
+              "robot": "#F1552E",
+              "mount": "#33363B",
+              "target": "#0EAD69",
+              "obstacle": "#7B2CBF",
+              "manipulated_object": "#E7AC42",
+              "surface": "#DEE1E5",
+              "backdrop": "#C9CDD2",
+              "robot_roughness": 0.72,
+              "backdrop_start": 3.0,
+              "backdrop_radius": [
+                2.0,
+                2.0
+              ],
+              "key_rotation_degrees": [
+                29.0,
+                14.0,
+                0.0
+              ],
+              "key_angle_degrees": 28.0,
+              "fill_rotation_degrees": [
+                -30.0,
+                -25.0,
+                0.0
+              ],
+              "rim_rotation_degrees": [
+                40.0,
+                15.0,
+                180.0
+              ],
+              "fill_angle_degrees": 50.0,
+              "rtx_ambient": 60.0,
+              "rtx_key": 1000.0,
+              "rtx_fill": 160.0,
+              "rtx_rim": 160.0,
+              "rtx_backdrop_emission": 0.08
+            },
+            "samples_per_pixel": 128,
+            "renderer_sha256": "6b5a973c1971e8aace471e6e087fff9fc01ceedca8231094de22ce6998bd5fc6",
+            "studio_renderer_sha256": "0a2d604c79d476e65612163bb275921822272346a588a5abb9a66e63813fe296",
+            "geometry_sha256": "62eaecf4a4a28bf2fd286b5162a97e90dcbde8b4618b605ba300d67d7bb556f5"
+          }
+        }
+      ]
+    }
+  ],
+  "metric": "Root-mean-square Euclidean position error across 21 equal reference-arc-length points, relative to SoRoMoX",
+  "comparison_times": "Intersection of recorded timestamps rounded to microseconds. No phase alignment.",
+  "selection": "Half the first prominent SoRoMoX tip-deflection peak time, that peak, and 2.8 s; snapped to common saved times.",
+  "calibration_boundary_s": 2,
+  "calibrated_cases": [
+    "planar_pcs",
+    "spatial_pcs",
+    "complex_gvs",
+    "tendon_driven_gvs"
+  ],
+  "composer_sha256": "15eb0acd20b4f656e2c052dd1a01945c7445e5124d2f5edab6596c9c415d42d1",
+  "data_code_sha256": "e2dd32a854da06ff3014f15748a75bddfb411fb4b5913cbe3d5bfb4538846d9e",
+  "pdf_sha256": "59a82ac4ca47b4bedbbe67fcc60b673ddf6040e24b3bbdc277cfcb3323d08b7d"
+}

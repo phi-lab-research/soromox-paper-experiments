@@ -1,0 +1,88 @@
+{
+  "case": "planar_pcs",
+  "snapshot": 1,
+  "time_s": 0.486,
+  "width": 500,
+  "height": 500,
+  "camera_eye": [
+    -0.21631528857928609,
+    -0.8631139033885769,
+    0.4543966308068418
+  ],
+  "camera_target": [
+    -0.21631528857928609,
+    0.0,
+    0.2645115720613549
+  ],
+  "vertical_fov_degrees": 45.0,
+  "display_translation": [
+    0.0,
+    0.0,
+    0.05
+  ],
+  "mesh_names": [
+    "robot",
+    "mount",
+    "support"
+  ],
+  "floor_height_m": -0.05,
+  "mount_height_m": 0.035,
+  "support_height_m": 0.065,
+  "mesh_colors": {
+    "robot": "#F1552E",
+    "mount": "#33363B",
+    "support": "#C9CDD2"
+  },
+  "mesh_opacity": {
+    "robot": 0.35
+  },
+  "source_sha256": {
+    "planar_pcs_pyelastica.npz": "8f6e4a09bb1cda386bb52eb3dc468f869fec3aadaf5ec7c467626767a5b9d47b",
+    "planar_pcs_sorosim.npz": "fde04898b01f9592c9780e081b519d22668262d516c0f5321ad145ffbf245157",
+    "planar_pcs_soromox.npz": "c189d83d78d421ad4e59ff76c33314466bae6217f10244389b11a1eb929ce410"
+  },
+  "exporter_sha256": "49ce4c39140b7d79b8d65068b1225a4e84ff78605eed649aaf0044da482020c3",
+  "surface": "constant-radius tube around recorded backbone",
+  "studio": {
+    "version": "paper-studio-v1",
+    "robot": "#F1552E",
+    "mount": "#33363B",
+    "target": "#0EAD69",
+    "obstacle": "#7B2CBF",
+    "manipulated_object": "#E7AC42",
+    "surface": "#DEE1E5",
+    "backdrop": "#C9CDD2",
+    "robot_roughness": 0.72,
+    "backdrop_start": 3.0,
+    "backdrop_radius": [
+      2.0,
+      2.0
+    ],
+    "key_rotation_degrees": [
+      29.0,
+      14.0,
+      0.0
+    ],
+    "key_angle_degrees": 28.0,
+    "fill_rotation_degrees": [
+      -30.0,
+      -25.0,
+      0.0
+    ],
+    "rim_rotation_degrees": [
+      40.0,
+      15.0,
+      180.0
+    ],
+    "fill_angle_degrees": 50.0,
+    "rtx_ambient": 60.0,
+    "rtx_key": 1000.0,
+    "rtx_fill": 160.0,
+    "rtx_rim": 160.0,
+    "rtx_backdrop_emission": 0.08
+  },
+  "samples_per_pixel": 128,
+  "renderer_sha256": "6b5a973c1971e8aace471e6e087fff9fc01ceedca8231094de22ce6998bd5fc6",
+  "studio_renderer_sha256": "0a2d604c79d476e65612163bb275921822272346a588a5abb9a66e63813fe296",
+  "geometry_sha256": "2833cb40479cd49997a2c86956c533f16bee7751cdc34b1bcac3158c9eb7faa9"
+}

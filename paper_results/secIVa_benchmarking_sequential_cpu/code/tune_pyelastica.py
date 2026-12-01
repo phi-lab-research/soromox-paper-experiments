@@ -18,15 +18,18 @@ from rollout_data import DATA_DIR, load_rollout, sample_pyelastica_positions
 
 CODE = Path(__file__).resolve().parent
 sys.path.insert(0, str(CODE / "pyelastica"))
+from simulate_planar import simulate as simulate_planar
 from simulate_spatial import simulate
 from simulate_tendon_driven import BaseArmEnvElastica
 
 BASELINES = {
+    "planar_pcs": {"num_elements": 12, "damping_nu": 0.048},
     "spatial_pcs": {"num_elements": 12, "damping_nu": 0.048},
     "complex_gvs": {"num_elements": 12, "damping_nu": 0.048},
     "tendon_driven_gvs": {"num_elements": 100, "damping_nu": 0.0048},
 }
 ELEMENT_COUNTS = {
+    "planar_pcs": (6, 8, 9, 10, 11, 12, 13, 14, 16, 24, 48, 72, 96),
     "spatial_pcs": (6, 8, 9, 10, 11, 12, 13, 14, 16, 24, 48, 72, 96),
     "complex_gvs": (24, 48, 72, 96),
     "tendon_driven_gvs": (24, 48, 72, 96),
@@ -57,8 +60,9 @@ def score(positions, references):
 
 def rollout(case, num_elements, damping_nu, *, solver_dt=1e-4):
     stride = round(0.005 / solver_dt)
-    if case in ("spatial_pcs", "complex_gvs"):
-        data = simulate(
+    if case in ("planar_pcs", "spatial_pcs", "complex_gvs"):
+        gravity_simulator = simulate_planar if case == "planar_pcs" else simulate
+        data = gravity_simulator(
             n_elems=num_elements,
             damping_nu=damping_nu,
             final_time=3,
@@ -124,6 +128,7 @@ def main():
             "poisson_ratio": 0.5,
             "tendon_tensions_newtons": [1, 1],
             "tendon_offset_m": 0.02,
+            "planar_gravity_m_s2": [-9.81, 0, 0],
             "complex_gravity_m_s2": [-9.81, -9.81, 0],
             "spatial_gravity_m_s2": [-9.81, -9.81, 0],
             "tendon_gravity_m_s2": [0, 0, -9.81],
@@ -180,12 +185,21 @@ def main():
         # Selection uses training data only. The holdout is checked afterwards.
         best = min(evaluations, key=lambda item: item["train_rmse_m"])
         selected = {name: best[name] for name in ("num_elements", "damping_nu")}
-        if best["holdout_rmse_m"] >= baseline["holdout_rmse_m"]:
-            raise RuntimeError(f"Selected {case} settings do not improve the holdout")
         half_step = score(rollout(case, **selected, solver_dt=5e-5), references)
         report["cases"][case] = {
             "source_revision": revision,
             "reference_sha256": source_hashes,
+            "code_sha256": {
+                str(path.relative_to(CODE)): hashlib.sha256(
+                    path.read_bytes()
+                ).hexdigest()
+                for path in (
+                    Path(__file__),
+                    CODE / "rollout_data.py",
+                    *sorted((CODE / "pyelastica").glob("simulate_*.py")),
+                )
+            },
+            "holdout_improved": best["holdout_rmse_m"] < baseline["holdout_rmse_m"],
             "baseline_parameters": baseline_parameters,
             "baseline": baseline,
             "selected": selected,

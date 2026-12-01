@@ -79,10 +79,15 @@ class PaperViewerRTX(newton.viewer.ViewerRTX):
         # Reset sensor history after pose/visibility changes so static snapshots
         # accumulate samples against one scene instead of stale motion history.
         self._rtx.reset()
+        # Newer Newton viewers attach an ovstage and require its frame ordinal.
+        step_options = {}
+        if getattr(self, "_ovstage_attached", False):
+            step_options["ordinal"] = self._ovstage_ordinal
         for attempt in range(self.samples_per_pixel + 2):
             self._render_products = self._rtx.step(
                 render_products={self._render_product_path},
                 delta_time=1.0 / self.fps if attempt == 0 else 0.0,
+                **step_options,
             )
             frames = [frame for product in self._render_products.values() for frame in product.frames]
             if frames and all(frame.converged for frame in frames):
