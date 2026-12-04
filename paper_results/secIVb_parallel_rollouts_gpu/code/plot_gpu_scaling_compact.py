@@ -28,30 +28,8 @@ MODEL_COLORS = tuple(
 )
 
 
-def compose(csv_path, output, force=False):
-    if not force and any(
-        (output / f"{NAME}.{ext}").exists() for ext in ("pdf", "png", "svg", "json")
-    ):
-        raise FileExistsError("Figure exists; pass --force")
-    data, audit = audit_measurements(csv_path)
-    plt.style.use(PAPER_STYLE_PATH)
-    plt.rcParams.update(
-        {
-            "text.usetex": False,
-            "font.size": 8,
-            "axes.labelsize": 8,
-            "xtick.labelsize": 7.5,
-            "ytick.labelsize": 7.5,
-            "legend.fontsize": 7.3,
-            "axes.linewidth": 0.7,
-            "grid.alpha": 0.22,
-            "grid.linewidth": 0.4,
-            "savefig.bbox": None,
-        }
-    )
-    width, height = 87.0, 67.0
-    fig = plt.figure(figsize=(width / 25.4, height / 25.4))
-    ax = fig.add_axes([12 / width, 8 / height, 73 / width, 57 / height])
+def draw_scaling(ax, data):
+    """Draw the canonical paper panel, including envelopes and legends."""
     for model, color in zip(SYSTEMS, MODEL_COLORS, strict=True):
         envelope = (
             data[data.system == model]
@@ -137,6 +115,33 @@ def compose(csv_path, output, force=False):
         borderaxespad=0.5,
         labelspacing=0.3,
     )
+
+
+def compose(csv_path, output, force=False):
+    if not force and any(
+        (output / f"{NAME}.{ext}").exists() for ext in ("pdf", "png", "svg", "json")
+    ):
+        raise FileExistsError("Figure exists; pass --force")
+    data, audit = audit_measurements(csv_path)
+    plt.style.use(PAPER_STYLE_PATH)
+    plt.rcParams.update(
+        {
+            "text.usetex": False,
+            "font.size": 8,
+            "axes.labelsize": 8,
+            "xtick.labelsize": 7.5,
+            "ytick.labelsize": 7.5,
+            "legend.fontsize": 7.3,
+            "axes.linewidth": 0.7,
+            "grid.alpha": 0.22,
+            "grid.linewidth": 0.4,
+            "savefig.bbox": None,
+        }
+    )
+    width, height = 87.0, 67.0
+    fig = plt.figure(figsize=(width / 25.4, height / 25.4))
+    ax = fig.add_axes([12 / width, 8 / height, 73 / width, 57 / height])
+    draw_scaling(ax, data)
     output.mkdir(parents=True, exist_ok=True)
     for ext in ("pdf", "svg", "png"):
         path = output / f"{NAME}.{ext}"
@@ -152,9 +157,7 @@ def compose(csv_path, output, force=False):
         envelope_meaning="Minimum and maximum throughput across tested link/segment counts at each batch size; not uncertainty",
         dimensions_mm=[width, height],
         composer_sha256=sha256(Path(__file__)),
-        audit_source_sha256=sha256(
-            Path(__file__).with_name("gpu_scaling_data.py")
-        ),
+        audit_source_sha256=sha256(Path(__file__).with_name("gpu_scaling_data.py")),
         markers="Every second measured batch is marked to reduce clutter; all 264 measurements define the lines.",
         pdf_sha256=sha256(output / f"{NAME}.pdf"),
     )

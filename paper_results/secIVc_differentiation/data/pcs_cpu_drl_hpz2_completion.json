@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "run_id": "1ad457bd-0b4b-44db-ab9b-a86888e8c6c6",
+  "protocol": "cpu-identity-full-strain-v1",
+  "settings": {
+    "systems": [
+      "pcs"
+    ],
+    "segment_counts": [
+      32
+    ],
+    "queries": [
+      "rollout_gradient"
+    ],
+    "gauss_points": 5,
+    "rollout_steps": 8,
+    "rollout_dt": 0.0001,
+    "seed": 0,
+    "state_noise": 0.001,
+    "warmups": 3,
+    "repeats": 10,
+    "calls_per_sample": 5,
+    "rtol": 1e-07,
+    "atol": 2e-05,
+    "timeout": 3600
+  },
+  "results": [
+    {
+      "system": "pcs",
+      "segments": 32,
+      "size_label": "num_segments",
+      "query": "rollout_gradient",
+      "num_coordinates": 192,
+      "num_velocities": 192,
+      "num_actuators": 192,
+      "identity_actuation": true,
+      "agreement_passed": true,
+      "max_abs_difference": 2.507034650989226e-07,
+      "max_scaled_difference": 6.982819784653648e-10,
+      "ad": {
+        "compile_s": 24.69013582984917,
+        "samples_s": [
+          0.14433933300897478,
+          0.1452951763756573,
+          0.14624249460175634,
+          0.14519085199572146,
+          0.1446788276080042,
+          0.14355498179793358,
+          0.14719291562214493,
+          0.1455883942078799,
+          0.14610963077284395,
+          0.14449144541285933
+        ],
+        "compiler_temp_bytes": 101253696,
+        "median_s": 0.14524301418568938
+      },
+      "custom": {
+        "compile_s": 13.4405476921238,
+        "samples_s": [
+          0.028540690010413528,
+          0.027865408221259713,
+          0.02879309942945838,
+          0.027828511595726014,
+          0.02799698421731591,
+          0.027196396375074983,
+          0.02786179999820888,
+          0.02777784219942987,
+          0.029171341797336936,
+          0.027579269418492914
+        ],
+        "compiler_temp_bytes": 19377984,
+        "median_s": 0.027863604109734298
+      },
+      "speedup": 5.212642758405686,
+      "environment": {
+        "timestamp_utc": "2026-11-29T15:08:47.733284+00:00",
+        "git_revision": "bd11cd73e073ed4e7264033ecd4b95f52ef3334f",
+        "experiments_git_revision": "bd11cd73e073ed4e7264033ecd4b95f52ef3334f",
+        "soromox_git_revision": null,
+        "git_dirty": false,
+        "python_version": "3.12.13",
+        "soromox_version": "0.5.0",
+        "jax_version": "0.11.0",
+        "jaxlib_version": "0.11.0",
+        "warp_version": "1.17.0",
+        "x64_enabled": true,
+        "device_kind": "cpu",
+        "device_id": "cpu:cpu:0",
+        "platform_version": "cpu",
+        "device_count": 1,
+        "soromox_source_revision": "d82e0814cb0e1c5887499248876092df82039319",
+        "soromox_source_dirty": false,
+        "generator_sha256": "96195943eabdc3772d93f0dc9049fc2ccd222f00d15d61459792316aba57b26c",
+        "factory_sha256": "a6bf3c67ea6e6501b138b61c0cf37a19ac8f9c5dbb802de9263bb9e0060b8397",
+        "cpu_model": "Intel(R) Core(TM) Ultra 9 285K",
+        "cpu_affinity": [
+          3
+        ]
+      }
+    }
+  ],
+  "failures": []
+}
