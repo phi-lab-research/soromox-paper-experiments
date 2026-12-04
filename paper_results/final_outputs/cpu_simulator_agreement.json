@@ -42,12 +42,14 @@
         "pyelastica": {
           "full_rmse_mm": 8.039704716801678,
           "early_window_rmse_mm": 7.747343042639093,
-          "late_window_rmse_mm": 8.595181115884575
+          "late_window_rmse_mm": 8.595181115884575,
+          "mean_pointwise_normalized_rmse_percent": 2.617543888269964
         },
         "sorosim": {
           "full_rmse_mm": 1.4945948825791033,
           "early_window_rmse_mm": 1.3096358604073415,
-          "late_window_rmse_mm": 1.8089186689615175
+          "late_window_rmse_mm": 1.8089186689615175,
+          "mean_pointwise_normalized_rmse_percent": 0.30319498551909707
         }
       },
       "snapshots": [
@@ -347,12 +349,14 @@
         "pyelastica": {
           "full_rmse_mm": 12.913952644990571,
           "early_window_rmse_mm": 12.505401260741,
-          "late_window_rmse_mm": 13.695297280137499
+          "late_window_rmse_mm": 13.695297280137499,
+          "mean_pointwise_normalized_rmse_percent": 4.077584061161856
         },
         "sorosim": {
           "full_rmse_mm": 1.3483870074173598,
           "early_window_rmse_mm": 1.1157120232626914,
-          "late_window_rmse_mm": 1.7221970258991304
+          "late_window_rmse_mm": 1.7221970258991304,
+          "mean_pointwise_normalized_rmse_percent": 0.2769143539843112
         }
       },
       "snapshots": [
@@ -652,12 +656,14 @@
         "pyelastica": {
           "full_rmse_mm": 5.026803277052622,
           "early_window_rmse_mm": 5.33449897633874,
-          "late_window_rmse_mm": 4.345816223122886
+          "late_window_rmse_mm": 4.345816223122886,
+          "mean_pointwise_normalized_rmse_percent": 1.6173230005863286
         },
         "sorosim": {
           "full_rmse_mm": 0.034429856484073706,
           "early_window_rmse_mm": 0.03232508005401633,
-          "late_window_rmse_mm": 0.03829757772991182
+          "late_window_rmse_mm": 0.03829757772991182,
+          "mean_pointwise_normalized_rmse_percent": 0.008689927575469688
         }
       },
       "snapshots": [
@@ -957,12 +963,14 @@
         "pyelastica": {
           "full_rmse_mm": 8.636548591259345,
           "early_window_rmse_mm": 1.1721091316983374,
-          "late_window_rmse_mm": 14.89142022749529
+          "late_window_rmse_mm": 14.89142022749529,
+          "mean_pointwise_normalized_rmse_percent": 2.206542128427368
         },
         "sorosim": {
           "full_rmse_mm": 0.0031076614971383473,
           "early_window_rmse_mm": 0.00102328870720185,
-          "late_window_rmse_mm": 0.00519273962257303
+          "late_window_rmse_mm": 0.00519273962257303,
+          "mean_pointwise_normalized_rmse_percent": 0.0008486781956134565
         }
       },
       "snapshots": [
@@ -1246,6 +1254,7 @@
     }
   ],
   "metric": "Root-mean-square Euclidean position error across 21 equal reference-arc-length points, relative to SoRoMoX",
+  "normalized_metric": "Arithmetic mean of temporal Euclidean point RMSE divided by positive reference arc length s, times 100. The fixed base at s=0 is excluded.",
   "comparison_times": "Intersection of recorded timestamps rounded to microseconds. No phase alignment.",
   "selection": "Half the first prominent SoRoMoX tip-deflection peak time, that peak, and 2.8 s; snapped to common saved times.",
   "calibration_boundary_s": 2,
@@ -1255,7 +1264,7 @@
     "complex_gvs",
     "tendon_driven_gvs"
   ],
-  "composer_sha256": "15eb0acd20b4f656e2c052dd1a01945c7445e5124d2f5edab6596c9c415d42d1",
-  "data_code_sha256": "e2dd32a854da06ff3014f15748a75bddfb411fb4b5913cbe3d5bfb4538846d9e",
-  "pdf_sha256": "59a82ac4ca47b4bedbbe67fcc60b673ddf6040e24b3bbdc277cfcb3323d08b7d"
+  "composer_sha256": "3f9f281a7aeafe7f300e9cf2a96b8849f7111a076363444681dfe88576e6a546",
+  "data_code_sha256": "6fad2f9fb7ba4cba5d4a3cb43a957552b36a3854cc5ea157597cd681257d1415",
+  "pdf_sha256": "fc7aa55d187ede36e0f8d51099eef51c21fc0c5466955cf7dea5f4ad63290164"
 }

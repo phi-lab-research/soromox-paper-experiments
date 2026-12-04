@@ -17,6 +17,7 @@ from cpu_agreement_data import (
     CASE,
     CASES,
     backbone_rms,
+    normalized_backbone_rmse,
     common_times,
     load_comparison,
     positions_at,
@@ -82,3 +83,24 @@ def test_projection_targets_image_center():
     np.testing.assert_allclose(
         project(np.array([[0.0, 0.0, 0.0]]), meta), [[250.0, 360.0]]
     )
+
+
+def test_normalized_rmse_averages_temporal_point_errors_and_excludes_base():
+    s = np.array([0.0, 0.1, 0.2])
+    delta = np.zeros((2, 3, 3))
+    delta[:, 0, 0] = 99.0  # Zero-length base must not enter the normalized mean.
+    delta[:, 1, :2] = [[0.003, 0.0], [0.0, 0.004]]
+    delta[1, 2, 2] = 0.020
+    expected = (
+        100
+        * (np.sqrt((0.003**2 + 0.004**2) / 2) / 0.1 + np.sqrt(0.020**2 / 2) / 0.2)
+        / 2
+    )
+    assert normalized_backbone_rmse(delta, s) == pytest.approx(expected)
+    # Scaling positions and reference lengths together preserves percentages.
+    assert normalized_backbone_rmse(1000 * delta, 1000 * s) == pytest.approx(expected)
+
+
+def test_normalized_rmse_requires_a_positive_reference_length():
+    with pytest.raises(ValueError, match="positive reference arc length"):
+        normalized_backbone_rmse(np.zeros((2, 1, 3)), np.array([0.0]))

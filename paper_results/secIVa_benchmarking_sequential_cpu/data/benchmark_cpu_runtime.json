@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "timestamp_utc": "2026-11-30T22:18:16.127376+00:00",
+  "timestamp_utc": "2026-12-04T16:31:05.701802+00:00",
   "source_revision": "d29f24a9fe2b438c1cc77209a39fdaccb3b0b5c6",
   "simulation_duration_s": 3.0,
   "solver_dt_s": 0.0001,
@@ -2003,185 +2003,185 @@
             "pyelastica": "0.3.3.post2",
             "coomm": "0.1.1"
           },
-          "source_revision": "c099ea659c39d37b9b3bc0d55f76b244ff20a10c",
+          "source_revision": "89a68ad670c72cd87d183731e7dc57a124c82744",
           "duration": 3.0,
           "solver_dt": 0.0001,
           "save_dt": 0.001,
-          "num_elements": 12,
-          "damping_nu": 0.048,
+          "num_elements": 13,
+          "damping_nu": 0.050020512938892724,
           "solver": "PositionVerlet",
           "cpu_affinity": [
             4
           ],
-          "first_call_seconds": 5.51143389288336,
+          "first_call_seconds": 5.527437039185315,
           "samples_seconds": [
-            0.3362958210054785,
-            0.3349922120105475,
-            0.33614716003648937,
-            0.3341382509097457,
-            0.33298855810426176
+            0.34452540799975395,
+            0.3489565351046622,
+            0.3467712509445846,
+            0.3466518889181316,
+            0.3500705328769982
           ],
           "cpu_samples_seconds": [
-            0.3362725080000004,
-            0.334864253000001,
-            0.3359840719999987,
-            0.3340698549999992,
-            0.3328379020000014
+            0.34445204700000076,
+            0.3488792099999998,
+            0.34659405599999893,
+            0.34646553299999994,
+            0.3500545329999998
           ],
           "repeat_max_state_difference": 0.0,
-          "rollout_sha256": "bb0b35f452375ec9b02e36ed3211697aea9058994eb60f62b65a17bde0dcc56c",
-          "idle_fraction_before": 1.0,
+          "rollout_sha256": "e6bee28131bcb496e1d73eee14ef4165e5c54254d6cb1be51fefb0dc7ceaa09d",
+          "idle_fraction_before": 0.995,
           "load_monitor": {
-            "peak_background_busy_fraction": 0.01564537157757495,
-            "mean_background_busy_fraction": 0.010274103521665757,
+            "peak_background_busy_fraction": 0.0640802092414996,
+            "mean_background_busy_fraction": 0.01516858023346994,
             "observed_frequency_khz": {
               "min": 800000,
               "max": 5500000,
-              "median": 5493225.0
+              "median": 5452161.0
             },
-            "observed_task_runtime_s": 12.5239257,
-            "observed_task_runqueue_wait_s": 0.003001257,
+            "observed_task_runtime_s": 12.332416963,
+            "observed_task_runqueue_wait_s": 0.003952206,
             "scope": "One-second samples across the whole process, including startup and postprocessing. Scheduler wait sums runnable thread waiting, including competition within this process; short-lived threads may be missed. Frequency is sampled scaling_cur_freq, not an integration-weighted clock measurement.",
             "samples": [
               {
-                "elapsed_s": 1.0016046250239015,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.010425716768027837,
-                "frequency_khz": 5500000,
-                "observed_task_runtime_s": 0.99276675,
-                "observed_task_runqueue_wait_s": 0.000551246
+                "elapsed_s": 1.011504572816193,
+                "selected_cpu_busy_fraction": 0.9019607843137255,
+                "background_busy_fraction": 0.007741935483870921,
+                "frequency_khz": 5494200,
+                "observed_task_runtime_s": 0.90994781,
+                "observed_task_runqueue_wait_s": 0.000208936
               },
               {
-                "elapsed_s": 2.0022475521545857,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.01519097222222221,
-                "frequency_khz": 5467121,
-                "observed_task_runtime_s": 1.99360715,
-                "observed_task_runqueue_wait_s": 0.000711497
+                "elapsed_s": 2.0120810656808317,
+                "selected_cpu_busy_fraction": 0.9,
+                "background_busy_fraction": 0.015263846489315336,
+                "frequency_khz": 5449467,
+                "observed_task_runtime_s": 1.803728015,
+                "observed_task_runqueue_wait_s": 0.001089515
               },
               {
-                "elapsed_s": 3.0028770891949534,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.004793028322440107,
-                "frequency_khz": 5493225,
-                "observed_task_runtime_s": 2.993511797,
-                "observed_task_runqueue_wait_s": 0.000803956
+                "elapsed_s": 3.012555212713778,
+                "selected_cpu_busy_fraction": 0.96,
+                "background_busy_fraction": 0.014782608695652177,
+                "frequency_khz": 5482095,
+                "observed_task_runtime_s": 2.767022059,
+                "observed_task_runqueue_wait_s": 0.001146316
               },
               {
-                "elapsed_s": 4.003538906108588,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.010457516339869244,
-                "frequency_khz": 5495979,
-                "observed_task_runtime_s": 3.99431676,
-                "observed_task_runqueue_wait_s": 0.000999097
+                "elapsed_s": 4.013171088881791,
+                "selected_cpu_busy_fraction": 0.96,
+                "background_busy_fraction": 0.0056570931244560585,
+                "frequency_khz": 5498072,
+                "observed_task_runtime_s": 3.725286267,
+                "observed_task_runqueue_wait_s": 0.001334593
               },
               {
-                "elapsed_s": 5.004194646142423,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.01089324618736387,
-                "frequency_khz": 5500000,
-                "observed_task_runtime_s": 4.995124848,
-                "observed_task_runqueue_wait_s": 0.001189909
+                "elapsed_s": 5.013858150690794,
+                "selected_cpu_busy_fraction": 0.98,
+                "background_busy_fraction": 0.014366565084893312,
+                "frequency_khz": 5353470,
+                "observed_task_runtime_s": 4.704417913,
+                "observed_task_runqueue_wait_s": 0.001406387
               },
               {
-                "elapsed_s": 6.004784262971953,
+                "elapsed_s": 6.014267081860453,
+                "selected_cpu_busy_fraction": 1.0,
+                "background_busy_fraction": 0.013931214627775357,
+                "frequency_khz": 5484229,
+                "observed_task_runtime_s": 5.70399824,
+                "observed_task_runqueue_wait_s": 0.001716596
+              },
+              {
+                "elapsed_s": 7.014673782046884,
+                "selected_cpu_busy_fraction": 1.0,
+                "background_busy_fraction": 0.00825369244135532,
+                "frequency_khz": 5411505,
+                "observed_task_runtime_s": 6.704785394,
+                "observed_task_runqueue_wait_s": 0.001929587
+              },
+              {
+                "elapsed_s": 8.015168246813118,
+                "selected_cpu_busy_fraction": 1.0,
+                "background_busy_fraction": 0.0640802092414996,
+                "frequency_khz": 5419193,
+                "observed_task_runtime_s": 7.704337344,
+                "observed_task_runqueue_wait_s": 0.002378296
+              },
+              {
+                "elapsed_s": 9.015592562034726,
                 "selected_cpu_busy_fraction": 0.99,
-                "background_busy_fraction": 0.0065132435953104695,
-                "frequency_khz": 5489192,
-                "observed_task_runtime_s": 5.988544634,
-                "observed_task_runqueue_wait_s": 0.001414478
+                "background_busy_fraction": 0.014795474325500435,
+                "frequency_khz": 5452161,
+                "observed_task_runtime_s": 8.693462068,
+                "observed_task_runqueue_wait_s": 0.002604976
               },
               {
-                "elapsed_s": 7.005335953086615,
+                "elapsed_s": 10.016204163897783,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.011343804537521818,
+                "background_busy_fraction": 0.005664488017429248,
                 "frequency_khz": 5500000,
-                "observed_task_runtime_s": 6.989330861,
-                "observed_task_runqueue_wait_s": 0.001497069
+                "observed_task_runtime_s": 9.693998914,
+                "observed_task_runqueue_wait_s": 0.003068984
               },
               {
-                "elapsed_s": 8.006016773171723,
+                "elapsed_s": 11.016768520697951,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.01432291666666663,
+                "background_busy_fraction": 0.013472403302911773,
                 "frequency_khz": 5500000,
-                "observed_task_runtime_s": 7.98910756,
-                "observed_task_runqueue_wait_s": 0.001719114
+                "observed_task_runtime_s": 10.694766798,
+                "observed_task_runqueue_wait_s": 0.003300576
               },
               {
-                "elapsed_s": 9.006439900025725,
+                "elapsed_s": 12.017186435870826,
                 "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.009573542210617902,
-                "frequency_khz": 5445068,
-                "observed_task_runtime_s": 8.989879941,
-                "observed_task_runqueue_wait_s": 0.00194597
+                "background_busy_fraction": 0.012216404886561949,
+                "frequency_khz": 5400000,
+                "observed_task_runtime_s": 11.694323734,
+                "observed_task_runqueue_wait_s": 0.003743989
               },
               {
-                "elapsed_s": 10.00695477006957,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.008275261324041772,
-                "frequency_khz": 5494939,
-                "observed_task_runtime_s": 9.989588861,
-                "observed_task_runqueue_wait_s": 0.002235396
-              },
-              {
-                "elapsed_s": 11.007522382074967,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.01564537157757495,
-                "frequency_khz": 5480253,
-                "observed_task_runtime_s": 10.982907051,
-                "observed_task_runqueue_wait_s": 0.002425763
-              },
-              {
-                "elapsed_s": 12.008105873130262,
-                "selected_cpu_busy_fraction": 1.0,
-                "background_busy_fraction": 0.009606986899563297,
-                "frequency_khz": 5427268,
-                "observed_task_runtime_s": 11.98354684,
-                "observed_task_runqueue_wait_s": 0.002785031
-              },
-              {
-                "elapsed_s": 13.008772265166044,
-                "selected_cpu_busy_fraction": 0.54,
-                "background_busy_fraction": 0.006521739130434745,
+                "elapsed_s": 13.017788002733141,
+                "selected_cpu_busy_fraction": 0.64,
+                "background_busy_fraction": 0.006965607313887734,
                 "frequency_khz": 800000,
-                "observed_task_runtime_s": 12.5239257,
-                "observed_task_runqueue_wait_s": 0.003001257
+                "observed_task_runtime_s": 12.332416963,
+                "observed_task_runqueue_wait_s": 0.003952206
               }
             ]
           },
           "summary": {
-            "median_s": 0.3349922120105475,
-            "min_s": 0.33298855810426176,
-            "max_s": 0.3362958210054785,
-            "mean_s": 0.33491240041330456,
-            "std_s": 0.0013915216883753957
+            "median_s": 0.3467712509445846,
+            "min_s": 0.34452540799975395,
+            "max_s": 0.3500705328769982,
+            "mean_s": 0.3473951231688261,
+            "std_s": 0.0021663738825016482
           },
           "stability": {
-            "coefficient_of_variation": 0.004154882550356941,
-            "range_over_median": 0.009872656087636489,
+            "coefficient_of_variation": 0.006236051510282256,
+            "range_over_median": 0.01599072836095737,
             "cpu_to_wall_ratios": [
-              0.999930677088379,
-              0.9996180239242621,
-              0.99951483143135,
-              0.999795306554816,
-              0.9995475637207535
+              0.9997870665035153,
+              0.9997784104984903,
+              0.999489014893527,
+              0.9994624119351744,
+              0.9999542952762492
             ],
             "stable": true,
             "criterion": "At least five repeats, sample standard deviation / mean <=5%, and (max-min) / median <=10%. All samples are retained; unstable results are flagged, not discarded."
           },
           "validation": {
-            "position_rmse_m": 2.8409988932315994e-14,
-            "max_position_difference_m": 1.441936212847856e-13,
-            "reference_sha256": "ab932c5503414e7ab4922292ece1305fcb2e2e6a47adfe521c968b768d4ee7e3",
+            "position_rmse_m": 2.2413351806463184e-15,
+            "max_position_difference_m": 1.2475320774791916e-14,
+            "reference_sha256": "8f6e4a09bb1cda386bb52eb3dc468f869fec3aadaf5ec7c467626767a5b9d47b",
             "num_compared_times": 1501
           },
-          "batch_started_at_utc": "2026-11-30T20:53:16.076268+00:00",
-          "retained_from_results_revision": "8e9f822577590c94ed289cc2c8373d3bb3e455da"
+          "batch_started_at_utc": "2026-12-04T16:29:44.753475+00:00",
+          "timing_report": "data/benchmark_cpu_planar_pyelastica_refresh.json"
         }
       },
       "soromox_s": 1.0863786158151925,
       "sorosim_s": 28.689432,
-      "pyelastica_s": 0.3349922120105475
+      "pyelastica_s": 0.3467712509445846
     },
     {
       "case": "spatial_pcs",
@@ -8464,8 +8464,14 @@
   "jax_platform": "cpu",
   "measurement_provenance": {
     "soromox": "Remeasured with the pinned origin/main revision on CPU 4, using the same dependencies and protocol.",
-    "sorosim_and_pyelastica": "Retained from the validated 2026-11-30T20:53:16.076268+00:00 batch on the same host and CPU 4, with unchanged implementations, model parameters, solvers and recording intervals. Its generator revision was c099ea659c39d37b9b3bc0d55f76b244ff20a10c; SoRoSim kernel hashes/build metadata in this report belong to that retained batch.",
-    "package_versions": "soromox_installation.revision identifies the installed Git source. Per-measurement metadata records package versions for each environment."
+    "sorosim_and_pyelastica": "Except for planar PyElastica, retained from the validated 2026-11-30T20:53:16.076268+00:00 batch on the same host and CPU 4, with unchanged implementations, model parameters, solvers and recording intervals. Its generator revision was c099ea659c39d37b9b3bc0d55f76b244ff20a10c; SoRoSim kernel hashes/build metadata in this report belong to that retained batch.",
+    "package_versions": "soromox_installation.revision identifies the installed Git source. Per-measurement metadata records package versions for each environment.",
+    "planar_pyelastica": {
+      "report": "data/benchmark_cpu_planar_pyelastica_refresh.json",
+      "source_revision": "89a68ad670c72cd87d183731e7dc57a124c82744",
+      "timestamp_utc": "2026-12-04T16:29:44.753475+00:00",
+      "description": "Remeasured on CPU 4 with 13 elements and damping 0.050020512938892724 after a 10-second quiet interval, using the same pinned environment, solver, recording interval, warmup and repetition count."
+    }
   },
   "excluded_attempts": [
     {
