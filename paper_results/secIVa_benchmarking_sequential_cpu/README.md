@@ -172,7 +172,12 @@ calibration report hash and the actual damping and element count.
 
 All committed archives use the fields documented above, and the trajectory plots
 use the tip trajectory `p_ts[:, -1, :]`. The appendix agreement figure uses all
-21 backbone points. The original spreadsheets and
+21 backbone points. Its JSON also reports the mean pointwise normalized error:
+compute temporal Euclidean RMSE separately at each backbone point, divide by
+that point's reference arc length, and average across the 20 non-base points,
+multiplying by 100 for percent. The fixed base at zero arc length is excluded.
+The millimetre metric remains RMS over all 21 points and saved times.
+The original spreadsheets and
 independent tip exports remain recoverable from that Git revision.
 
 The old planar and spatial SoRoMoX tip exports differ from the corresponding
@@ -243,15 +248,17 @@ simulation duration (3 s for these runs), then summarized by the median:
 
 | Case | PyElastica | SoRoSim | SoRoMoX |
 | --- | ---: | ---: | ---: |
-| Planar PCS | 8.955 | 0.105 | 2.761 |
+| Planar PCS | 8.651 | 0.105 | 2.761 |
 | Spatial PCS | 8.989 | 0.099 | 1.068 |
 | Complex GVS | 6.620 | 0.145 | 0.783 |
 | Tendon-driven GVS | 0.597 | 0.107 | 0.728 |
 
 The four SoRoMoX batches were remeasured with the pinned main revision below.
-SoRoSim and PyElastica retain the validated November 30 measurements from the
-same host and CPU 4, with the same models, solvers, dependencies, and recording
-intervals. The report records collection times and source revisions separately.
+Planar PyElastica was remeasured on December 4 with the fitted 13-element
+configuration. Its full report is archived in
+`data/benchmark_cpu_planar_pyelastica_refresh.json`. SoRoSim and the other three
+PyElastica cases retain the validated November 30 measurements from the same
+host and CPU 4, with the same models, solvers, dependencies, and recording intervals. The report records collection times and source revisions separately.
 An additional complex GVS SoRoSim attempt was unstable during renewed background
 activity; its full samples are retained under `excluded_attempts` and are excluded
 from the plotted comparison. The SoRoSim kernel metadata belongs to the retained
@@ -264,11 +271,12 @@ Whole-process sampled median frequencies range from 5.38 to 5.49 GHz;
 mean other-core utilization ranges from 0.93% to 14.17%.
 Every repeated trajectory is identical within its batch, and every regenerated
 trajectory differs from its committed reference by less than 0.1 mm.
-The archived timing measurements use 12, 11, 48, and 96 PyElastica elements
-respectively. The planar timing uses damping 0.048. The updated agreement figure
-and videos use the new 13-element, damping-0.05002 planar fit. The attempted timing
-refresh could not obtain the required quiet CPU interval, so the existing
-throughput measurements are retained.
+The timing measurements now use 13, 11, 48, and 96 PyElastica elements,
+respectively. The planar timing uses damping 0.050020512938892724, matching
+the agreement figure and videos. Compared with the earlier 12-element,
+damping-0.048 batch, median planar integration time changes from 0.334992 s
+to 0.346771 s, and throughput from 8.955 to 8.651. The new batch has a 0.62%
+timing coefficient of variation and a 1.60% range relative to the median.
 
 SoRoMoX is installed from `origin/main` revision
 `2f48237bdf963ad88da0056f469a46a7c7ba0041`, resolved November 30, 2026,

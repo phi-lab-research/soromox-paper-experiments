@@ -188,6 +188,7 @@ def compose(data_dir, snapshots, output, force=False):
                 ],
                 cases=manifests,
                 metric="Root-mean-square Euclidean position error across 21 equal reference-arc-length points, relative to SoRoMoX",
+                normalized_metric="Arithmetic mean of temporal Euclidean point RMSE divided by positive reference arc length s, times 100. The fixed base at s=0 is excluded.",
                 comparison_times="Intersection of recorded timestamps rounded to microseconds. No phase alignment.",
                 selection="Half the first prominent SoRoMoX tip-deflection peak time, that peak, and 2.8 s; snapped to common saved times.",
                 calibration_boundary_s=2,

@@ -85,10 +85,27 @@ def load_comparison(data_dir, case):
     )
 
 
+def normalized_backbone_rmse(delta, arc_lengths):
+    """Mean temporal point RMSE / reference arc length, as a percentage.
+
+    The fixed base (s=0) is excluded from the percentage average.
+    This is an arithmetic mean of pointwise normalized RMSE values.
+    """
+    delta, arc_lengths = np.asarray(delta), np.asarray(arc_lengths)
+    if delta.ndim != 3 or delta.shape[1:] != (len(arc_lengths), 3):
+        raise ValueError("Expected displacements with shape (time, arc length, 3)")
+    positive = arc_lengths > 0
+    if not np.any(positive):
+        raise ValueError("Need at least one positive reference arc length")
+    point_rmse = np.sqrt(np.mean(np.sum(delta[:, positive] ** 2, axis=-1), axis=0))
+    return float(100 * np.mean(point_rmse / arc_lengths[positive]))
+
+
 def metrics(comparison):
     t = comparison["t"]
-    return {
-        backend: {
+    result = {}
+    for backend, error in comparison["errors"].items():
+        result[backend] = {
             name: float(np.sqrt(np.mean(error[mask] ** 2)))
             for name, mask in (
                 ("full_rmse_mm", np.ones(len(t), bool)),
@@ -96,5 +113,10 @@ def metrics(comparison):
                 ("late_window_rmse_mm", t > 2),
             )
         }
-        for backend, error in comparison["errors"].items()
-    }
+        result[backend]["mean_pointwise_normalized_rmse_percent"] = (
+            normalized_backbone_rmse(
+                comparison["points"][REFERENCE] - comparison["points"][backend],
+                comparison["s"],
+            )
+        )
+    return result

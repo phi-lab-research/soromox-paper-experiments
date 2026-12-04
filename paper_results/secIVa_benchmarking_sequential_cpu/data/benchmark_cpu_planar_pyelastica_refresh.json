@@ -1,0 +1,534 @@
+{
+  "schema_version": 2,
+  "soromox_installation": {
+    "version": "0.6.0",
+    "repository": "https://github.com/phi-lab-research/soromox",
+    "revision": "2f48237bdf963ad88da0056f469a46a7c7ba0041"
+  },
+  "soromox_execution_backend": "jax",
+  "jax_platform": "cpu",
+  "timestamp_utc": "2026-12-04T16:29:44.753475+00:00",
+  "source_revision": "89a68ad670c72cd87d183731e7dc57a124c82744",
+  "code_sha256": {
+    "animate_cpu_agreement.py": "5d7f323fa06c06d9c67d73491056094c134ed10dd856f01ac16fd104d3586460",
+    "benchmark_cpu.py": "a84a2aaba3e3006935097ae7ccfb25fb14b29696fa873f426ff3463facd9ba36",
+    "benchmark_cpu_worker.py": "20304eb6a903475e76ece03c8473f413cc88037e7f102549a03faff728eb2e9e",
+    "convert_rollouts.py": "9e840d835fdc2865301172674229c0e48aa483baf2adc122fbaf6ff55ffd45db",
+    "cpu_agreement_data.py": "e2dd32a854da06ff3014f15748a75bddfb411fb4b5913cbe3d5bfb4538846d9e",
+    "export_cpu_agreement_scene.py": "49ce4c39140b7d79b8d65068b1225a4e84ff78605eed649aaf0044da482020c3",
+    "plot_benchmark_cpu.py": "826b3bdde5b8b4e23125ab44d11ca24c4bad10aaa7e849228c9f5367e762d00a",
+    "plot_benchmark_cpu_runtime.py": "deeef88106731268d19f39cc6bdef5804a82e00625938531d7198d52def72ef9",
+    "plot_cpu_agreement.py": "15eb0acd20b4f656e2c052dd1a01945c7445e5124d2f5edab6596c9c415d42d1",
+    "plot_pyelastica_calibration.py": "bcf044f7c4e60860a5a2cc1cf49f5652159367ac12298c90f780ae31496ecb1f",
+    "pyelastica/simulate_complex_gvs.py": "ce3a66e87441ea03f78d0a5382d78655a632645aaa088dd163e165c8ba5ef350",
+    "pyelastica/simulate_planar.py": "98db3025c10fe4bf23b5ca8411ea5c10e0438ee8d647c9c018ac3b289591a5d6",
+    "pyelastica/simulate_spatial.py": "433ccb483791836c313ed777c668a843e577311caa3a0b6076b1cffe797eb499",
+    "pyelastica/simulate_tendon_driven.py": "46dd8ababab471d5ed04d84b1220edc56ba86218926a46ec666663c7a8c56e9e",
+    "pyelastica/tendon.py": "920cb24524734745a563c1ac898ec273dcd026a8fcb9158d2b600eb5f086f7a0",
+    "pyelastica_rollout.py": "304dc2c151961cbb8cd470838d5522f34a48fc378371733db8e54360cce4c6f8",
+    "render_cpu_agreement_scene.py": "6b5a973c1971e8aace471e6e087fff9fc01ceedca8231094de22ce6998bd5fc6",
+    "render_cpu_agreement_video.py": "7795101a6a1f08281f092625bcff1b7e659b279f6c548e5f29aa78ddcf872920",
+    "rollout_data.py": "7edabe480a3c736268cc67ba9d43fa3a1683008ff954a9ac7b74c0418c79bf6f",
+    "soromox/simulate_complex_gvs.py": "dd327794859ad343413b8723679ad74e6d48673fe4b1bbfbab3cfe68c2258f41",
+    "soromox/simulate_planar_pcs.py": "54d9748ed565bcfa149a1bb4b8b6f8ea0ad848a58d6bbb86fa4023ece36851ed",
+    "soromox/simulate_spatial_pcs.py": "72ab603296a5dc8f80d90ebee2f8742f0bd83c2b7053dcdcc78642465e03311d",
+    "soromox/simulate_tendon_driven_gvs.py": "f193e1c0347c83646ac4a4219f2014bb3c5df01279101b5e24ce192cd8fa7eee",
+    "soromox_rollout.py": "ffcc12194d39b7c346322a7432bb8cc5665b0c9da48ad3bfa5e4f818cfceac47",
+    "tune_pyelastica.py": "6c1af0f978a4b2c4fcb41b909ebf2c653f5e122f706bde0d62d8cb85352af045"
+  },
+  "simulation_duration_s": 3.0,
+  "solver_dt_s": 0.0001,
+  "save_dt_s": 0.001,
+  "repetitions": 5,
+  "warmup_runs": 1,
+  "load_policy": "10 seconds with selected core utilization <=5% before launch; record other-core activity, scheduler contention and frequency without a background-load cutoff",
+  "statistic": "median",
+  "timing_scope": "Integration plus native state recording/callbacks; excludes construction, spatial resampling, export and plotting. First integration call recorded separately; repeated runs start from the same initial state.",
+  "host": "drl-hpz2",
+  "kernel": "7.0.0-43-generic",
+  "hardware": {
+    "lscpu": [
+      {
+        "field": "Architecture:",
+        "data": "x86_64"
+      },
+      {
+        "field": "CPU op-mode(s):",
+        "data": "32-bit, 64-bit"
+      },
+      {
+        "field": "Address sizes:",
+        "data": "46 bits physical, 48 bits virtual"
+      },
+      {
+        "field": "Byte Order:",
+        "data": "Little Endian"
+      },
+      {
+        "field": "CPU(s):",
+        "data": "24"
+      },
+      {
+        "field": "On-line CPU(s) list:",
+        "data": "0-23"
+      },
+      {
+        "field": "Vendor ID:",
+        "data": "GenuineIntel"
+      },
+      {
+        "field": "Model name:",
+        "data": "Intel(R) Core(TM) Ultra 9 285K"
+      },
+      {
+        "field": "CPU family:",
+        "data": "6"
+      },
+      {
+        "field": "Model:",
+        "data": "198"
+      },
+      {
+        "field": "Thread(s) per core:",
+        "data": "1"
+      },
+      {
+        "field": "Core(s) per socket:",
+        "data": "24"
+      },
+      {
+        "field": "Socket(s):",
+        "data": "1"
+      },
+      {
+        "field": "Stepping:",
+        "data": "2"
+      },
+      {
+        "field": "CPU(s) scaling MHz:",
+        "data": "35%"
+      },
+      {
+        "field": "CPU max MHz:",
+        "data": "5700.0000"
+      },
+      {
+        "field": "CPU min MHz:",
+        "data": "800.0000"
+      },
+      {
+        "field": "BogoMIPS:",
+        "data": "7372.80"
+      },
+      {
+        "field": "Flags:",
+        "data": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb ssbd ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid rdt_a rdseed adx smap clflushopt clwb intel_pt sha_ni xsaveopt xsavec xgetbv1 xsaves split_lock_detect user_shstk avx_vnni lam wbnoinvd dtherm ida arat pln pts hwp hwp_notify hwp_act_window hwp_epp hwp_pkg_req hfi vnmi umip pku ospke waitpkg gfni vaes vpclmulqdq rdpid bus_lock_detect movdiri movdir64b fsrm md_clear serialize pconfig arch_lbr ibt flush_l1d arch_capabilities"
+      },
+      {
+        "field": "Virtualization:",
+        "data": "VT-x"
+      },
+      {
+        "field": "L1d cache:",
+        "data": "768 KiB (20 instances)"
+      },
+      {
+        "field": "L1i cache:",
+        "data": "1.3 MiB (20 instances)"
+      },
+      {
+        "field": "L2 cache:",
+        "data": "40 MiB (12 instances)"
+      },
+      {
+        "field": "L3 cache:",
+        "data": "36 MiB (1 instance)"
+      },
+      {
+        "field": "NUMA node(s):",
+        "data": "1"
+      },
+      {
+        "field": "NUMA node0 CPU(s):",
+        "data": "0-23"
+      },
+      {
+        "field": "Vulnerability Gather data sampling:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Ghostwrite:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Indirect target selection:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Itlb multihit:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability L1tf:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Mds:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Meltdown:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Mmio stale data:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Old microcode:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Reg file data sampling:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Retbleed:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Spec rstack overflow:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Spec store bypass:",
+        "data": "Mitigation; Speculative Store Bypass disabled via prctl"
+      },
+      {
+        "field": "Vulnerability Spectre v1:",
+        "data": "Mitigation; usercopy/swapgs barriers and __user pointer sanitization"
+      },
+      {
+        "field": "Vulnerability Spectre v2:",
+        "data": "Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS Not affected; BHI BHI_DIS_S"
+      },
+      {
+        "field": "Vulnerability Srbds:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Tsa:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Tsx async abort:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerability Vmscape:",
+        "data": "Mitigation; IBPB before exit to userspace"
+      }
+    ]
+  },
+  "memory_total": "MemTotal:       128949328 kB",
+  "cpu_affinity": [
+    4
+  ],
+  "performance_cpus": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "governor": "powersave",
+  "scaling_driver": "intel_pstate",
+  "max_frequency_khz": 5500000,
+  "uv_lock_sha256": "9e886b4682afc357547b323eede996c0edefe776b057dcc4a2a924139f1307f0",
+  "python_version": "3.12.13",
+  "sorosim_revision": "24d573a3e864ffda87c42ee462a6ed620133cc7b",
+  "sorosim_kernels": {
+    "variable_expmap_gTgTgd_mex.mexa64": "65e238eeed9368fb3db358e49f4f905716b74f60ae0af729b21323485271bd23",
+    "variable_expmap_gTg_mex.mexa64": "9d3aebe349475e4d554d57a9dcf284477327771eb8ac823f9aacd7e48d47102a",
+    "variable_expmap_g_mex.mexa64": "3cbed59b660fc492ddb7348b8038b96a8b6c3e1ddae7d287c8327b28f1b91ffb"
+  },
+  "sorosim_build": {
+    "matlab_version": "26.2.0.3386108 (R2026b)",
+    "coder_version": "26.2",
+    "compiler_name": "gcc",
+    "compiler_version": "15",
+    "configuration": "coder.config(mex), default optimization, double 6x1 inputs"
+  },
+  "solvers": {
+    "SoRoMoX": "Tsit5, fixed 0.0001 s",
+    "SoRoSim": "ode45, RelTol=1e-3, AbsTol=1e-6",
+    "PyElastica": "PositionVerlet, fixed 0.0001 s"
+  },
+  "cases": [
+    {
+      "case": "planar_pcs",
+      "label": "Planar PCS",
+      "measurements": {
+        "pyelastica": {
+          "schema_version": 1,
+          "case": "planar_pcs",
+          "backend": "pyelastica",
+          "units": {
+            "t_ts": "s",
+            "s_ps": "m",
+            "p_ts": "m"
+          },
+          "position_axes": [
+            "x",
+            "y",
+            "z"
+          ],
+          "position_frame": "world",
+          "arc_length_convention": "undeformed backbone, base to tip",
+          "q_convention": "backend-native generalized coordinates; not interchangeable between backends",
+          "package_versions": {
+            "numpy": "2.5.3",
+            "scipy": "1.18.1",
+            "jax": "0.11.2",
+            "soromox": "0.6.0",
+            "pyelastica": "0.3.3.post2",
+            "coomm": "0.1.1"
+          },
+          "source_revision": "89a68ad670c72cd87d183731e7dc57a124c82744",
+          "duration": 3.0,
+          "solver_dt": 0.0001,
+          "save_dt": 0.001,
+          "num_elements": 13,
+          "damping_nu": 0.050020512938892724,
+          "solver": "PositionVerlet",
+          "cpu_affinity": [
+            4
+          ],
+          "first_call_seconds": 5.527437039185315,
+          "samples_seconds": [
+            0.34452540799975395,
+            0.3489565351046622,
+            0.3467712509445846,
+            0.3466518889181316,
+            0.3500705328769982
+          ],
+          "cpu_samples_seconds": [
+            0.34445204700000076,
+            0.3488792099999998,
+            0.34659405599999893,
+            0.34646553299999994,
+            0.3500545329999998
+          ],
+          "repeat_max_state_difference": 0.0,
+          "rollout_sha256": "e6bee28131bcb496e1d73eee14ef4165e5c54254d6cb1be51fefb0dc7ceaa09d",
+          "idle_fraction_before": 0.995,
+          "load_monitor": {
+            "peak_background_busy_fraction": 0.0640802092414996,
+            "mean_background_busy_fraction": 0.01516858023346994,
+            "observed_frequency_khz": {
+              "min": 800000,
+              "max": 5500000,
+              "median": 5452161.0
+            },
+            "observed_task_runtime_s": 12.332416963,
+            "observed_task_runqueue_wait_s": 0.003952206,
+            "scope": "One-second samples across the whole process, including startup and postprocessing. Scheduler wait sums runnable thread waiting, including competition within this process; short-lived threads may be missed. Frequency is sampled scaling_cur_freq, not an integration-weighted clock measurement.",
+            "samples": [
+              {
+                "elapsed_s": 1.011504572816193,
+                "selected_cpu_busy_fraction": 0.9019607843137255,
+                "background_busy_fraction": 0.007741935483870921,
+                "frequency_khz": 5494200,
+                "observed_task_runtime_s": 0.90994781,
+                "observed_task_runqueue_wait_s": 0.000208936
+              },
+              {
+                "elapsed_s": 2.0120810656808317,
+                "selected_cpu_busy_fraction": 0.9,
+                "background_busy_fraction": 0.015263846489315336,
+                "frequency_khz": 5449467,
+                "observed_task_runtime_s": 1.803728015,
+                "observed_task_runqueue_wait_s": 0.001089515
+              },
+              {
+                "elapsed_s": 3.012555212713778,
+                "selected_cpu_busy_fraction": 0.96,
+                "background_busy_fraction": 0.014782608695652177,
+                "frequency_khz": 5482095,
+                "observed_task_runtime_s": 2.767022059,
+                "observed_task_runqueue_wait_s": 0.001146316
+              },
+              {
+                "elapsed_s": 4.013171088881791,
+                "selected_cpu_busy_fraction": 0.96,
+                "background_busy_fraction": 0.0056570931244560585,
+                "frequency_khz": 5498072,
+                "observed_task_runtime_s": 3.725286267,
+                "observed_task_runqueue_wait_s": 0.001334593
+              },
+              {
+                "elapsed_s": 5.013858150690794,
+                "selected_cpu_busy_fraction": 0.98,
+                "background_busy_fraction": 0.014366565084893312,
+                "frequency_khz": 5353470,
+                "observed_task_runtime_s": 4.704417913,
+                "observed_task_runqueue_wait_s": 0.001406387
+              },
+              {
+                "elapsed_s": 6.014267081860453,
+                "selected_cpu_busy_fraction": 1.0,
+                "background_busy_fraction": 0.013931214627775357,
+                "frequency_khz": 5484229,
+                "observed_task_runtime_s": 5.70399824,
+                "observed_task_runqueue_wait_s": 0.001716596
+              },
+              {
+                "elapsed_s": 7.014673782046884,
+                "selected_cpu_busy_fraction": 1.0,
+                "background_busy_fraction": 0.00825369244135532,
+                "frequency_khz": 5411505,
+                "observed_task_runtime_s": 6.704785394,
+                "observed_task_runqueue_wait_s": 0.001929587
+              },
+              {
+                "elapsed_s": 8.015168246813118,
+                "selected_cpu_busy_fraction": 1.0,
+                "background_busy_fraction": 0.0640802092414996,
+                "frequency_khz": 5419193,
+                "observed_task_runtime_s": 7.704337344,
+                "observed_task_runqueue_wait_s": 0.002378296
+              },
+              {
+                "elapsed_s": 9.015592562034726,
+                "selected_cpu_busy_fraction": 0.99,
+                "background_busy_fraction": 0.014795474325500435,
+                "frequency_khz": 5452161,
+                "observed_task_runtime_s": 8.693462068,
+                "observed_task_runqueue_wait_s": 0.002604976
+              },
+              {
+                "elapsed_s": 10.016204163897783,
+                "selected_cpu_busy_fraction": 1.0,
+                "background_busy_fraction": 0.005664488017429248,
+                "frequency_khz": 5500000,
+                "observed_task_runtime_s": 9.693998914,
+                "observed_task_runqueue_wait_s": 0.003068984
+              },
+              {
+                "elapsed_s": 11.016768520697951,
+                "selected_cpu_busy_fraction": 1.0,
+                "background_busy_fraction": 0.013472403302911773,
+                "frequency_khz": 5500000,
+                "observed_task_runtime_s": 10.694766798,
+                "observed_task_runqueue_wait_s": 0.003300576
+              },
+              {
+                "elapsed_s": 12.017186435870826,
+                "selected_cpu_busy_fraction": 1.0,
+                "background_busy_fraction": 0.012216404886561949,
+                "frequency_khz": 5400000,
+                "observed_task_runtime_s": 11.694323734,
+                "observed_task_runqueue_wait_s": 0.003743989
+              },
+              {
+                "elapsed_s": 13.017788002733141,
+                "selected_cpu_busy_fraction": 0.64,
+                "background_busy_fraction": 0.006965607313887734,
+                "frequency_khz": 800000,
+                "observed_task_runtime_s": 12.332416963,
+                "observed_task_runqueue_wait_s": 0.003952206
+              }
+            ]
+          },
+          "summary": {
+            "median_s": 0.3467712509445846,
+            "min_s": 0.34452540799975395,
+            "max_s": 0.3500705328769982,
+            "mean_s": 0.3473951231688261,
+            "std_s": 0.0021663738825016482
+          },
+          "stability": {
+            "coefficient_of_variation": 0.006236051510282256,
+            "range_over_median": 0.01599072836095737,
+            "cpu_to_wall_ratios": [
+              0.9997870665035153,
+              0.9997784104984903,
+              0.999489014893527,
+              0.9994624119351744,
+              0.9999542952762492
+            ],
+            "stable": true,
+            "criterion": "At least five repeats, sample standard deviation / mean <=5%, and (max-min) / median <=10%. All samples are retained; unstable results are flagged, not discarded."
+          },
+          "validation": {
+            "position_rmse_m": 2.2413351806463184e-15,
+            "max_position_difference_m": 1.2475320774791916e-14,
+            "reference_sha256": "8f6e4a09bb1cda386bb52eb3dc468f869fec3aadaf5ec7c467626767a5b9d47b",
+            "num_compared_times": 1501
+          }
+        }
+      },
+      "pyelastica_s": 0.3467712509445846
+    }
+  ],
+  "python_packages": [
+    "Pygments==2.20.0",
+    "ast_serialize==0.5.0",
+    "beartype==0.23.1",
+    "cma==4.4.4",
+    "contourpy==1.3.3",
+    "coomm==0.1.1",
+    "cycler==0.12.1",
+    "diffrax==0.7.2",
+    "equinox==0.13.8",
+    "flake8==7.3.0",
+    "fonttools==4.62.1",
+    "iniconfig==2.3.0",
+    "jax==0.11.2",
+    "jaxlib==0.11.2",
+    "jaxtyping==0.3.9",
+    "kiwisolver==1.5.0",
+    "librt==0.11.0",
+    "lineax==0.1.0",
+    "llvmlite==0.50.0",
+    "matplotlib==3.11.2",
+    "mccabe==0.7.0",
+    "ml_dtypes==0.6.0",
+    "mypy==2.1.0",
+    "mypy_extensions==1.1.0",
+    "numba==0.68.1",
+    "numpy==2.5.3",
+    "opt_einsum==3.4.0",
+    "optimistix==0.1.0",
+    "packaging==26.3",
+    "pathspec==1.1.1",
+    "pillow==13.0.0",
+    "pluggy==1.6.0",
+    "pycodestyle==2.14.0",
+    "pyelastica==0.3.3.post2",
+    "pyflakes==3.4.0",
+    "pyparsing==3.3.2",
+    "pytest==9.0.3",
+    "python-dateutil==2.9.0.post0",
+    "ruff==0.15.12",
+    "scipy==1.18.1",
+    "six==1.17.0",
+    "slsqp-jax==0.21.1",
+    "soromox==0.6.0",
+    "tqdm==4.67.3",
+    "typing_extensions==4.15.0",
+    "wadler_lindig==0.1.7",
+    "warp-lang==1.16.0"
+  ],
+  "thread_environment": {
+    "JAX_PLATFORMS": "cpu",
+    "JAX_ENABLE_COMPILATION_CACHE": "false",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMBA_NUM_THREADS": "1"
+  }
+}

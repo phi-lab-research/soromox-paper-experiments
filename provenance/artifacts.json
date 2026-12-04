@@ -134,8 +134,8 @@
       "bytes": 6895
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/data/benchmark_cpu_runtime.json": {
-      "sha256": "b13315e953e275f6fcd03f168a95ef861728b67f0160130b63c30ab55e95d87d",
-      "bytes": 421766
+      "sha256": "e55a37a2c352bcee1b27f8e25a2d2bf1372ba303a5a31bfa7d9a198e6a0b589d",
+      "bytes": 422285
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/data/pyelastica_calibration.json": {
       "sha256": "c594e46e39ff8b4c468b79d5e0c5d31c81f2924ba8d6852d3e61521bb1612ca6",
@@ -190,16 +190,16 @@
       "bytes": 15385870
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/benchmark_cpu_runtime.pdf": {
-      "sha256": "f7f3b25935ad4a4bc69ff86255779bcd07197a0ae0dfabedd642942d59004936",
-      "bytes": 48075
+      "sha256": "e6fe5052f58ad2148a6d661ffe826b41087d522c6d9990b27bca82ae32f81c36",
+      "bytes": 135762
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/benchmark_cpu_runtime.png": {
-      "sha256": "7d409ba88f3f32bb866ef98644266342f483c6b4b594cc076396c322ab393477",
-      "bytes": 79698
+      "sha256": "39799b2787877054fcc7b3dafc9fc9074f38b47f058d4854ab80fb566097abf9",
+      "bytes": 51756
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/benchmark_cpu_runtime.svg": {
-      "sha256": "4f77577ff61add461f6583e830a33cc888cb8622c25b3463c3ef77f16d3a81ad",
-      "bytes": 54936
+      "sha256": "c1f666d21986216b5c8033c8fedf935d5a01ff73c85744e2bdb18a2fcb28263f",
+      "bytes": 54893
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/pyelastica_calibration.pdf": {
       "sha256": "f0426abda4da523540ab1a3bf767aa7e8acebe0c100c75177ab881c236f21825",
@@ -934,11 +934,11 @@
       "bytes": 5886688
     },
     "paper_results/final_outputs/cpu_simulator_agreement.json": {
-      "sha256": "f6461f6db5de2d93850edcf02bbf31248475a6e9e774e28b4898eaf96aefc2d4",
-      "bytes": 44172
+      "sha256": "840b8a67fac034d63cdfeda2ec66cdb45aadc778274be77622fdcb78f8583d42",
+      "bytes": 44916
     },
     "paper_results/final_outputs/cpu_simulator_agreement.svg": {
-      "sha256": "02b9f3d7a94c32d3a7eb9f0ff2f3b9d410fca78273caf0ff12ab3e4500803765",
+      "sha256": "fc0893be906acd323590762f56dc9fd97fe2b6e2001613487ee44ea8e6de31ca",
       "bytes": 593840
     },
     "paper_results/final_outputs/cpu_simulator_agreement.png": {
@@ -946,7 +946,7 @@
       "bytes": 645334
     },
     "paper_results/final_outputs/cpu_simulator_agreement.pdf": {
-      "sha256": "59a82ac4ca47b4bedbbe67fcc60b673ddf6040e24b3bbdc277cfcb3323d08b7d",
+      "sha256": "fc7aa55d187ede36e0f8d51099eef51c21fc0c5466955cf7dea5f4ad63290164",
       "bytes": 386109
     },
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/paper_snapshots/planar_pcs_2.png": {
@@ -1116,6 +1116,10 @@
     "paper_results/secIVa_benchmarking_sequential_cpu/outputs/videos/videos.json": {
       "sha256": "eacc1b88a515e1da90254385e241bd5d84d4b5b706f646c0b8b91510ac03bdac",
       "bytes": 32797
+    },
+    "paper_results/secIVa_benchmarking_sequential_cpu/data/benchmark_cpu_planar_pyelastica_refresh.json": {
+      "sha256": "40f16daf0cf1cb1c82e9112b6109d9dc0a2f338769a1d75013e0390fb2170489",
+      "bytes": 19702
     }
   },
   "artifact_updates": {
@@ -1186,8 +1190,14 @@
         "jax_platform": "cpu",
         "measurement_provenance": {
           "soromox": "Remeasured with the pinned origin/main revision on CPU 4, using the same dependencies and protocol.",
-          "sorosim_and_pyelastica": "Retained from the validated 2026-11-30T20:53:16.076268+00:00 batch on the same host and CPU 4, with unchanged implementations, model parameters, solvers and recording intervals. Its generator revision was c099ea659c39d37b9b3bc0d55f76b244ff20a10c; SoRoSim kernel hashes/build metadata in this report belong to that retained batch.",
-          "package_versions": "soromox_installation.revision identifies the installed Git source. Per-measurement metadata records package versions for each environment."
+          "sorosim_and_pyelastica": "Except for planar PyElastica, retained from the validated 2026-11-30T20:53:16.076268+00:00 batch on the same host and CPU 4, with unchanged implementations, model parameters, solvers and recording intervals. Its generator revision was c099ea659c39d37b9b3bc0d55f76b244ff20a10c; SoRoSim kernel hashes/build metadata in this report belong to that retained batch.",
+          "package_versions": "soromox_installation.revision identifies the installed Git source. Per-measurement metadata records package versions for each environment.",
+          "planar_pyelastica": {
+            "report": "data/benchmark_cpu_planar_pyelastica_refresh.json",
+            "source_revision": "89a68ad670c72cd87d183731e7dc57a124c82744",
+            "timestamp_utc": "2026-12-04T16:29:44.753475+00:00",
+            "description": "Remeasured on CPU 4 with 13 elements and damping 0.050020512938892724 after a 10-second quiet interval, using the same pinned environment, solver, recording interval, warmup and repetition count."
+          }
         },
         "excluded_attempts": "One complex GVS SoRoSim batch failed stability; full samples retained in report and excluded from plotted timings."
       }
