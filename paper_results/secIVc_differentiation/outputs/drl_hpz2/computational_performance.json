@@ -330,6 +330,6 @@
   },
   "metric": "median AD runtime / median custom-rule runtime",
   "custom_mode": "Analytical rules where supported, with AD fallback; not a claim of analytical support for every system",
-  "composer_sha256": "1f902a5218b961149e38a86cd6f287603a37961979842d2bf9b955a7eee2582b",
-  "pdf_sha256": "41346ae5486a6bd19d47439717e1b848015f2e401eafc80adc2c9497d9092d97"
+  "composer_sha256": "775349b2d4b2acba5042b6373aabfa5871878f34e8a9721ddaa475f6e4d11499",
+  "pdf_sha256": "1136e750da17bfc0b8f140129ac944f509e81dac2da5250d5a68c24edb34dc32"
 }

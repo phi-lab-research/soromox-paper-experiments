@@ -210,7 +210,9 @@ def compose(
         }
     )
     fig, axes = plt.subplots(1, 2, figsize=(180 / 25.4, 70 / 25.4))
-    fig.subplots_adjust(left=0.075, right=0.985, bottom=0.19, top=0.94, wspace=0.30)
+    # Reserve footer space only when an omission notice is actually present.
+    bottom = 0.19 if audit["failed_cases"] else 0.12
+    fig.subplots_adjust(left=0.075, right=0.985, bottom=bottom, top=0.94, wspace=0.30)
     draw_scaling(axes[0], gpu_data)
     ax = axes[1]
     for system in systems:
