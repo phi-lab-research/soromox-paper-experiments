@@ -6,12 +6,14 @@ CPU derivative speedup versus segment count. No figure is copied to Overleaf.
 
 ## Setup
 
-Use a SoRoMoX checkout containing the derivative support from merged PR #261.
-The current workstation figure uses merged PR #264 at
-`48903ad85c25dede3ff9a94dcd51a9bfa7a04d5e`, which uses contracted CPU state
-derivatives at every size. See [the run notes](RESULTS_drl_hpz2.md) for the pinned
-source, results, and reproduction commands. The experiments project's
-published `soromox==0.6.0` dependency alone does not identify that implementation.
+The current PCS/GVS figure uses [SoRoMoX PR #276](https://github.com/phi-lab-research/soromox/pull/276)
+at `a7ff601a86909740119eb9f82031394fe2b0f232`, including the GVS analytical
+state derivatives from its base branch. Both systems were evaluated at this
+same revision. Of 130 cases, 120 passed; GVS full Jacobians at 16–32 segments
+failed numerical agreement and are omitted with an explicit figure notice.
+See [the run notes](RESULTS_drl_hpz2.md) for validation details, source pin, and
+reproduction commands. The published `soromox==0.6.0` dependency alone does not
+identify this implementation.
 After installing the project environment, point `PYTHONPATH` at the desired
 checkout's `src` directory (or install that checkout into your environment):
 
@@ -29,7 +31,7 @@ version alone cannot distinguish the historical implementations.
 
 ```bash
 uv run python paper_results/secIVc_differentiation/code/generate_derivative_benchmark.py \
-  --systems PCS --segment-counts 1 2 4 6 8 10 12 14 16 20 24 28 32 \
+  --systems PCS GVS --segment-counts 1 2 4 6 8 10 12 14 16 20 24 28 32 \
   --output paper_results/secIVc_differentiation/data/cpu_derivatives.json
 ```
 
@@ -78,25 +80,24 @@ Every pair must have finite derivatives and pass elementwise agreement checks
 (default rtol 1e-7, atol 1e-8) before it is saved. These checks compare two
 implementations; they do not independently establish physical accuracy.
 
-`custom` means optional analytical rules plus AD fallback. The script does not
-assume that GVS or every other family has analytical forward dynamics. Until
-those rules exist, its measurements are fallback-mode comparisons, not evidence
-of analytical GVS speedup. The same script will exercise new hooks when added.
+`custom` means optional analytical rules plus AD fallback. PR #276 supplies
+analytical state derivatives for the PCS/GVS configurations used here. Support
+for another model or input should be checked at the selected source revision;
+custom mode alone does not guarantee analytical coverage or a speedup.
 
 ## Plot
 
 ```bash
 uv run python paper_results/secIVc_differentiation/code/plot_computational_performance.py \
   --derivatives paper_results/secIVc_differentiation/data/cpu_derivatives.json \
-  --systems pcs
+  --systems pcs gvs
 ```
 
-When GVS measurements are available, pass `--systems pcs gvs`; the same panel
-supports both. Multiple JSON files can follow `--derivatives`, provided their
-settings, CPU, runtime versions, generator/factory hashes and segment grids
-match, with no duplicate cases. Source revisions are retained in the figure
-metadata, allowing newly added GVS hooks to be evaluated later. Rebenchmark PCS
-at that revision for a contemporaneous paper comparison.
+The current figure includes PCS and GVS in the same panel. Multiple JSON files
+can follow `--derivatives`, provided their settings, CPU, runtime versions,
+generator/factory hashes and segment grids match, with no duplicate cases.
+Source revisions are retained in figure metadata. Measure both systems at the
+same revision for a contemporaneous comparison.
 
 Outputs are `paper_results/final_outputs/computational_performance.{pdf,svg,png,json}`
 at 180 x 70 mm. Compact legends explain the model/size encodings in panel A
@@ -111,7 +112,12 @@ Every measured size is marked, with sparse major ticks for readability. Lines
 connect measurements, not fits.
 
 The plotter rejects failed/incomplete grids, duplicate comparisons, nonfinite
-samples, altered speedup values, and incompatible measurement settings. Use
+samples, altered speedup values, and incompatible measurement settings by default.
+For a completed run with recorded failures, `--allow-failed-cases` plots only
+validated timings, leaves gaps at failed cases, adds a visible omission notice,
+and records the failed case identifiers in figure provenance. Missing cases
+without failure records remain errors. The current PR #276 figure uses this
+option; do not interpret the omitted GVS Jacobians as validated measurements. Use
 `--output-dir /tmp/derivative-preview` for smoke figures. Do not commit local
 smoke timings as publication measurements. The caption is a template: list only
 the system families actually included, and specify hardware and revisions.

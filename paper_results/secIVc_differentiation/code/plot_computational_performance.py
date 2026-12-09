@@ -79,10 +79,10 @@ ENVIRONMENT_KEYS = (
 )
 
 
-def load_measurements(paths, systems, queries):
+def load_measurements(paths, systems, queries, allow_failed_cases=False):
     """Reject incomplete, duplicate, invalid, or incompatible comparisons."""
     result, seen, settings_ref, environment_ref = [], set(), None, None
-    audits = []
+    audits, failed_cases = [], []
     for path in paths:
         document = json.loads(path.read_text())
         if (
@@ -90,7 +90,7 @@ def load_measurements(paths, systems, queries):
             or document.get("protocol") != "cpu-identity-full-strain-v1"
         ):
             raise ValueError(f"Unsupported derivative data format: {path}")
-        if document["failures"]:
+        if document["failures"] and not allow_failed_cases:
             raise ValueError(f"Benchmark contains failed cases: {path}")
         settings = {k: document["settings"][k] for k in PROTOCOL_KEYS}
         if settings_ref is not None and settings != settings_ref:
@@ -103,6 +103,20 @@ def load_measurements(paths, systems, queries):
             for n in document["settings"]["segment_counts"]
             for q in queries
         }
+        failed = set()
+        for failure in document["failures"]:
+            if not all(k in failure for k in ("system", "segments", "query", "error")):
+                raise ValueError("Incomplete failure record")
+            if failure["system"] not in systems or failure["query"] not in queries:
+                continue
+            key = (failure["system"], failure["segments"], failure["query"])
+            if key in seen or key not in wanted:
+                raise ValueError(f"Duplicate or unexpected failed case: {key}")
+            seen.add(key)
+            failed.add(key)
+            failed_cases.append(
+                {k: failure[k] for k in ("system", "segments", "query")}
+            )
         found = set()
         for row in document["results"]:
             if row["system"] not in systems or row["query"] not in queries:
@@ -141,20 +155,24 @@ def load_measurements(paths, systems, queries):
             if not np.isclose(speedup, row["speedup"], rtol=1e-12, atol=0):
                 raise ValueError(f"Inconsistent speedup: {key}")
             result.append(row)
-        if found != wanted:
+        if found | failed != wanted:
             raise ValueError(f"Incomplete or unexpected measurement grid: {path}")
         audits.append(
             {"file": path.name, "sha256": sha256(path), "run_id": document["run_id"]}
         )
     if set(r["system"] for r in result) != set(systems):
         raise ValueError("Missing requested system")
-    grids = [{r["segments"] for r in result if r["system"] == s} for s in systems]
+    grids = [
+        {r["segments"] for r in result + failed_cases if r["system"] == s}
+        for s in systems
+    ]
     if any(grid != grids[0] for grid in grids):
         raise ValueError("Systems must use the same segment-count sweep")
     return result, {
         "inputs": audits,
         "settings": settings_ref,
         "environment": environment_ref,
+        "failed_cases": failed_cases,
         "soromox_revisions": sorted(
             {
                 r["environment"].get("soromox_source_revision")
@@ -166,13 +184,15 @@ def load_measurements(paths, systems, queries):
     }
 
 
-def compose(paths, gpu_csv, output, systems, queries, force=False):
+def compose(
+    paths, gpu_csv, output, systems, queries, force=False, allow_failed_cases=False
+):
     name = "computational_performance"
     if not force and any(
         (output / f"{name}.{ext}").exists() for ext in ("pdf", "svg", "png", "json")
     ):
         raise FileExistsError("Figure exists; pass --force")
-    rows, audit = load_measurements(paths, systems, queries)
+    rows, audit = load_measurements(paths, systems, queries, allow_failed_cases)
     gpu_data, gpu_audit = audit_measurements(gpu_csv)
     plt.style.use(PAPER_STYLE_PATH)
     plt.rcParams.update(
@@ -196,13 +216,20 @@ def compose(paths, gpu_csv, output, systems, queries, force=False):
     for system in systems:
         style, marker = SYSTEM_STYLES[system]
         for query in queries:
-            group = sorted(
-                (r for r in rows if r["system"] == system and r["query"] == query),
-                key=lambda r: r["segments"],
-            )
+            group = {
+                r["segments"]: r["speedup"]
+                for r in rows
+                if r["system"] == system and r["query"] == query
+            }
+            failed_sizes = {
+                r["segments"]
+                for r in audit["failed_cases"]
+                if r["system"] == system and r["query"] == query
+            }
+            sizes = sorted(set(group) | failed_sizes)
             ax.plot(
-                [r["segments"] for r in group],
-                [r["speedup"] for r in group],
+                sizes,
+                [group.get(n, np.nan) for n in sizes],
                 color=QUERY_COLORS[query],
                 ls=style,
                 marker=marker,
@@ -243,7 +270,7 @@ def compose(paths, gpu_csv, output, systems, queries, force=False):
                 )
                 for s in systems
             ],
-            loc="center left",
+            loc="upper right",
             frameon=False,
             handlelength=2.1,
             handletextpad=0.55,
@@ -251,7 +278,7 @@ def compose(paths, gpu_csv, output, systems, queries, force=False):
             labelspacing=0.3,
         )
     ax.axhline(1, color="#777777", ls=(0, (1, 2)), lw=0.7, zorder=0)
-    sizes = sorted({r["segments"] for r in rows})
+    sizes = sorted({r["segments"] for r in rows + audit["failed_cases"]})
     ax.set_xscale("linear")
     ax.set_yscale("log", base=2)
     # Equal distances represent equal increases in system complexity. Keep
@@ -271,7 +298,7 @@ def compose(paths, gpu_csv, output, systems, queries, force=False):
     ax.set_xlim(min(sizes) - margin, max(sizes) + margin)
     speedups = [r["speedup"] for r in rows] + [1.0]
     # Reserve space for the query legend above early Jacobian speedups.
-    low, high = min(speedups) / 1.2, max(speedups) * 2.2
+    low, high = min(speedups) / 1.2, max(speedups) * (8 if len(systems) > 1 else 2.2)
     ax.set_ylim(low, high)
     ticks = [
         2.0**i
@@ -281,6 +308,14 @@ def compose(paths, gpu_csv, output, systems, queries, force=False):
     ax.set_yticks(ticks, [f"{t:g}" for t in ticks])
     ax.set_xlabel(r"Segments $N$")
     ax.set_ylabel("CPU derivative speedup")
+    if audit["failed_cases"]:
+        fig.text(
+            0.73,
+            0.015,
+            f"{len(audit['failed_cases'])} failed comparisons omitted; see validation notes.",
+            ha="center",
+            fontsize=6,
+        )
     for letter, ax in zip("AB", axes, strict=True):
         ax.text(
             -0.13, 1.025, letter, transform=ax.transAxes, fontweight="bold", fontsize=10
@@ -334,6 +369,11 @@ def main():
     )
     p.add_argument("--output-dir", type=Path, default=PAPER / "final_outputs")
     p.add_argument("--force", action="store_true")
+    p.add_argument(
+        "--allow-failed-cases",
+        action="store_true",
+        help="Plot validated cases with gaps for explicitly recorded failures and a notice.",
+    )
     args = p.parse_args()
     print(
         compose(
@@ -343,6 +383,7 @@ def main():
             args.systems,
             args.queries,
             args.force,
+            args.allow_failed_cases,
         )
     )
 

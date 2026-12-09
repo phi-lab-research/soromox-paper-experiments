@@ -1,4 +1,4 @@
-% Caption template; include only measured families and fill in hardware/revision.
+% Current PCS/GVS comparison; source and validation details are in RESULTS_drl_hpz2.md.
 \textbf{Parallel simulation and efficient differentiation.}
 (\textbf{A}) Aggregate simulation throughput versus parallel environments.
 Blue, teal, orange, and burgundy denote articulated, planar PCS, spatial PCS,
@@ -8,8 +8,8 @@ identify $N=1,2,4,8,16,32$, respectively.
 runtime divided by median runtime with analytical rules enabled.
 Blue, teal, gold, burgundy, and orange denote state JVP, state VJP,
 forward-mode full Jacobian, reverse-mode full Jacobian, and rollout-loss
- gradient, respectively. Solid lines/circles denote PCS; dashed lines/squares
- denote GVS when included; dotted lines/triangles denote planar PCS when included.
+gradient, respectively. Solid lines/circles denote PCS; dashed lines/squares
+denote GVS. GVS uses a zero-order strain basis.
 All strain components are active in every segment, with identity actuation
 and five Gauss points. The rollout loss differentiates the mean squared final
 state with respect to initial state and controls through eight explicit Euler
@@ -17,3 +17,6 @@ steps of $10^{-4}$ s, holding physical parameters fixed. Timings exclude
 compilation and use the median of ten blocks of five synchronized calls after
 three warmups. Dotted horizontal lines mark unity; connecting lines are visual
 guides. Panel A uses Warp for continuum systems; panel B uses JAX on CPU.
+
+GVS full Jacobians at $N=16,20,24,28,32$ failed numerical agreement
+($\mathrm{rtol}=10^{-7}$, $\mathrm{atol}=2\times10^{-5}$) and are omitted.

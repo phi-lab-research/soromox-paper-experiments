@@ -1,9 +1,9 @@
 {
   "inputs": [
     {
-      "file": "pcs_cpu_drl_hpz2_merged.json",
-      "sha256": "0e7e20a56370c53a0859f8c3a6e53102f56c80bf503aa23029b0d7d7fe107003",
-      "run_id": "347d9629-4e37-4230-bb7c-94a3c3df4cdc"
+      "file": "pcs_gvs_cpu_drl_hpz2_pr276.json",
+      "sha256": "867256d6fe14fd9f861f49c14a17fa7b687a9f6dbfecd32cbdf78bf2c073e578",
+      "run_id": "6a3367b5-344e-4c5c-8b64-1af16b9a0f55"
     }
   ],
   "settings": {
@@ -30,8 +30,60 @@
     "generator_sha256": "96195943eabdc3772d93f0dc9049fc2ccd222f00d15d61459792316aba57b26c",
     "factory_sha256": "a6bf3c67ea6e6501b138b61c0cf37a19ac8f9c5dbb802de9263bb9e0060b8397"
   },
+  "failed_cases": [
+    {
+      "system": "gvs",
+      "segments": 16,
+      "query": "state_jacfwd"
+    },
+    {
+      "system": "gvs",
+      "segments": 16,
+      "query": "state_jacrev"
+    },
+    {
+      "system": "gvs",
+      "segments": 20,
+      "query": "state_jacfwd"
+    },
+    {
+      "system": "gvs",
+      "segments": 20,
+      "query": "state_jacrev"
+    },
+    {
+      "system": "gvs",
+      "segments": 24,
+      "query": "state_jacfwd"
+    },
+    {
+      "system": "gvs",
+      "segments": 24,
+      "query": "state_jacrev"
+    },
+    {
+      "system": "gvs",
+      "segments": 28,
+      "query": "state_jacfwd"
+    },
+    {
+      "system": "gvs",
+      "segments": 28,
+      "query": "state_jacrev"
+    },
+    {
+      "system": "gvs",
+      "segments": 32,
+      "query": "state_jacfwd"
+    },
+    {
+      "system": "gvs",
+      "segments": 32,
+      "query": "state_jacrev"
+    }
+  ],
   "soromox_revisions": [
-    "48903ad85c25dede3ff9a94dcd51a9bfa7a04d5e"
+    "a7ff601a86909740119eb9f82031394fe2b0f232"
   ],
   "gpu": {
     "rows": 264,
@@ -276,7 +328,8 @@
   ],
   "derivative_xscale": "linear",
   "systems": [
-    "pcs"
+    "pcs",
+    "gvs"
   ],
   "queries": [
     "state_jvp",
@@ -322,6 +375,6 @@
   },
   "metric": "median AD runtime / median custom-rule runtime",
   "custom_mode": "Analytical rules where supported, with AD fallback; not a claim of analytical support for every system",
-  "composer_sha256": "bb998fee8d54483698b46f94ed19e3a299f4ef500f41e616ba992d0e9c85ea6d",
-  "pdf_sha256": "a7a4e7ad9f541211815254e820571280b3b349b320832e8a1724a6dfc539f19c"
+  "composer_sha256": "1f902a5218b961149e38a86cd6f287603a37961979842d2bf9b955a7eee2582b",
+  "pdf_sha256": "a9159372e85fcc7d3ecdf981efe56e9ccc194a21394166eb9e21c21f317c9219"
 }

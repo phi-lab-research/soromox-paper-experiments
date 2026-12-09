@@ -196,3 +196,77 @@ def test_combined_figure_preserves_gpu_bands_and_labels(tmp_path, monkeypatch):
     metadata = json.loads(output.with_suffix(".json").read_text())
     assert metadata["query_colors"] == plotter.QUERY_COLORS
     assert metadata["dimensions_mm"] == [180, 70]
+
+
+def test_explicit_failures_require_opt_in_and_exact_coverage(tmp_path):
+    doc = document()
+    row = doc["results"].pop()
+    failure = {k: row[k] for k in ("system", "segments", "query")}
+    failure["error"] = "Numerical agreement failed"
+    doc["failures"] = [failure]
+    path = write(tmp_path, doc)
+    with pytest.raises(ValueError, match="failed cases"):
+        plotter.load_measurements([path], ["pcs", "gvs"], generator.QUERIES)
+    rows, audit = plotter.load_measurements(
+        [path], ["pcs", "gvs"], generator.QUERIES, allow_failed_cases=True
+    )
+    assert len(rows) == 19 and len(audit["failed_cases"]) == 1
+    doc["results"].pop()
+    with pytest.raises(ValueError, match="Incomplete"):
+        plotter.load_measurements(
+            [write(tmp_path, doc)], ["pcs", "gvs"], generator.QUERIES, True
+        )
+    doc["results"].append(row)
+    with pytest.raises(ValueError, match="Duplicate"):
+        plotter.load_measurements(
+            [write(tmp_path, doc)], ["pcs", "gvs"], generator.QUERIES, True
+        )
+
+
+def test_failed_measurement_breaks_curve_and_adds_notice(tmp_path, monkeypatch):
+    import matplotlib.figure
+
+    doc = document()
+    doc["settings"]["segment_counts"] = [1, 2, 3]
+    third = [
+        dict(r, segments=3, num_velocities=18)
+        for r in doc["results"]
+        if r["segments"] == 1
+    ]
+    doc["results"].extend(third)
+    failed = next(
+        r
+        for r in doc["results"]
+        if (r["system"], r["segments"], r["query"]) == ("gvs", 2, "state_jacfwd")
+    )
+    doc["results"].remove(failed)
+    doc["failures"] = [
+        {k: failed[k] for k in ("system", "segments", "query")}
+        | {"error": "Numerical agreement failed"}
+    ]
+    inspected = []
+
+    def check(fig, *args, **kwargs):
+        curve = fig.axes[1].lines[7]  # GVS forward Jacobian.
+        np.testing.assert_array_equal(curve.get_xdata(), [1, 2, 3])
+        np.testing.assert_allclose(curve.get_ydata(), [2, np.nan, 2], equal_nan=True)
+        assert any("1 failed comparisons omitted" in t.get_text() for t in fig.texts)
+        inspected.append(True)
+
+    monkeypatch.setattr(matplotlib.figure.Figure, "savefig", check)
+    monkeypatch.setattr(plotter, "sha256", lambda path: "test")
+    # Supply an empty SVG because compose normalizes its trailing whitespace.
+    output = tmp_path / "figure"
+    output.mkdir()
+    (output / "computational_performance.svg").write_text("")
+    plotter.compose(
+        [write(tmp_path, doc)],
+        REPO
+        / "paper_results/secIVb_parallel_rollouts_gpu/data/parallel_rollout_benchmark.csv",
+        output,
+        ["pcs", "gvs"],
+        list(generator.QUERIES),
+        True,
+        True,
+    )
+    assert len(inspected) == 3
