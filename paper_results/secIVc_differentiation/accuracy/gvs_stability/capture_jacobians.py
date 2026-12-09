@@ -1,4 +1,4 @@
-"""Capture GVS Jacobians and inputs for the independent precision reference.
+"""Capture PCS or GVS Jacobians and inputs for the independent precision reference.
 
 Run with PYTHONPATH selecting the SoRoMoX revision under investigation. The
 reference accepts only the fixed-base, zero-order, fully active benchmark model.
@@ -26,6 +26,7 @@ from soromox.systems.gvs import _dynamics as spatial
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--system", choices=("pcs", "gvs"), default="gvs")
     parser.add_argument("--segments", type=int, default=32)
     parser.add_argument("--output-prefix", type=Path, required=True)
     args = parser.parse_args()
@@ -33,7 +34,7 @@ def main():
     if jax.default_backend() != "cpu":
         raise ValueError("Run this CPU check with JAX_PLATFORMS=cpu")
     model = build_system_with_gauss_points(
-        get_system_registry()["gvs"], args.segments, 5, backend="jax"
+        get_system_registry()[args.system], args.segments, 5, backend="jax"
     )
     keys = jax.random.split(jax.random.PRNGKey(0), 4)
     q = 1e-3 * jax.random.normal(keys[0], (model.num_coordinates,))
@@ -57,13 +58,27 @@ def main():
                 arrays[f"{prefix}_{name}"] = np.asarray(jax.jit(fn)(state))
     # Only structural node layout and physical constants come from SoRoMoX.
     # The reference evaluates the spatial dynamics independently in NumPy.
-    ji, ci, ck, order, indices, inertias = spatial._node_layout(model, q.dtype)
-    assert len(ji) == 0 and not model.floating_base
-    b1, b2 = model.B_Z1[ci, ck], model.B_Z2[ci, ck]
-    np.testing.assert_array_equal(b1, b2)
-    widths = model.segment_lengths[ci] * (
-        model.integration_points[ci, ck + 1] - model.integration_points[ci, ck]
-    )
+    assert not model.floating_base
+    if args.system == "gvs":
+        ji, ci, ck, order, indices, inertias = spatial._node_layout(model, q.dtype)
+        assert len(ji) == 0
+        b1, b2 = model.B_Z1[ci, ck], model.B_Z2[ci, ck]
+        np.testing.assert_array_equal(b1, b2)
+        widths = (
+            model.segment_lengths[ci]
+            * (model.integration_points[ci, ck + 1] - model.integration_points[ci, ck])
+        )[order]
+        reference = model.xi_ref_Z1[ci, ck][order]
+        basis = b1[order]
+        base_gravity = spatial._prepare(model, q, v)[1][3]
+    else:
+        from soromox.systems.pcs import _spatial
+
+        omega, basis, indices, inertias = model._inertial_motion_nodes(q)
+        # PCS nodes already absorb interval length into their integrated twist.
+        widths = np.ones(len(indices))
+        reference = omega - jnp.einsum("nij,nj->ni", basis, q[indices])
+        base_gravity = _spatial.prepare(model, q, v)[1][3]
 
     def force(z):
         return model._applied_force(z[: q.size], z[q.size :], u, jnp.zeros_like(v))
@@ -83,15 +98,16 @@ def main():
         str(prefix) + "_reference_inputs.npz",
         state=state,
         indices=indices,
-        widths=widths[order],
-        reference=model.xi_ref_Z1[ci, ck][order],
-        basis=b1[order],
+        widths=widths,
+        reference=reference,
+        basis=basis,
         inertias=inertias,
-        base_gravity=spatial._prepare(model, q, v)[1][3],
+        base_gravity=base_gravity,
         force=f,
         force_jac=fj,
     )
     metadata = {
+        "system": args.system,
         "segments": args.segments,
         "seed": 0,
         "state_noise": 1e-3,

@@ -270,3 +270,19 @@ def test_failed_measurement_breaks_curve_and_adds_notice(tmp_path, monkeypatch):
         True,
     )
     assert len(inspected) == 3
+
+
+def test_per_system_cpu_affinity_is_recorded_and_consistent(tmp_path):
+    doc = document()
+    for row in doc["results"]:
+        row["environment"]["cpu_affinity"] = [7 if row["system"] == "pcs" else 6]
+    rows, audit = plotter.load_measurements(
+        [write(tmp_path, doc)], ["pcs", "gvs"], generator.QUERIES
+    )
+    assert len(rows) == 20
+    assert audit["cpu_affinity_by_system"] == {"pcs": [7], "gvs": [6]}
+    doc["results"][0]["environment"]["cpu_affinity"] = [3]
+    with pytest.raises(ValueError, match="Mixed CPU affinity within a system"):
+        plotter.load_measurements(
+            [write(tmp_path, doc)], ["pcs", "gvs"], generator.QUERIES
+        )

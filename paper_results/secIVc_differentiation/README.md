@@ -6,12 +6,11 @@ CPU derivative speedup versus segment count. No figure is copied to Overleaf.
 
 ## Setup
 
-The current figure combines a fresh GVS CPU sweep with spatial block elimination
-from [SoRoMoX PR #276](https://github.com/phi-lab-research/soromox/pull/276), source
-`032bc8657722fbbba8555916426eb00ed4a886e9`, and the retained PCS measurements at
-`a7ff601a86909740119eb9f82031394fe2b0f232`. PCS uses its existing solver. These are
-separate runs with the same protocol, hardware, runtime versions, and benchmark
-script hashes. Source revisions remain explicit in the records and provenance.
+The current figure uses fresh PCS and GVS CPU sweeps with spatial block
+elimination in both differentiation modes. PCS uses [SoRoMoX PR #279](https://github.com/phi-lab-research/soromox/pull/279)
+and GVS uses [PR #278](https://github.com/phi-lab-research/soromox/pull/278), including
+its structural constant-strain simplification. Source revisions, script hashes,
+and CPU affinity remain explicit in every measurement.
 See [the run notes](RESULTS_drl_hpz2.md) for numerical validation and reproduction.
 The published dependency version alone does not identify this implementation.
 After installing the project environment, point `PYTHONPATH` at the desired
@@ -89,8 +88,8 @@ custom mode alone does not guarantee analytical coverage or a speedup.
 
 ```bash
 uv run python paper_results/secIVc_differentiation/code/plot_computational_performance.py \
-  --derivatives paper_results/secIVc_differentiation/data/pcs_cpu_drl_hpz2_pr276_retained.json \
-    paper_results/secIVc_differentiation/data/gvs_cpu_drl_hpz2_articulated.json \
+  --derivatives paper_results/secIVc_differentiation/data/pcs_cpu_drl_hpz2_spatial.json \
+    paper_results/secIVc_differentiation/data/gvs_cpu_drl_hpz2_spatial.json \
   --systems pcs gvs --output-dir paper_results/secIVc_differentiation/outputs/drl_hpz2 --force
 ```
 
@@ -115,6 +114,8 @@ connect measurements, not fits.
 
 The plotter rejects failed/incomplete grids, duplicate comparisons, nonfinite
 samples, altered speedup values, and incompatible measurement settings by default.
+CPU affinity must remain consistent within each system; separate systems may
+use different pinned cores on the same CPU, recorded in figure provenance.
 For a completed run with recorded failures, `--allow-failed-cases` plots only
 validated timings, leaves gaps at failed cases, adds a visible omission notice,
 and records the failed case identifiers in figure provenance. Missing cases
@@ -124,8 +125,8 @@ smoke timings as publication measurements. The caption is a template: list only
 the system families actually included, and specify hardware and revisions.
 
 
-## GVS precision validation
+## PCS and GVS precision validation
 
-[GVS_STABILITY.md](GVS_STABILITY.md) documents the accepted spatial solver's
+[GVS_STABILITY.md](GVS_STABILITY.md) documents both spatial solvers’
 independent extended-precision reference and regression coverage. The performance
 dataset records the actual source revision and validation result for each case.

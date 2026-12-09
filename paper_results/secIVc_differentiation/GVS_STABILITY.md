@@ -1,60 +1,52 @@
-# GVS spatial-solver validation
+# PCS and GVS spatial-solver validation
 
-The CPU solver in SoRoMoX commit `032bc8657722fbbba8555916426eb00ed4a886e9`
-eliminates local segment coordinates from tip to base and recovers accelerations
-from base to tip. Local inertia blocks include distributed quadrature inertia
-and optional tip inertia. This avoids the global dense mass matrix in forward
-dynamics, without regularization or a segment-count threshold.
+The current independent captures use the clean benchmark commits listed in
+[the run notes](RESULTS_drl_hpz2.md). PCS and GVS both solve the spatial inertia
+equation in ordinary AD and analytical mode. GPU routing remains unchanged.
 
-Both ordinary AD and analytical mode differentiate the same spatial inertia
-equation. Ordinary mode differentiates the recursive action with JAX; custom mode
-uses analytical inertial derivatives. The GPU route retains its dense solve.
-The full clean-commit CPU sweep and paper figure are reported in
-[RESULTS_drl_hpz2.md](RESULTS_drl_hpz2.md).
+The reference evaluates all 384 state columns at N=32 using NumPy extended
+precision on Linux x86_64 (epsilon 1.0842e-19), Taylor matrix exponentials and
+Jacobians, direct quadrature, an independent Cholesky solve, and complex-step
+differentiation. Only structural node constants, physical parameters, and
+verified affine applied-force coefficients are exported from SoRoMoX.
+PCS interval lengths are absorbed into exported integrated twists and bases.
+The reference covers the fixed-base, fully active constant-strain benchmark
+models. The tolerance is `rtol=1e-7, atol=2e-5`.
 
-## Independent reference
+| System | Acceleration max error | AD Jacobian max error | Analytical Jacobian max error | Violating Jacobian entries |
+| --- | ---: | ---: | ---: | ---: |
+| PCS | 2.07e-08 | 4.33e-06 | 4.47e-06 | 0 |
+| GVS | 3.36e-09 | 2.5e-06 | 3.03e-06 | 0 |
 
-The reference uses NumPy extended precision on Linux x86_64 (epsilon 1.0842e-19),
-Taylor matrix exponentials/Jacobians, direct quadrature `J.T I J`, an independent
-Cholesky implementation, and complex-step differentiation. It evaluates all
-**384 state columns at N=32** without production dynamics or derivative kernels.
-Structural node layout, physical constants, and affine applied-force coefficients
-come from the benchmark model. The exporter verifies that affine relation.
-This reference covers the fixed-base, zero-order, fully active GVS benchmark.
+Changing the complex step from 1e-20 to 1e-14 and Taylor order from 30 to 40
+changes the seven checked columns by at most 2.36e-09 (PCS), 2.08e-08 (GVS).
 
-Changing the complex step from 1e-20 to 1e-14 and Taylor order from 30 to 40 changes
-the seven checked columns by at most 2.09e-8. The full comparison uses
-**rtol=1e-7, atol=2e-5**.
+Regression coverage:
 
-| Quantity | Maximum absolute error | Violating entries |
-| --- | ---: | ---: |
-| Acceleration | 3.36e-9 | 0 |
-| AD forward Jacobian | 2.51e-6 | 0 |
-| AD reverse Jacobian | 2.51e-6 | 0 |
-| Analytical forward Jacobian | 3.03e-6 | 0 |
-| Analytical reverse Jacobian | 3.03e-6 | 0 |
+- GVS: 33 CPU tests (nine structural/constant-strain checks plus 24 existing
+  derivative tests) and nine focused GPU tests pass. Coverage includes scaled
+  bases, curved reference strains, higher-order and nonpolynomial exclusions,
+  reference-strain parameter directions, full Jacobians, and second derivatives.
+- PCS: 40 CPU regression tests (16 PCS plus 24 GVS) pass after sharing the
+  factorization algorithm. Three additional routing/physics checks and one
+  density-parameter JVP check pass. Six GPU checks pass. Floating bases,
+  custom inertias, input derivatives, and unsupported paths remain covered.
+- Ruff, formatting, and whitespace checks pass for the source changes.
+  GitHub documentation builds pass; CI test jobs are skipped for these drafts.
 
-These captures were made before committing the implementation. Every file in
-`accuracy/gvs_stability/articulated/manifest.json` matches source commit `032bc865`
-exactly. Capture metadata retains the actual source state at measurement time.
-The performance sweep is a separate run on the clean committed checkout.
+Current captures, reference inputs, complete reference columns, convergence
+checks, comparisons, and test logs are in [accuracy/spatial_solvers](accuracy/spatial_solvers).
+The reusable capture/reference/comparison scripts are in `accuracy/gvs_stability`.
 
-## Regression coverage
-
-- 24 GVS derivative tests pass, including explicit input Jacobians, passive
-  forces, full inertias, floating bases, second derivatives, and the large-model
-  independent-reference regression.
-- Six motion-reuse and second-derivative checks pass, including rigid and
-  floating models. Local motion is prepared once.
-- Eleven PCS compatibility tests pass with the shared solver interface.
-- Six GPU derivative tests pass. The float32 reference comparison requests
-  `jax.default_matmul_precision("highest")`; production GPU settings are unchanged.
-- Four heterogeneous-chain checks cover all joint types and variable strain bases
-  with 83/89 velocities, fixed/floating bases, and diagonal/full inertias.
-  Acceleration recovery errors are below 7e-9.
-- A forward-dynamics density-parameter JVP agrees between differentiation modes.
-- Lint and whitespace checks pass.
-
-Accepted raw arrays, reference scripts, source manifest, and validation logs are
-in [accuracy/gvs_stability](accuracy/gvs_stability). Performance measurements and
-source attribution for each plotted point are in the main result datasets.
+```sh
+export JAX_PLATFORMS=cpu JAX_ENABLE_X64=1 OPENBLAS_NUM_THREADS=1
+export PYTHONPATH=/path/to/the-corresponding-soromox-checkout/src
+# Choose pcs or gvs and the matching checkout.
+python paper_results/secIVc_differentiation/accuracy/gvs_stability/capture_jacobians.py \
+  --system pcs --segments 32 --output-prefix /tmp/pcs_capture_32
+python paper_results/secIVc_differentiation/accuracy/gvs_stability/extended_precision_reference.py \
+  /tmp/pcs_capture_32_reference_inputs.npz
+python paper_results/secIVc_differentiation/accuracy/gvs_stability/compare_reference.py \
+  /tmp/pcs_capture_32_reference_inputs_reference.npz /tmp/pcs_capture_32.npz \
+  --output /tmp/pcs_reference_comparison.json
+```

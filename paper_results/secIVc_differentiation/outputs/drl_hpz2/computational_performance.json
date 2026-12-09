@@ -1,14 +1,14 @@
 {
   "inputs": [
     {
-      "file": "pcs_cpu_drl_hpz2_pr276_retained.json",
-      "sha256": "59d99d345ed8e4e19615b2ad8eaa54a12e6cfd75c1404aa923e9cde5a0e94d7e",
-      "run_id": "6a3367b5-344e-4c5c-8b64-1af16b9a0f55"
+      "file": "pcs_cpu_drl_hpz2_spatial.json",
+      "sha256": "647ae7c3177aab5b5855829fc69ca6a35b35d7d9a32bb10b76d2117f824c7c1a",
+      "run_id": "52eb17a7-a541-4940-9698-ca1c32d96735"
     },
     {
-      "file": "gvs_cpu_drl_hpz2_articulated.json",
-      "sha256": "3c7d104c7c2b3be3873cda5b05a26a3d3a02e21dd9fd0e16a211b057f44d017d",
-      "run_id": "00fa934d-24c7-4119-afab-1e02107cc519"
+      "file": "gvs_cpu_drl_hpz2_spatial.json",
+      "sha256": "80081564c6efa3481ccf50399e79ecf243146fc1268e142f96c0f37963db3ee6",
+      "run_id": "b5f1e2e5-c5ae-4d5f-a0c2-6597532b5c83"
     }
   ],
   "settings": {
@@ -25,9 +25,6 @@
   },
   "environment": {
     "cpu_model": "Intel(R) Core(TM) Ultra 9 285K",
-    "cpu_affinity": [
-      3
-    ],
     "jax_version": "0.11.0",
     "jaxlib_version": "0.11.0",
     "python_version": "3.12.13",
@@ -35,10 +32,18 @@
     "generator_sha256": "96195943eabdc3772d93f0dc9049fc2ccd222f00d15d61459792316aba57b26c",
     "factory_sha256": "a6bf3c67ea6e6501b138b61c0cf37a19ac8f9c5dbb802de9263bb9e0060b8397"
   },
+  "cpu_affinity_by_system": {
+    "pcs": [
+      7
+    ],
+    "gvs": [
+      6
+    ]
+  },
   "failed_cases": [],
   "soromox_revisions": [
-    "032bc8657722fbbba8555916426eb00ed4a886e9",
-    "a7ff601a86909740119eb9f82031394fe2b0f232"
+    "2229cb4448c7ac5a9d3e966d4d4c238d4e733285",
+    "9d7546c6e4e1ded2187563a3efacc566dcee1ae5"
   ],
   "gpu": {
     "rows": 264,
@@ -330,6 +335,6 @@
   },
   "metric": "median AD runtime / median custom-rule runtime",
   "custom_mode": "Analytical rules where supported, with AD fallback; not a claim of analytical support for every system",
-  "composer_sha256": "775349b2d4b2acba5042b6373aabfa5871878f34e8a9721ddaa475f6e4d11499",
-  "pdf_sha256": "1136e750da17bfc0b8f140129ac944f509e81dac2da5250d5a68c24edb34dc32"
+  "composer_sha256": "727cc2492fc95e46b54ef080cb24411f472f4f14a02c3ba57259b275dcd8715d",
+  "pdf_sha256": "e7590b262052ca3ee5932dec7359ced0d0b515e860c2da42c421c4f623103136"
 }

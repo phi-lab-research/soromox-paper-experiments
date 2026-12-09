@@ -83,6 +83,7 @@ def load_measurements(paths, systems, queries, allow_failed_cases=False):
     """Reject incomplete, duplicate, invalid, or incompatible comparisons."""
     result, seen, settings_ref, environment_ref = [], set(), None, None
     audits, failed_cases = [], []
+    affinity_by_system = {}
     for path in paths:
         document = json.loads(path.read_text())
         if (
@@ -136,6 +137,16 @@ def load_measurements(paths, systems, queries, allow_failed_cases=False):
                 "device_id"
             ].startswith("cpu:"):
                 raise ValueError("Expected CPU FP64 measurements")
+            # Each curve compares AD/custom on one pinned core. Different
+            # systems may use separate cores on the same CPU; retain that
+            # provenance and reject core changes within a system's sweep.
+            affinity = environment.pop("cpu_affinity")
+            if (
+                row["system"] in affinity_by_system
+                and affinity_by_system[row["system"]] != affinity
+            ):
+                raise ValueError("Mixed CPU affinity within a system")
+            affinity_by_system[row["system"]] = affinity
             if environment_ref is not None and environment != environment_ref:
                 raise ValueError("Mixed hardware or software settings")
             environment_ref = environment
@@ -172,6 +183,7 @@ def load_measurements(paths, systems, queries, allow_failed_cases=False):
         "inputs": audits,
         "settings": settings_ref,
         "environment": environment_ref,
+        "cpu_affinity_by_system": affinity_by_system,
         "failed_cases": failed_cases,
         "soromox_revisions": sorted(
             {
