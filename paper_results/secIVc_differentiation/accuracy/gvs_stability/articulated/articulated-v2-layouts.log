@@ -1,0 +1,5 @@
+{"floating": false, "full_inertia": false, "velocities": 83, "max_solve_error": 1.962803586330608e-09}
+{"floating": false, "full_inertia": true, "velocities": 83, "max_solve_error": 1.6374011591047122e-09}
+{"floating": true, "full_inertia": false, "velocities": 89, "max_solve_error": 6.812469532935239e-09}
+{"floating": true, "full_inertia": true, "velocities": 89, "max_solve_error": 4.5933877257375855e-09}
+{"parameter_jvp_passed": true, "max_primal_difference": 0.0, "max_derivative_difference": 0.0}

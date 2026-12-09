@@ -6,14 +6,14 @@ CPU derivative speedup versus segment count. No figure is copied to Overleaf.
 
 ## Setup
 
-The current PCS/GVS figure uses [SoRoMoX PR #276](https://github.com/phi-lab-research/soromox/pull/276)
-at `a7ff601a86909740119eb9f82031394fe2b0f232`, including the GVS analytical
-state derivatives from its base branch. Both systems were evaluated at this
-same revision. Of 130 cases, 120 passed; GVS full Jacobians at 16–32 segments
-failed numerical agreement and are omitted with an explicit figure notice.
-See [the run notes](RESULTS_drl_hpz2.md) for validation details, source pin, and
-reproduction commands. The published `soromox==0.6.0` dependency alone does not
-identify this implementation.
+The current figure combines a fresh GVS CPU sweep with spatial block elimination
+from [SoRoMoX PR #276](https://github.com/phi-lab-research/soromox/pull/276), source
+`032bc8657722fbbba8555916426eb00ed4a886e9`, and the retained PCS measurements at
+`a7ff601a86909740119eb9f82031394fe2b0f232`. PCS uses its existing solver. These are
+separate runs with the same protocol, hardware, runtime versions, and benchmark
+script hashes. Source revisions remain explicit in the records and provenance.
+See [the run notes](RESULTS_drl_hpz2.md) for numerical validation and reproduction.
+The published dependency version alone does not identify this implementation.
 After installing the project environment, point `PYTHONPATH` at the desired
 checkout's `src` directory (or install that checkout into your environment):
 
@@ -89,15 +89,17 @@ custom mode alone does not guarantee analytical coverage or a speedup.
 
 ```bash
 uv run python paper_results/secIVc_differentiation/code/plot_computational_performance.py \
-  --derivatives paper_results/secIVc_differentiation/data/cpu_derivatives.json \
-  --systems pcs gvs
+  --derivatives paper_results/secIVc_differentiation/data/pcs_cpu_drl_hpz2_pr276_retained.json \
+    paper_results/secIVc_differentiation/data/gvs_cpu_drl_hpz2_articulated.json \
+  --systems pcs gvs --output-dir paper_results/secIVc_differentiation/outputs/drl_hpz2 --force
 ```
 
 The current figure includes PCS and GVS in the same panel. Multiple JSON files
 can follow `--derivatives`, provided their settings, CPU, runtime versions,
 generator/factory hashes and segment grids match, with no duplicate cases.
-Source revisions are retained in figure metadata. Measure both systems at the
-same revision for a contemporaneous comparison.
+Source revisions are retained in figure metadata. The retained PCS rows preserve
+their source attribution and timing samples, with the input hash and selection
+operation recorded; they are not new measurements.
 
 Outputs are `paper_results/final_outputs/computational_performance.{pdf,svg,png,json}`
 at 180 x 70 mm. Compact legends explain the model/size encodings in panel A
@@ -116,8 +118,14 @@ samples, altered speedup values, and incompatible measurement settings by defaul
 For a completed run with recorded failures, `--allow-failed-cases` plots only
 validated timings, leaves gaps at failed cases, adds a visible omission notice,
 and records the failed case identifiers in figure provenance. Missing cases
-without failure records remain errors. The current PR #276 figure uses this
-option; do not interpret the omitted GVS Jacobians as validated measurements. Use
+without failure records remain errors. The current figure uses strict validation without this option. Use
 `--output-dir /tmp/derivative-preview` for smoke figures. Do not commit local
 smoke timings as publication measurements. The caption is a template: list only
 the system families actually included, and specify hardware and revisions.
+
+
+## GVS precision validation
+
+[GVS_STABILITY.md](GVS_STABILITY.md) documents the accepted spatial solver's
+independent extended-precision reference and regression coverage. The performance
+dataset records the actual source revision and validation result for each case.
