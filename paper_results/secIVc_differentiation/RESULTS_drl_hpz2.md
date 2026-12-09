@@ -1,20 +1,22 @@
 # PCS and GVS CPU derivatives on drl-hpz2
 
-All **130 newly measured comparisons pass**: 13 segment counts and five queries
-for each system, at `rtol=1e-7, atol=2e-5`. Both runs exited with status 0.
+All **130 comparisons pass**: 65 newly measured GVS cases and 65 retained PCS
+cases, covering 13 segment counts and five queries per system at
+`rtol=1e-7, atol=2e-5`. Both runs exited with status 0.
+The PCS measurements and accuracy artifacts are unchanged.
 Both ordinary AD and analytical mode now use spatial block elimination on CPU.
 The figure uses strict validation and includes every measured case.
 
 ## Source and protocol
 
 - PCS: [SoRoMoX PR #279](https://github.com/phi-lab-research/soromox/pull/279),
-  clean numerical source `2229cb4448c7ac5a9d3e966d4d4c238d4e733285`. The later `2b93d442` commit
-  only corrects a docstring and adds a parameter-fallback test; executable
+  clean numerical source `2229cb4448c7ac5a9d3e966d4d4c238d4e733285`. Later commits through `92a0a95b`
+  only update documentation and add a parameter-fallback test; executable
   operations are unchanged.
-- GVS: [SoRoMoX PR #278](https://github.com/phi-lab-research/soromox/pull/278),
-  clean source `9d7546c6e4e1ded2187563a3efacc566dcee1ae5`. Zero-order polynomial chains use
-  structurally selected constant-strain analytical formulas. Other GVS bases
-  retain the general path.
+- GVS: [merged SoRoMoX main](https://github.com/phi-lab-research/soromox/commit/d87f35feb43e60f24649bb41cbfb15fc7678ff86),
+  clean source `d87f35feb43e60f24649bb41cbfb15fc7678ff86`. The general GVS
+  analytical formulas are used at every segment count, including this
+  zero-order basis configuration.
 - N = 1, 2, 4, 6, 8, 10, 12, 14, 16, 20, 24, 28, 32.
 - drl-hpz2, Intel Core Ultra 9 285K, CPU core 7 for PCS and core 6 for GVS.
   Python 3.12.13, JAX/JAXlib 0.11.0, FP64. The workstation was shared.
@@ -82,27 +84,27 @@ small timing differences can reflect host load.
 
 | N | State JVP | State VJP | Forward Jacobian | Reverse Jacobian | Rollout gradient |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 1 | 1.26× | 1.52× | 1.54× | 1.46× | 1.70× |
-| 2 | 1.31× | 1.52× | 2.33× | 1.85× | 1.67× |
-| 4 | 1.35× | 1.47× | 4.71× | 8.62× | 1.68× |
-| 6 | 1.42× | 1.58× | 7.14× | 9.02× | 1.58× |
-| 8 | 1.46× | 1.60× | 9.98× | 11.97× | 1.69× |
-| 10 | 1.46× | 1.62× | 13.90× | 14.28× | 1.69× |
-| 12 | 1.48× | 1.62× | 14.65× | 16.85× | 1.69× |
-| 14 | 1.50× | 1.64× | 16.18× | 17.96× | 1.67× |
-| 16 | 1.50× | 1.67× | 20.16× | 21.45× | 1.65× |
-| 20 | 1.46× | 1.67× | 24.62× | 26.64× | 1.72× |
-| 24 | 1.45× | 1.66× | 27.37× | 25.58× | 1.71× |
-| 28 | 1.48× | 1.66× | 27.03× | 25.53× | 1.69× |
-| 32 | 1.46× | 1.68× | 25.03× | 13.50× | 1.69× |
+| 1 | 1.22× | 1.28× | 1.58× | 1.53× | 1.27× |
+| 2 | 1.20× | 1.27× | 2.41× | 2.01× | 1.21× |
+| 4 | 1.24× | 1.25× | 4.33× | 7.21× | 1.17× |
+| 6 | 1.23× | 1.25× | 6.70× | 6.10× | 1.21× |
+| 8 | 1.23× | 1.26× | 9.22× | 9.94× | 1.23× |
+| 10 | 1.25× | 1.26× | 15.39× | 13.99× | 1.19× |
+| 12 | 1.26× | 1.28× | 14.51× | 16.12× | 1.19× |
+| 14 | 1.25× | 1.26× | 16.16× | 16.42× | 1.21× |
+| 16 | 1.24× | 1.29× | 16.90× | 19.09× | 1.47× |
+| 20 | 1.20× | 1.27× | 25.52× | 22.61× | 1.23× |
+| 24 | 1.24× | 1.28× | 26.50× | 23.97× | 1.23× |
+| 28 | 1.24× | 1.28× | 26.34× | 23.72× | 1.28× |
+| 32 | 1.23× | 1.33× | 24.86× | 14.59× | 1.27× |
 
 | Query at N=32 | AD (ms) | Analytical (ms) | Speedup |
 | --- | ---: | ---: | ---: |
-| State JVP | 1.227 | 0.842 | 1.46× |
-| State VJP | 1.333 | 0.794 | 1.68× |
-| Forward Jacobian | 321.984 | 12.863 | 25.03× |
-| Reverse Jacobian | 405.099 | 29.997 | 13.50× |
-| Rollout gradient | 12.451 | 7.389 | 1.69× |
+| State JVP | 1.211 | 0.986 | 1.23× |
+| State VJP | 1.347 | 1.016 | 1.33× |
+| Forward Jacobian | 317.931 | 12.789 | 24.86× |
+| Reverse Jacobian | 451.635 | 30.966 | 14.59× |
+| Rollout gradient | 12.740 | 10.055 | 1.27× |
 
 ## Reproduction and figure
 

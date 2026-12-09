@@ -7,8 +7,8 @@
     },
     {
       "file": "gvs_cpu_drl_hpz2_spatial.json",
-      "sha256": "80081564c6efa3481ccf50399e79ecf243146fc1268e142f96c0f37963db3ee6",
-      "run_id": "b5f1e2e5-c5ae-4d5f-a0c2-6597532b5c83"
+      "sha256": "b7e94371bca310f97108715d13cdd800c6dafc40a60b0538b43d4487d7ae7792",
+      "run_id": "483a6434-03d3-4fbd-b90d-eb52e1b230d5"
     }
   ],
   "settings": {
@@ -43,7 +43,7 @@
   "failed_cases": [],
   "soromox_revisions": [
     "2229cb4448c7ac5a9d3e966d4d4c238d4e733285",
-    "9d7546c6e4e1ded2187563a3efacc566dcee1ae5"
+    "d87f35feb43e60f24649bb41cbfb15fc7678ff86"
   ],
   "gpu": {
     "rows": 264,
@@ -336,5 +336,5 @@
   "metric": "median AD runtime / median custom-rule runtime",
   "custom_mode": "Analytical rules where supported, with AD fallback; not a claim of analytical support for every system",
   "composer_sha256": "727cc2492fc95e46b54ef080cb24411f472f4f14a02c3ba57259b275dcd8715d",
-  "pdf_sha256": "e7590b262052ca3ee5932dec7359ced0d0b515e860c2da42c421c4f623103136"
+  "pdf_sha256": "8867873987e1ffd9aed7660833d9a05d0655d4ce82dbcab72b165c789078b04b"
 }

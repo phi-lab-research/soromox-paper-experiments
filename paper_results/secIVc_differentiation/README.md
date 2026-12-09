@@ -6,10 +6,11 @@ CPU derivative speedup versus segment count. No figure is copied to Overleaf.
 
 ## Setup
 
-The current figure uses fresh PCS and GVS CPU sweeps with spatial block
-elimination in both differentiation modes. PCS uses [SoRoMoX PR #279](https://github.com/phi-lab-research/soromox/pull/279)
-and GVS uses [PR #278](https://github.com/phi-lab-research/soromox/pull/278), including
-its structural constant-strain simplification. Source revisions, script hashes,
+The current figure combines the retained PCS CPU sweep with a new GVS sweep
+on merged SoRoMoX main. Both use spatial block elimination in both
+differentiation modes. PCS uses [SoRoMoX PR #279](https://github.com/phi-lab-research/soromox/pull/279).
+GVS uses [main commit d87f35fe](https://github.com/phi-lab-research/soromox/commit/d87f35feb43e60f24649bb41cbfb15fc7678ff86)
+and its general analytical formulas. Source revisions, script hashes,
 and CPU affinity remain explicit in every measurement.
 See [the run notes](RESULTS_drl_hpz2.md) for numerical validation and reproduction.
 The published dependency version alone does not identify this implementation.

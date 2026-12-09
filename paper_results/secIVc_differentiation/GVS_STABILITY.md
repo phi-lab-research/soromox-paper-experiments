@@ -23,16 +23,13 @@ changes the seven checked columns by at most 2.36e-09 (PCS), 2.08e-08 (GVS).
 
 Regression coverage:
 
-- GVS: 33 CPU tests (nine structural/constant-strain checks plus 24 existing
-  derivative tests) and nine focused GPU tests pass. Coverage includes scaled
-  bases, curved reference strains, higher-order and nonpolynomial exclusions,
-  reference-strain parameter directions, full Jacobians, and second derivatives.
+- GVS: 24 CPU derivative regression tests pass on the same merged-main
+  source as the new sweep. The complete test log is included with the new
+  independent reference capture.
 - PCS: 40 CPU regression tests (16 PCS plus 24 GVS) pass after sharing the
   factorization algorithm. Three additional routing/physics checks and one
   density-parameter JVP check pass. Six GPU checks pass. Floating bases,
   custom inertias, input derivatives, and unsupported paths remain covered.
-- Ruff, formatting, and whitespace checks pass for the source changes.
-  GitHub documentation builds pass; CI test jobs are skipped for these drafts.
 
 Current captures, reference inputs, complete reference columns, convergence
 checks, comparisons, and test logs are in [accuracy/spatial_solvers](accuracy/spatial_solvers).
