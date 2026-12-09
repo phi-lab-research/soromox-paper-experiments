@@ -54,7 +54,7 @@ FAILED: Traceback (most recent call last):
     assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
   File "/home/mstolzle/src/soromox/.venv/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 983, in assert_array_compare
     raise AssertionError(msg)
-AssertionError: 
+AssertionError:
 Not equal to tolerance rtol=1e-07, atol=2e-05
 
 Mismatched elements: 2 / 36864 (0.00543%)
@@ -84,7 +84,7 @@ FAILED: Traceback (most recent call last):
     assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
   File "/home/mstolzle/src/soromox/.venv/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 983, in assert_array_compare
     raise AssertionError(msg)
-AssertionError: 
+AssertionError:
 Not equal to tolerance rtol=1e-07, atol=2e-05
 
 Mismatched elements: 2 / 36864 (0.00543%)
@@ -117,7 +117,7 @@ FAILED: Traceback (most recent call last):
     assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
   File "/home/mstolzle/src/soromox/.venv/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 983, in assert_array_compare
     raise AssertionError(msg)
-AssertionError: 
+AssertionError:
 Not equal to tolerance rtol=1e-07, atol=2e-05
 
 Mismatched elements: 91 / 57600 (0.158%)
@@ -150,7 +150,7 @@ FAILED: Traceback (most recent call last):
     assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
   File "/home/mstolzle/src/soromox/.venv/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 983, in assert_array_compare
     raise AssertionError(msg)
-AssertionError: 
+AssertionError:
 Not equal to tolerance rtol=1e-07, atol=2e-05
 
 Mismatched elements: 91 / 57600 (0.158%)
@@ -186,7 +186,7 @@ FAILED: Traceback (most recent call last):
     assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
   File "/home/mstolzle/src/soromox/.venv/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 983, in assert_array_compare
     raise AssertionError(msg)
-AssertionError: 
+AssertionError:
 Not equal to tolerance rtol=1e-07, atol=2e-05
 
 Mismatched elements: 301 / 82944 (0.363%)
@@ -219,7 +219,7 @@ FAILED: Traceback (most recent call last):
     assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
   File "/home/mstolzle/src/soromox/.venv/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 983, in assert_array_compare
     raise AssertionError(msg)
-AssertionError: 
+AssertionError:
 Not equal to tolerance rtol=1e-07, atol=2e-05
 
 Mismatched elements: 301 / 82944 (0.363%)
@@ -255,7 +255,7 @@ FAILED: Traceback (most recent call last):
     assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
   File "/home/mstolzle/src/soromox/.venv/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 983, in assert_array_compare
     raise AssertionError(msg)
-AssertionError: 
+AssertionError:
 Not equal to tolerance rtol=1e-07, atol=2e-05
 
 Mismatched elements: 810 / 112896 (0.717%)
@@ -288,7 +288,7 @@ FAILED: Traceback (most recent call last):
     assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
   File "/home/mstolzle/src/soromox/.venv/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 983, in assert_array_compare
     raise AssertionError(msg)
-AssertionError: 
+AssertionError:
 Not equal to tolerance rtol=1e-07, atol=2e-05
 
 Mismatched elements: 822 / 112896 (0.728%)
@@ -324,7 +324,7 @@ FAILED: Traceback (most recent call last):
     assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
   File "/home/mstolzle/src/soromox/.venv/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 983, in assert_array_compare
     raise AssertionError(msg)
-AssertionError: 
+AssertionError:
 Not equal to tolerance rtol=1e-07, atol=2e-05
 
 Mismatched elements: 1385 / 147456 (0.939%)
@@ -357,7 +357,7 @@ FAILED: Traceback (most recent call last):
     assert_array_compare(compare, actual, desired, err_msg=str(err_msg),
   File "/home/mstolzle/src/soromox/.venv/lib/python3.12/site-packages/numpy/testing/_private/utils.py", line 983, in assert_array_compare
     raise AssertionError(msg)
-AssertionError: 
+AssertionError:
 Not equal to tolerance rtol=1e-07, atol=2e-05
 
 Mismatched elements: 1518 / 147456 (1.03%)

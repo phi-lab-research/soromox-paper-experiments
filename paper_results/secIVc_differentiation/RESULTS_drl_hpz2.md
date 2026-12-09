@@ -139,6 +139,8 @@ duplicate success/failure records, invalid samples, and incompatible settings
 remain errors. This does not relax numerical validation.
 
 New artifacts: `data/pcs_gvs_cpu_drl_hpz2_pr276.{json,csv,log,exit}`.
+Trailing whitespace is removed from the tracked log; the original log remains
+on drl-hpz2 under `/home/mstolzle/benchmark-results/pcs-gvs-cpu-pr276-2026-12-09/`.
 Figure: `outputs/drl_hpz2/computational_performance.{pdf,png,svg,json}`.
 Earlier data remain unchanged; the previous merged-PR-264 notes are preserved in
 `RESULTS_drl_hpz2_pre_pr276.md`. None of the historical timings enter this figure.
