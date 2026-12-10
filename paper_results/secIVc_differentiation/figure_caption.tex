@@ -18,6 +18,6 @@ compilation and use the median of ten blocks of five synchronized calls after
 three warmups. Dotted horizontal lines mark unity; connecting lines are visual
 guides. Panel A uses Warp for continuum systems; panel B uses JAX on CPU.
 
-The GVS CPU evaluation uses spatial block elimination in both differentiation
-modes; PCS retains its existing inertia solver. All comparisons pass
+Both PCS and GVS CPU evaluations use spatial block elimination in both
+differentiation modes. All comparisons pass
 $\mathrm{rtol}=10^{-7}$ and $\mathrm{atol}=2\times10^{-5}$.

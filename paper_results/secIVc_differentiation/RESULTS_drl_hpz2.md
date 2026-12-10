@@ -1,135 +1,133 @@
 # PCS and GVS CPU derivatives on drl-hpz2
 
-All **130 comparisons pass**: 65 newly measured GVS cases and 65 retained PCS
-cases, covering 13 segment counts and five queries per system at
-`rtol=1e-7, atol=2e-5`. Both runs exited with status 0.
-The PCS measurements and accuracy artifacts are unchanged.
-Both ordinary AD and analytical mode now use spatial block elimination on CPU.
+All **130 freshly measured comparisons pass**: 65 PCS and 65 GVS cases,
+covering 13 segment counts and five queries per system at
+`rtol=1e-7, atol=2e-5`. Both sweeps exited with status 0.
 The figure uses strict validation and includes every measured case.
 
 ## Source and protocol
 
-- PCS: [SoRoMoX PR #279](https://github.com/phi-lab-research/soromox/pull/279),
-  clean numerical source `2229cb4448c7ac5a9d3e966d4d4c238d4e733285`. Later commits through `92a0a95b`
-  only update documentation and add a parameter-fallback test; executable
-  operations are unchanged.
-- GVS: [merged SoRoMoX main](https://github.com/phi-lab-research/soromox/commit/d87f35feb43e60f24649bb41cbfb15fc7678ff86),
-  clean source `d87f35feb43e60f24649bb41cbfb15fc7678ff86`. The general GVS
-  analytical formulas are used at every segment count, including this
-  zero-order basis configuration.
+- Both systems use clean [SoRoMoX main `42bd17ef`](https://github.com/phi-lab-research/soromox/commit/42bd17efa1105931185e4f383e0a67d4d15beec2),
+  pinned at the start of the run on December 10, 2026. This includes merged PR #279.
+  The default `inertia_solver="auto"` selects spatial block elimination on CPU
+  for both ordinary AD and analytical mode. PCS uses compact spatial preparation;
+  GVS uses its general analytical formulas.
 - N = 1, 2, 4, 6, 8, 10, 12, 14, 16, 20, 24, 28, 32.
-- drl-hpz2, Intel Core Ultra 9 285K, CPU core 7 for PCS and core 6 for GVS.
-  Python 3.12.13, JAX/JAXlib 0.11.0, FP64. The workstation was shared.
+- drl-hpz2, Intel(R) Core(TM) Ultra 9 285K, CPU core 7 for both systems, run sequentially.
+  Python 3.12.13, JAX/JAXlib 0.11.0, FP64.
+  Core 7 was 0.1% busy during a ten-second preflight sample. The workstation
+  was shared; affinity does not imply exclusive reservation.
 - All six strains active in every segment, identity actuation, five Gauss points.
   GVS uses fixed joints and a zero-order Legendre basis. Established geometries
   and materials are preserved: PCS length 0.1 m per segment, GVS 0.25 m.
-  Ratios compare differentiation modes within each model, not identical physical
-  robots across families. Total length grows with segment count.
+  Ratios compare differentiation modes within each model. Total length grows with N.
 - Three warmups and ten alternating blocks of five synchronized calls per mode.
-  Compilation is excluded and recorded separately. Samples are not filtered.
-- Seed zero, state perturbation standard deviation 1e-3. Rollout loss is the mean
-  squared final state after eight Euler steps of 1e-4 s, differentiated with
-  respect to initial state and controls. Physical parameters are fixed.
-- Generator SHA256 `96195943eabdc3772d93f0dc9049fc2ccd222f00d15d61459792316aba57b26c`;
-  factory SHA256 `a6bf3c67ea6e6501b138b61c0cf37a19ac8f9c5dbb802de9263bb9e0060b8397`.
-  Both match the scripts in this PR. Execution used copied experiment scripts,
-  so the recorded experiments Git revision is null; source revisions, script
-  hashes, CPU affinity, runtime versions, and raw samples remain recorded.
+  Compilation is excluded and recorded separately. Raw samples are retained.
+- Seed zero, state perturbation standard deviation 1e-3. The rollout loss is the
+  mean squared final state after eight Euler steps of 1e-4 s, differentiated
+  with respect to initial state and controls. Physical parameters are fixed.
+- Clean experiments revision `3a1caf3806e36558c97d46fbd92dabd32a58ad4b`.
+  Generator SHA256 `96195943eabdc3772d93f0dc9049fc2ccd222f00d15d61459792316aba57b26c`;
+  factory SHA256 `a6bf3c67ea6e6501b138b61c0cf37a19ac8f9c5dbb802de9263bb9e0060b8397`. Both match this PR's scripts.
+  The loaded SoRoMoX checkout revision identifies the implementation; the
+  installed distribution version is also retained as runtime metadata.
 
 ## Numerical validation
 
-Both full sweeps pass without tolerance relaxation, regularization, residual
-corrections, or segment-count switches. All 384 state columns at N=32 were also
-checked against independent NumPy extended-precision complex-step references.
-Maximum analytical Jacobian errors are 4.47e-6 for PCS and 3.03e-6 for GVS,
-with zero violating entries. See [validation details](GVS_STABILITY.md).
+The original comparison tolerance is unchanged. All 384 state columns at N=32
+were captured again for both systems and checked against the independent
+extended-precision reference. Both Jacobian directions and both differentiation
+modes pass. See [validation details](GVS_STABILITY.md).
 
-Maximum PCS AD/custom absolute difference: **2.83584e-06**.
+Maximum PCS AD/analytical absolute difference: **2.54828e-06**.
 
-Maximum GVS AD/custom absolute difference: **3.08933e-06**.
+Maximum GVS AD/analytical absolute difference: **3.08933e-06**.
 
 ## Speedups
 
 Each ratio is median AD runtime / median analytical runtime for the same query.
-Both modes benefit from the spatial solver. Connecting lines are visual guides;
-small timing differences can reflect host load.
+Connecting lines are visual guides; small timing differences can reflect host load.
 
 ### PCS
 
 | N | State JVP | State VJP | Forward Jacobian | Reverse Jacobian | Rollout gradient |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 1 | 1.40× | 1.38× | 1.27× | 1.75× | 1.77× |
-| 2 | 1.51× | 1.66× | 2.11× | 7.82× | 1.84× |
-| 4 | 1.66× | 1.89× | 4.23× | 10.03× | 2.04× |
-| 6 | 1.71× | 2.05× | 7.08× | 28.87× | 2.11× |
-| 8 | 1.77× | 2.10× | 13.40× | 28.05× | 2.13× |
-| 10 | 1.80× | 2.14× | 18.34× | 33.84× | 2.24× |
-| 12 | 1.86× | 2.18× | 17.76× | 34.29× | 2.82× |
-| 14 | 1.87× | 2.25× | 16.64× | 36.32× | 2.71× |
-| 16 | 1.91× | 2.18× | 19.41× | 51.13× | 2.27× |
-| 20 | 1.88× | 2.26× | 30.35× | 48.08× | 2.26× |
-| 24 | 1.90× | 2.24× | 28.66× | 47.06× | 2.21× |
-| 28 | 1.90× | 2.28× | 28.82× | 46.10× | 2.41× |
-| 32 | 1.92× | 2.32× | 15.60× | 26.42× | 2.34× |
+| 1 | 1.24× | 1.17× | 1.58× | 1.26× | 1.36× |
+| 2 | 1.22× | 1.38× | 2.45× | 1.77× | 1.35× |
+| 4 | 1.30× | 1.42× | 4.60× | 2.96× | 1.34× |
+| 6 | 1.34× | 1.46× | 7.87× | 6.20× | 1.33× |
+| 8 | 1.34× | 1.42× | 9.40× | 7.78× | 1.36× |
+| 10 | 1.35× | 1.43× | 14.09× | 9.89× | 1.40× |
+| 12 | 1.35× | 1.40× | 14.82× | 13.33× | 1.71× |
+| 14 | 1.34× | 1.47× | 15.90× | 11.31× | 1.35× |
+| 16 | 1.36× | 1.42× | 16.02× | 18.27× | 1.84× |
+| 20 | 1.36× | 1.41× | 23.20× | 18.78× | 1.42× |
+| 24 | 1.37× | 1.41× | 27.22× | 18.96× | 1.42× |
+| 28 | 1.36× | 1.42× | 27.32× | 18.87× | 1.37× |
+| 32 | 1.35× | 1.41× | 14.25× | 9.79× | 1.47× |
 
 | Query at N=32 | AD (ms) | Analytical (ms) | Speedup |
 | --- | ---: | ---: | ---: |
-| State JVP | 1.621 | 0.843 | 1.92× |
-| State VJP | 1.857 | 0.801 | 2.32× |
-| Forward Jacobian | 385.695 | 24.721 | 15.60× |
-| Reverse Jacobian | 863.457 | 32.681 | 26.42× |
-| Rollout gradient | 17.966 | 7.694 | 2.34× |
+| State JVP | 1.106 | 0.819 | 1.35× |
+| State VJP | 1.116 | 0.789 | 1.41× |
+| Forward Jacobian | 346.171 | 24.286 | 14.25× |
+| Reverse Jacobian | 292.115 | 29.835 | 9.79× |
+| Rollout gradient | 11.662 | 7.943 | 1.47× |
 
 ### GVS
 
 | N | State JVP | State VJP | Forward Jacobian | Reverse Jacobian | Rollout gradient |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 1 | 1.22× | 1.28× | 1.58× | 1.53× | 1.27× |
-| 2 | 1.20× | 1.27× | 2.41× | 2.01× | 1.21× |
-| 4 | 1.24× | 1.25× | 4.33× | 7.21× | 1.17× |
-| 6 | 1.23× | 1.25× | 6.70× | 6.10× | 1.21× |
-| 8 | 1.23× | 1.26× | 9.22× | 9.94× | 1.23× |
-| 10 | 1.25× | 1.26× | 15.39× | 13.99× | 1.19× |
-| 12 | 1.26× | 1.28× | 14.51× | 16.12× | 1.19× |
-| 14 | 1.25× | 1.26× | 16.16× | 16.42× | 1.21× |
-| 16 | 1.24× | 1.29× | 16.90× | 19.09× | 1.47× |
-| 20 | 1.20× | 1.27× | 25.52× | 22.61× | 1.23× |
-| 24 | 1.24× | 1.28× | 26.50× | 23.97× | 1.23× |
-| 28 | 1.24× | 1.28× | 26.34× | 23.72× | 1.28× |
-| 32 | 1.23× | 1.33× | 24.86× | 14.59× | 1.27× |
+| 1 | 1.20× | 1.26× | 1.58× | 1.52× | 1.30× |
+| 2 | 1.21× | 1.25× | 2.38× | 2.04× | 1.22× |
+| 4 | 1.25× | 1.26× | 4.42× | 7.33× | 1.17× |
+| 6 | 1.25× | 1.25× | 6.80× | 6.14× | 1.21× |
+| 8 | 1.24× | 1.26× | 9.27× | 8.77× | 1.21× |
+| 10 | 1.24× | 1.27× | 15.89× | 14.92× | 1.41× |
+| 12 | 1.24× | 1.28× | 17.98× | 23.15× | 1.21× |
+| 14 | 1.26× | 1.27× | 15.86× | 18.55× | 1.20× |
+| 16 | 1.25× | 1.29× | 20.18× | 18.97× | 1.22× |
+| 20 | 1.24× | 1.29× | 24.90× | 23.39× | 1.23× |
+| 24 | 1.26× | 1.27× | 26.27× | 25.23× | 1.23× |
+| 28 | 1.24× | 1.30× | 28.30× | 26.94× | 1.23× |
+| 32 | 1.24× | 1.32× | 26.22× | 14.81× | 1.30× |
 
 | Query at N=32 | AD (ms) | Analytical (ms) | Speedup |
 | --- | ---: | ---: | ---: |
-| State JVP | 1.211 | 0.986 | 1.23× |
-| State VJP | 1.347 | 1.016 | 1.33× |
-| Forward Jacobian | 317.931 | 12.789 | 24.86× |
-| Reverse Jacobian | 451.635 | 30.966 | 14.59× |
-| Rollout gradient | 12.740 | 10.055 | 1.27× |
+| State JVP | 1.216 | 0.979 | 1.24× |
+| State VJP | 1.347 | 1.021 | 1.32× |
+| Forward Jacobian | 354.565 | 13.521 | 26.22× |
+| Reverse Jacobian | 452.769 | 30.573 | 14.81× |
+| Rollout gradient | 13.215 | 10.140 | 1.30× |
 
 ## Reproduction and figure
 
-Select the corresponding clean source checkout for each run:
+Check out SoRoMoX `42bd17efa1105931185e4f383e0a67d4d15beec2`, then run each family:
 
 ```sh
 export PYTHONPATH=/path/to/soromox/src
 export JAX_PLATFORMS=cpu JAX_ENABLE_X64=1 OPENBLAS_NUM_THREADS=1
-# Use --systems pcs and core 7 with the PCS checkout, or gvs and core 6 with GVS.
-taskset -c 7 python paper_results/secIVc_differentiation/code/generate_derivative_benchmark.py \
-  --systems pcs --segment-counts 1 2 4 6 8 10 12 14 16 20 24 28 32 \
-  --atol 2e-5 --output paper_results/secIVc_differentiation/data/pcs_cpu_drl_hpz2_spatial.json
+for family in pcs gvs; do
+  taskset -c 7 python paper_results/secIVc_differentiation/code/generate_derivative_benchmark.py \
+    --systems "$family" --segment-counts 1 2 4 6 8 10 12 14 16 20 24 28 32 \
+    --atol 2e-5 \
+    --output "paper_results/secIVc_differentiation/data/${family}_cpu_drl_hpz2_spatial.json"
+done
 python paper_results/secIVc_differentiation/code/plot_computational_performance.py \
   --derivatives paper_results/secIVc_differentiation/data/pcs_cpu_drl_hpz2_spatial.json \
     paper_results/secIVc_differentiation/data/gvs_cpu_drl_hpz2_spatial.json \
   --systems pcs gvs --output-dir paper_results/secIVc_differentiation/outputs/drl_hpz2 --force
 ```
 
-The combined figure retains panel A's GPU throughput data, shaded envelopes,
-colors, and legends. Panel B retains its linear segment axis and logarithmic
-speedup axis, with query colors shared across PCS solid lines/circles and GVS
-dashed lines/squares. The PDF/PNG/SVG and input hashes are in `outputs/drl_hpz2`.
+Use new result paths or `--force` when replacing existing datasets.
 Raw JSON/CSV, execution logs, and exit statuses are in `data`.
+The combined figure retains panel A's GPU measurements, shaded size envelopes,
+colors, and legends. Panel B retains a linear segment axis and logarithmic
+speedup axis, with query colors shared across PCS solid lines/circles and GVS
+dashed lines/squares. PDF/PNG/SVG and input hashes are in `outputs/drl_hpz2`.
 
-Fifteen plotting/query validation tests pass. The figure audit records CPU
-affinity per system and rejects affinity changes within a system. GPU input
-provenance, drawing code, colors, legends, envelopes, and figure dimensions
-match the preceding figure.
+Fifteen query/plotting tests pass. The figure audit checks every measured pair,
+source revision, hardware/software setting, and CPU affinity. GPU input and
+drawing-code hashes match the preceding figure. Panel A is pixel-identical
+when both PDFs are rendered at the same resolution. All 224 canonical paper
+artifacts also match their manifest when the LFS contents are hydrated.

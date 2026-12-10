@@ -390,17 +390,17 @@
   "reference_sha256": "a44c4e4af628e272f4a94066752fdc133ebe450ef0d67e7d591015fb6fe79e62",
   "comparisons": {
     "32.npz": {
-      "sha256": "d6c5a275ea21155e50ac07ff767ee8bd0a36213ef51d6ac5241c207eea979352",
+      "sha256": "06feb65f95481b154c3365f4616701352de04741f77879f51ffc097a34a355dc",
       "primal_max_abs": 2.068619719963749e-08,
       "ad_jacfwd": {
         "max_abs": 4.334810910222586e-06,
         "failures": 0,
-        "max_tolerance_ratio": 0.10344794876633373
+        "max_tolerance_ratio": 0.10344743849018527
       },
       "ad_jacrev": {
         "max_abs": 4.318047103879508e-06,
         "failures": 0,
-        "max_tolerance_ratio": 0.1034483297534131
+        "max_tolerance_ratio": 0.10344825263864685
       },
       "custom_jacfwd": {
         "max_abs": 4.468921360967215e-06,

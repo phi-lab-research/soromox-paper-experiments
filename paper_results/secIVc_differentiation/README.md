@@ -6,12 +6,14 @@ CPU derivative speedup versus segment count. No figure is copied to Overleaf.
 
 ## Setup
 
-The current figure combines the retained PCS CPU sweep with a new GVS sweep
-on merged SoRoMoX main. Both use spatial block elimination in both
-differentiation modes. PCS uses [SoRoMoX PR #279](https://github.com/phi-lab-research/soromox/pull/279).
-GVS uses [main commit d87f35fe](https://github.com/phi-lab-research/soromox/commit/d87f35feb43e60f24649bb41cbfb15fc7678ff86)
-and its general analytical formulas. Source revisions, script hashes,
-and CPU affinity remain explicit in every measurement.
+The current figure uses fresh PCS and GVS CPU sweeps on the same clean
+[SoRoMoX main revision, 42bd17ef](https://github.com/phi-lab-research/soromox/commit/42bd17efa1105931185e4f383e0a67d4d15beec2),
+which includes merged PR #279. Both use the default `inertia_solver="auto"`,
+selecting spatial block elimination on CPU in both differentiation modes.
+PCS uses the compact spatial preparation; GVS uses its general analytical
+formulas. Both sweeps run sequentially on CPU core 7 of drl-hpz2.
+Source revisions, script hashes, and CPU affinity remain explicit in every
+measurement.
 See [the run notes](RESULTS_drl_hpz2.md) for numerical validation and reproduction.
 The published dependency version alone does not identify this implementation.
 After installing the project environment, point `PYTHONPATH` at the desired
@@ -97,9 +99,9 @@ uv run python paper_results/secIVc_differentiation/code/plot_computational_perfo
 The current figure includes PCS and GVS in the same panel. Multiple JSON files
 can follow `--derivatives`, provided their settings, CPU, runtime versions,
 generator/factory hashes and segment grids match, with no duplicate cases.
-Source revisions are retained in figure metadata. The retained PCS rows preserve
-their source attribution and timing samples, with the input hash and selection
-operation recorded; they are not new measurements.
+Source revisions, run identifiers, and input hashes are retained in figure
+metadata. Every PCS and GVS row in the current figure is newly measured on the
+same source revision.
 
 Outputs are `paper_results/final_outputs/computational_performance.{pdf,svg,png,json}`
 at 180 x 70 mm. Compact legends explain the model/size encodings in panel A

@@ -2,13 +2,13 @@
   "inputs": [
     {
       "file": "pcs_cpu_drl_hpz2_spatial.json",
-      "sha256": "647ae7c3177aab5b5855829fc69ca6a35b35d7d9a32bb10b76d2117f824c7c1a",
-      "run_id": "52eb17a7-a541-4940-9698-ca1c32d96735"
+      "sha256": "dc8155659c5e19ce461f00a7511e427bfa105e500038a6e2055012104317647c",
+      "run_id": "c9b2b7c6-9cdb-40b2-abae-878cb0e2998e"
     },
     {
       "file": "gvs_cpu_drl_hpz2_spatial.json",
-      "sha256": "b7e94371bca310f97108715d13cdd800c6dafc40a60b0538b43d4487d7ae7792",
-      "run_id": "483a6434-03d3-4fbd-b90d-eb52e1b230d5"
+      "sha256": "3b10d3564f8b708478dd49d58e9a1a1a73e5a646cd7c8e61d56a0d3af14a2b6b",
+      "run_id": "9e1f1c05-18c5-4b8f-883a-6ce464e58cc2"
     }
   ],
   "settings": {
@@ -37,13 +37,12 @@
       7
     ],
     "gvs": [
-      6
+      7
     ]
   },
   "failed_cases": [],
   "soromox_revisions": [
-    "2229cb4448c7ac5a9d3e966d4d4c238d4e733285",
-    "d87f35feb43e60f24649bb41cbfb15fc7678ff86"
+    "42bd17efa1105931185e4f383e0a67d4d15beec2"
   ],
   "gpu": {
     "rows": 264,
@@ -336,5 +335,5 @@
   "metric": "median AD runtime / median custom-rule runtime",
   "custom_mode": "Analytical rules where supported, with AD fallback; not a claim of analytical support for every system",
   "composer_sha256": "727cc2492fc95e46b54ef080cb24411f472f4f14a02c3ba57259b275dcd8715d",
-  "pdf_sha256": "8867873987e1ffd9aed7660833d9a05d0655d4ce82dbcab72b165c789078b04b"
+  "pdf_sha256": "9e41a66021578ba2c5704290fe9fcb360b0f904149a5ef948844914baf736d72"
 }

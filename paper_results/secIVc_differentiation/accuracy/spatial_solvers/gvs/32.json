@@ -4,13 +4,13 @@
   "seed": 0,
   "state_noise": 0.001,
   "source": {
-    "soromox_source_revision": "d87f35feb43e60f24649bb41cbfb15fc7678ff86",
+    "soromox_source_revision": "42bd17efa1105931185e4f383e0a67d4d15beec2",
     "soromox_source_dirty": false,
     "generator_sha256": "96195943eabdc3772d93f0dc9049fc2ccd222f00d15d61459792316aba57b26c",
     "factory_sha256": "a6bf3c67ea6e6501b138b61c0cf37a19ac8f9c5dbb802de9263bb9e0060b8397",
     "cpu_model": "Intel(R) Core(TM) Ultra 9 285K",
     "cpu_affinity": [
-      8
+      7
     ]
   },
   "jax": "0.11.0",

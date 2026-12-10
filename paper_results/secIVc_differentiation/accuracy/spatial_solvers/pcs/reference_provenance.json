@@ -1,0 +1,12 @@
+{
+  "source_revision": "42bd17efa1105931185e4f383e0a67d4d15beec2",
+  "reference_reused": true,
+  "all_exported_arrays_exactly_equal_to_previous": true,
+  "previous_experiments_revision": "3a1caf3806e36558c97d46fbd92dabd32a58ad4b",
+  "current_reference_inputs_sha256": "478ac6fce7d687cb7bca7846b5cc26913450bbe4ff53bf956d2b0656d8bd8705",
+  "previous_reference_inputs_sha256": "478ac6fce7d687cb7bca7846b5cc26913450bbe4ff53bf956d2b0656d8bd8705",
+  "reference_sha256": "a44c4e4af628e272f4a94066752fdc133ebe450ef0d67e7d591015fb6fe79e62",
+  "convergence_sha256": "461bae212e399271e0a1a0bd117ba79b8209b757fc62ecba3f617e19e0441dfa",
+  "capture_script_sha256": "1fd308f8814e9e22a72a8b760dfbe9da2f15210a248abc9cf87a8ddbdc91373d",
+  "reference_script_sha256": "38fdc34292034e58cba18214cd503a195ed8cec65f84c8d411341ab6058fdd1a"
+}
