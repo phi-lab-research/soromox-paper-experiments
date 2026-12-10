@@ -1,23 +1,9 @@
-% Current PCS/GVS comparison; source and validation details are in RESULTS_drl_hpz2.md.
-\textbf{Parallel simulation and efficient differentiation.}
-(\textbf{A}) Aggregate simulation throughput versus parallel environments.
-Blue, teal, orange, and burgundy denote articulated, planar PCS, spatial PCS,
-and GVS models. Circles, squares, triangles, diamonds, pentagons, and crosses
-identify $N=1,2,4,8,16,32$, respectively.
-(\textbf{B}) CPU derivative speedup, defined as median automatic-differentiation
-runtime divided by median runtime with analytical rules enabled.
-Blue, teal, gold, burgundy, and orange denote state JVP, state VJP,
-forward-mode full Jacobian, reverse-mode full Jacobian, and rollout-loss
-gradient, respectively. Solid lines/circles denote PCS; dashed lines/squares
-denote GVS. GVS uses a zero-order strain basis.
-All strain components are active in every segment, with identity actuation
-and five Gauss points. The rollout loss differentiates the mean squared final
-state with respect to initial state and controls through eight explicit Euler
-steps of $10^{-4}$ s, holding physical parameters fixed. Timings exclude
-compilation and use the median of ten blocks of five synchronized calls after
-three warmups. Dotted horizontal lines mark unity; connecting lines are visual
-guides. Panel A uses Warp for continuum systems; panel B uses JAX on CPU.
-
-Both PCS and GVS CPU evaluations use spatial block elimination in both
-differentiation modes. All comparisons pass
-$\mathrm{rtol}=10^{-7}$ and $\mathrm{atol}=2\times10^{-5}$.
+(\textbf{A}) Batched GPU execution increases aggregate simulation throughput.
+Colors distinguish model families. Line styles and markers indicate
+link/segment count $N$. Shading spans throughput values across tested sizes.
+Throughput is aggregate simulated time divided by wall-clock time.
+(\textbf{B}) Analytical derivatives accelerate CPU differentiation, with the
+largest gains for full state Jacobians. Colors distinguish derivative queries.
+Solid lines/circles denote PCS, and dashed lines/squares denote GVS.
+Speedup is median autodiff runtime divided by median analytical runtime.
+Dotted horizontal lines mark unity.
