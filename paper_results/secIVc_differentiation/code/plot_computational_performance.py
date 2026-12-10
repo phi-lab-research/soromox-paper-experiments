@@ -221,10 +221,10 @@ def compose(
             "savefig.bbox": None,
         }
     )
-    fig, axes = plt.subplots(1, 2, figsize=(180 / 25.4, 70 / 25.4))
+    fig, axes = plt.subplots(1, 2, figsize=(180 / 25.4, 56 / 25.4))
     # Reserve footer space only when an omission notice is actually present.
-    bottom = 0.19 if audit["failed_cases"] else 0.12
-    fig.subplots_adjust(left=0.075, right=0.985, bottom=bottom, top=0.94, wspace=0.30)
+    bottom = 0.24 if audit["failed_cases"] else 0.15
+    fig.subplots_adjust(left=0.075, right=0.985, bottom=bottom, top=0.925, wspace=0.18)
     draw_scaling(axes[0], gpu_data)
     ax = axes[1]
     for system in systems:
@@ -353,7 +353,7 @@ def compose(
         ),
         gpu_envelope_opacity=0.035,
         gpu_envelope_meaning="Minimum and maximum throughput across tested sizes; not uncertainty",
-        dimensions_mm=[180, 70],
+        dimensions_mm=[180, 56],
         derivative_xscale="linear",
         systems=systems,
         queries=queries,

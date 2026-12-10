@@ -195,7 +195,7 @@ def test_combined_figure_preserves_gpu_bands_and_labels(tmp_path, monkeypatch):
     assert output.exists() and len(inspected) == 3
     metadata = json.loads(output.with_suffix(".json").read_text())
     assert metadata["query_colors"] == plotter.QUERY_COLORS
-    assert metadata["dimensions_mm"] == [180, 70]
+    assert metadata["dimensions_mm"] == [180, 56]
 
 
 def test_explicit_failures_require_opt_in_and_exact_coverage(tmp_path):

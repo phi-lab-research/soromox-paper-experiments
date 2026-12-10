@@ -283,7 +283,7 @@
   "gpu_envelope_meaning": "Minimum and maximum throughput across tested sizes; not uncertainty",
   "dimensions_mm": [
     180,
-    70
+    56
   ],
   "derivative_xscale": "linear",
   "systems": [
@@ -334,6 +334,6 @@
   },
   "metric": "median AD runtime / median custom-rule runtime",
   "custom_mode": "Analytical rules where supported, with AD fallback; not a claim of analytical support for every system",
-  "composer_sha256": "5544ba0b93bf70150b3064af7eed936e868e06f456b911cbf7c9f0fc26fb986d",
-  "pdf_sha256": "6b3c904d88c6b0b4e8c6bb57c457ea4c58660750e7fea5394535435323089555"
+  "composer_sha256": "fd36fd0578e86a1fdd9691dd2b8356c18e08ad32cd3f0c2aa2788511a7b46c7c",
+  "pdf_sha256": "a5c253241d0c610e6faf9ee9a15bff56424097c298767b85afedf399080dba63"
 }

@@ -102,7 +102,7 @@ Source revisions, run identifiers, and input hashes are retained in figure
 metadata. PCS and GVS use the same source revision.
 
 The command above writes `computational_performance.{pdf,svg,png,json}` to
-`outputs/drl_hpz2` at 180 x 70 mm. The default output directory is
+`outputs/drl_hpz2` at 180 x 56 mm. The default output directory is
 `paper_results/final_outputs`. Compact legends explain the model/size encodings in panel A
 and the query colors in panel B. When multiple derivative systems are included,
 a second legend identifies their line styles. Plot titles and numerical
