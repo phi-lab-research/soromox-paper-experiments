@@ -2,19 +2,19 @@
 
 Compare ordinary AD with optional analytical rules for forward dynamics. The
 combined paper figure pairs the existing GPU batch-throughput measurements with
-CPU derivative speedup versus segment count. No figure is copied to Overleaf.
+CPU derivative speedup versus segment count.
 
 ## Setup
 
-The current figure uses fresh PCS and GVS CPU sweeps on the same clean
-[SoRoMoX main revision, 42bd17ef](https://github.com/phi-lab-research/soromox/commit/42bd17efa1105931185e4f383e0a67d4d15beec2),
-which includes merged PR #279. Both use the default `inertia_solver="auto"`,
+The figure uses PCS and GVS CPU sweeps on the same clean
+[SoRoMoX main revision, 42bd17ef](https://github.com/phi-lab-research/soromox/commit/42bd17efa1105931185e4f383e0a67d4d15beec2).
+Both use the default `inertia_solver="auto"`,
 selecting spatial block elimination on CPU in both differentiation modes.
 PCS uses the compact spatial preparation; GVS uses its general analytical
 formulas. Both sweeps run sequentially on CPU core 7 of drl-hpz2.
 Source revisions, script hashes, and CPU affinity remain explicit in every
 measurement.
-See [the run notes](RESULTS_drl_hpz2.md) for numerical validation and reproduction.
+See [the run notes](RESULTS_drl_hpz2.md) for results and reproduction.
 The published dependency version alone does not identify this implementation.
 After installing the project environment, point `PYTHONPATH` at the desired
 checkout's `src` directory (or install that checkout into your environment):
@@ -27,14 +27,14 @@ uv run python -c 'from soromox import custom_jvp_mode'
 The generator records the loaded checkout revision and dirty state, installed
 package version, experiments revision, generator/factory hashes, CPU model and
 affinity, and JAX versions. A source checkout is recommended because a release
-version alone cannot distinguish the historical implementations.
+version alone may not identify the measured implementation.
 
 ## Run
 
 ```bash
 uv run python paper_results/secIVc_differentiation/code/generate_derivative_benchmark.py \
   --systems PCS GVS --segment-counts 1 2 4 6 8 10 12 14 16 20 24 28 32 \
-  --output paper_results/secIVc_differentiation/data/cpu_derivatives.json
+  --atol 2e-5 --output paper_results/secIVc_differentiation/data/cpu_derivatives.json
 ```
 
 On Linux, pin the process with `taskset -c 7` before `uv run`. Children inherit
@@ -75,15 +75,14 @@ products return just the derivative, not the primal. The full Jacobian is
 `d forward_dynamics / d state`. The rollout gradient differentiates the mean
 squared final packed state with respect to the initial state and the sequence of
 controls, using eight explicit Euler steps of 1e-4 s. Physical parameters stay
-fixed. This is a controlled derivative microbenchmark, not the GPU benchmark's
-one-second Tsit5 rollout, and not the historical PR's mixed-parameter rollout.
+fixed. The GPU benchmark measures one-second Tsit5 rollouts separately.
 
 Every pair must have finite derivatives and pass elementwise agreement checks
 (default rtol 1e-7, atol 1e-8) before it is saved. These checks compare two
 implementations; they do not independently establish physical accuracy.
 
-`custom` means optional analytical rules plus AD fallback. PR #276 supplies
-analytical state derivatives for the PCS/GVS configurations used here. Support
+`custom` means optional analytical rules plus AD fallback. The benchmarked source
+supports analytical state derivatives for the PCS/GVS configurations used here. Support
 for another model or input should be checked at the selected source revision;
 custom mode alone does not guarantee analytical coverage or a speedup.
 
@@ -100,11 +99,11 @@ The current figure includes PCS and GVS in the same panel. Multiple JSON files
 can follow `--derivatives`, provided their settings, CPU, runtime versions,
 generator/factory hashes and segment grids match, with no duplicate cases.
 Source revisions, run identifiers, and input hashes are retained in figure
-metadata. Every PCS and GVS row in the current figure is newly measured on the
-same source revision.
+metadata. PCS and GVS use the same source revision.
 
-Outputs are `paper_results/final_outputs/computational_performance.{pdf,svg,png,json}`
-at 180 x 70 mm. Compact legends explain the model/size encodings in panel A
+The command above writes `computational_performance.{pdf,svg,png,json}` to
+`outputs/drl_hpz2` at 180 x 70 mm. The default output directory is
+`paper_results/final_outputs`. Compact legends explain the model/size encodings in panel A
 and the query colors in panel B. When multiple derivative systems are included,
 a second legend identifies their line styles. Plot titles and numerical
 annotations are omitted. The caption also defines the encodings:
@@ -126,10 +125,3 @@ without failure records remain errors. The current figure uses strict validation
 `--output-dir /tmp/derivative-preview` for smoke figures. Do not commit local
 smoke timings as publication measurements. The caption is a template: list only
 the system families actually included, and specify hardware and revisions.
-
-
-## PCS and GVS precision validation
-
-[GVS_STABILITY.md](GVS_STABILITY.md) documents both spatial solvers’
-independent extended-precision reference and regression coverage. The performance
-dataset records the actual source revision and validation result for each case.

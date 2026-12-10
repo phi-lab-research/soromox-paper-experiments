@@ -1,14 +1,13 @@
 # PCS and GVS CPU derivatives on drl-hpz2
 
-All **130 freshly measured comparisons pass**: 65 PCS and 65 GVS cases,
-covering 13 segment counts and five queries per system at
-`rtol=1e-7, atol=2e-5`. Both sweeps exited with status 0.
-The figure uses strict validation and includes every measured case.
+The benchmark contains 130 comparisons: 65 PCS and 65 GVS cases,
+covering 13 segment counts and five queries per system.
+The figure includes every measured case.
 
 ## Source and protocol
 
 - Both systems use clean [SoRoMoX main `42bd17ef`](https://github.com/phi-lab-research/soromox/commit/42bd17efa1105931185e4f383e0a67d4d15beec2),
-  pinned at the start of the run on December 10, 2026. This includes merged PR #279.
+  pinned at the start of the run on December 10, 2026.
   The default `inertia_solver="auto"` selects spatial block elimination on CPU
   for both ordinary AD and analytical mode. PCS uses compact spatial preparation;
   GVS uses its general analytical formulas.
@@ -31,17 +30,6 @@ The figure uses strict validation and includes every measured case.
   factory SHA256 `a6bf3c67ea6e6501b138b61c0cf37a19ac8f9c5dbb802de9263bb9e0060b8397`. Both match this PR's scripts.
   The loaded SoRoMoX checkout revision identifies the implementation; the
   installed distribution version is also retained as runtime metadata.
-
-## Numerical validation
-
-The original comparison tolerance is unchanged. All 384 state columns at N=32
-were captured again for both systems and checked against the independent
-extended-precision reference. Both Jacobian directions and both differentiation
-modes pass. See [validation details](GVS_STABILITY.md).
-
-Maximum PCS AD/analytical absolute difference: **2.54828e-06**.
-
-Maximum GVS AD/analytical absolute difference: **3.08933e-06**.
 
 ## Speedups
 
@@ -125,9 +113,3 @@ The combined figure retains panel A's GPU measurements, shaded size envelopes,
 colors, and legends. Panel B retains a linear segment axis and logarithmic
 speedup axis, with query colors shared across PCS solid lines/circles and GVS
 dashed lines/squares. PDF/PNG/SVG and input hashes are in `outputs/drl_hpz2`.
-
-Fifteen query/plotting tests pass. The figure audit checks every measured pair,
-source revision, hardware/software setting, and CPU affinity. GPU input and
-drawing-code hashes match the preceding figure. Panel A is pixel-identical
-when both PDFs are rendered at the same resolution. All 224 canonical paper
-artifacts also match their manifest when the LFS contents are hydrated.

@@ -326,7 +326,7 @@ def compose(
         fig.text(
             0.73,
             0.015,
-            f"{len(audit['failed_cases'])} failed comparisons omitted; see validation notes.",
+            f"{len(audit['failed_cases'])} failed comparisons omitted; see figure metadata.",
             ha="center",
             fontsize=6,
         )
