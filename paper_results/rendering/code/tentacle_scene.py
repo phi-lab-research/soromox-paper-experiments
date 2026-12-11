@@ -2,7 +2,6 @@
 
 import jax
 import numpy as np
-
 from soromox.rendering import (
     BackboneColorConfig,
     CameraConfig,
@@ -14,11 +13,11 @@ from soromox.rendering import (
 )
 from soromox.systems import (
     GVS,
+    FixedBasisStrainParameterization,
     GVSSegment,
     JointSpec,
     LinearProfile,
     LinkSpec,
-    StrainBasisSpec,
 )
 from soromox.utils.geometry.poses import spatial_mounting_pose
 
@@ -63,10 +62,17 @@ def make_tentacle(mounting="upright"):
             GVSSegment(
                 link=link,
                 joint=JointSpec(type="fixed"),
-                basis=StrainBasisSpec(
-                    type="monomial",
-                    strain_selector=[1] * 6,
-                    basis_order=[0] * 6,
+                strain_parameterization=FixedBasisStrainParameterization(
+                    family="monomial",
+                    components=(
+                        "kappa_x",
+                        "kappa_y",
+                        "kappa_z",
+                        "sigma_x",
+                        "sigma_y",
+                        "sigma_z",
+                    ),
+                    order=0,
                 ),
                 num_gauss_points=8,
             )

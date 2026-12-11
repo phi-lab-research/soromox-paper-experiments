@@ -15,13 +15,13 @@ from typing import Any
 
 import jax
 import jax.numpy as jnp
-
 from soromox.execution import ExecutionBackend
 from soromox.systems import (
     GVS,
     PCS,
     ArticulatedSoftRobot,
     ArticulatedSoftRobotParams,
+    FixedBasisStrainParameterization,
     GVSSegment,
     JointSpec,
     LinkSpec,
@@ -31,7 +31,6 @@ from soromox.systems import (
     PlanarPCS,
     PlanarPCSStructure,
     RodConstitutiveLaw,
-    StrainBasisSpec,
     TorsionRodModel,
     TransverseShearRodModel,
 )
@@ -83,7 +82,8 @@ def benchmark_environment_metadata(device: jax.Device) -> dict[str, Any]:
     git_revision = _git_output("rev-parse", "HEAD")
     try:
         direct_url = json.loads(
-            importlib.metadata.distribution("soromox").read_text("direct_url.json") or "{}"
+            importlib.metadata.distribution("soromox").read_text("direct_url.json")
+            or "{}"
         )
     except importlib.metadata.PackageNotFoundError:
         direct_url = {}
@@ -353,10 +353,17 @@ def _gvs_segment(strain_basis_order: int, gauss_points: int) -> GVSSegment:
             reference_strain=[0, 0, 0, 1, 0, 0],
         ),
         joint=JointSpec(type="fixed"),
-        basis=StrainBasisSpec(
-            type="legendre",
-            strain_selector=[1, 1, 1, 1, 1, 1],
-            basis_order=int(strain_basis_order),
+        strain_parameterization=FixedBasisStrainParameterization(
+            family="legendre",
+            components=(
+                "kappa_x",
+                "kappa_y",
+                "kappa_z",
+                "sigma_x",
+                "sigma_y",
+                "sigma_z",
+            ),
+            order=int(strain_basis_order),
         ),
         num_gauss_points=gauss_points,
     )

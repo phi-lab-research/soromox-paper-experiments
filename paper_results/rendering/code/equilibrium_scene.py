@@ -10,16 +10,15 @@ import numpy as np
 from scipy.linalg import eigvalsh
 from scipy.optimize import root
 from scipy.spatial.transform import Rotation
-
 from soromox.actuation import ThreadlikeActuator, ThreadlikeRouting
 from soromox.systems import (
     GVS,
+    FixedBasisStrainParameterization,
     GVSSegment,
     JointSpec,
     LinearProfile,
     LinkSpec,
     RodConstitutiveLaw,
-    StrainBasisSpec,
     TorsionRodModel,
     TransverseShearRodModel,
 )
@@ -50,15 +49,18 @@ def make_robot():
         for length, base, tip in [(0.305, 0.01541, 0.00642), (0.055, 0.00642, 0.00480)]
     ]
     bases = [
-        StrainBasisSpec(
-            type="monomial",
-            strain_selector=[1, 1, 1, 1, 0, 0],
-            basis_order=[0, 1, 1, 1, 0, 0],
+        FixedBasisStrainParameterization(
+            family="monomial",
+            components=("kappa_x", "kappa_y", "kappa_z", "sigma_x"),
+            order=(
+                0,
+                1,
+                1,
+                1,
+            ),
         ),
-        StrainBasisSpec(
-            type="monomial",
-            strain_selector=[0, 1, 1, 0, 0, 0],
-            basis_order=[0, 0, 0, 0, 0, 0],
+        FixedBasisStrainParameterization(
+            family="monomial", components=("kappa_y", "kappa_z"), order=0
         ),
     ]
     angles = jnp.deg2rad(jnp.array([30.0, 150.0]))
@@ -81,7 +83,7 @@ def make_robot():
             GVSSegment(
                 link=link,
                 joint=JointSpec(type="fixed"),
-                basis=basis,
+                strain_parameterization=basis,
                 num_gauss_points=8,
             )
             for link, basis in zip(links, bases, strict=True)

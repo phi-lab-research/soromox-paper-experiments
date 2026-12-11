@@ -8,11 +8,11 @@ import jax.numpy as jnp
 from soromox.actuation import ThreadlikeActuator, ThreadlikeRouting
 from soromox.systems import (
     GVS,
+    FixedBasisStrainParameterization,
     GVSSegment,
     JointSpec,
     LinkSpec,
     RodConstitutiveLaw,
-    StrainBasisSpec,
     TorsionRodModel,
     TransverseShearRodModel,
 )
@@ -52,15 +52,15 @@ def build_robot():
     )
     joint1 = JointSpec(type="Fixed")
     joint2 = JointSpec(type="Fixed")
-    basis1 = StrainBasisSpec(
-        type="legendre",
-        strain_selector=[1, 1, 1, 1, 0, 0],
-        basis_order=[1, 1, 1, 1, 0, 0],
+    basis1 = FixedBasisStrainParameterization(
+        family="legendre",
+        components=("kappa_x", "kappa_y", "kappa_z", "sigma_x"),
+        order=1,
     )
-    basis2 = StrainBasisSpec(
-        type="legendre",
-        strain_selector=[1, 1, 1, 1, 0, 0],
-        basis_order=[1, 1, 1, 1, 0, 0],
+    basis2 = FixedBasisStrainParameterization(
+        family="legendre",
+        components=("kappa_x", "kappa_y", "kappa_z", "sigma_x"),
+        order=1,
     )
     num_gauss_points = [5, 5]
     g = [0.0, 0.0, -9.81]
@@ -72,10 +72,16 @@ def build_robot():
     base_pose = jnp.array([0.0, -0.70710678, 0.0, 0.70710678, 0.0, 0.0, 0.0])
     segments = [
         GVSSegment(
-            link=link1, joint=joint1, basis=basis1, num_gauss_points=num_gauss_points[0]
+            link=link1,
+            joint=joint1,
+            strain_parameterization=basis1,
+            num_gauss_points=num_gauss_points[0],
         ),
         GVSSegment(
-            link=link2, joint=joint2, basis=basis2, num_gauss_points=num_gauss_points[1]
+            link=link2,
+            joint=joint2,
+            strain_parameterization=basis2,
+            num_gauss_points=num_gauss_points[1],
         ),
     ]
     robot = GVS.from_segments(

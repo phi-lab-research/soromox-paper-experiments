@@ -181,3 +181,35 @@ def test_ghost_mesh_preserves_orientation_and_scale():
                                     np.array([3, 4, 5, 0, 0, half, half]), (2, 1, 1))
     np.testing.assert_allclose(points, [[3, 6, 5]], atol=1e-6)
     np.testing.assert_allclose(normals, [[0, 1, 0]], atol=1e-6)
+
+
+def test_migrated_arm_and_point_contact_step():
+    """Exercise the Section Vf environment when its optional simulator is installed."""
+    pytest.importorskip("newton_cosserat")
+    import jax
+    import warp as wp
+    from four_tendon_soft_arm import FourTendonSoftArm
+    from newton_cosserat.contacts import PointContactParameters
+    from run_experiment import build_execution_world, step_execution
+
+    with wp.ScopedDevice("cpu"), jax.default_device(jax.devices("cpu")[0]):
+        robot = FourTendonSoftArm().model
+        np.testing.assert_allclose(robot.segment_lengths, [0.025, 0.255, 0.05, 0.03])
+        assert robot.num_internal_dofs == 17
+        assert robot.num_actuators == 4
+        assert tuple(
+            segment.strain_parameterization.num_coordinates
+            for segment in robot.params.segments
+        ) == (3, 8, 4, 2)
+        contact = PointContactParameters(
+            stiffness=1e5, contact_dissipation_constant=0.005
+        )
+        world = build_execution_world(
+            robot, "cpu", object_shape="box", object_mass=0.05,
+            max_tendon_tension=10.0, contact_parameters=contact,
+        )
+        result = step_execution(
+            world, np.zeros((1, 7)), dt=1e-3, substeps_per_control=1
+        )
+        assert np.all(np.isfinite(result))
+        assert result.shape[0] == 1

@@ -21,9 +21,15 @@ uv sync --project env   # experiments
 uv sync --project .              # renderers and summary figure
 ```
 
-Both projects pin `soromox==0.6.0` through `override-dependencies` and use
-fixed Newton-Cosserat revisions. Install with `uv sync --locked` to retain
-the recorded dependency versions; neither project requires a library checkout.
+Both projects target `soromox==0.8.0` and the accompanying Newton-Cosserat
+migration, which requires Newton revision `b3528c6` and Warp >=1.19. The release
+is pending: regenerate both `uv.lock` files after publication before using
+`uv sync --locked`. The figure project moves to ovrtx 0.5.x to match that Newton
+revision; dense translucent sample clouds need visual validation before publishing
+new figures because an earlier 0.5.1 stack rendered them black.
+
+The following stacks describe the **committed paper data and figures**, not the
+new migration environment. Use the parent commit to reproduce those exact stacks.
 
 The experiment project, [`env/pyproject.toml`](env/pyproject.toml),
 pins the stack the paper data was generated on:
