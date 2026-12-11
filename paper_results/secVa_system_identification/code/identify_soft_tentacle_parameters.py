@@ -10,16 +10,15 @@ import numpy as onp
 import optax
 import optimistix as optx
 import pandas as pd
-
 from soromox.actuation import ThreadlikeActuator, ThreadlikeRouting
 from soromox.systems import (
     GVS,
+    FixedBasisStrainParameterization,
     GVSSegment,
     JointSpec,
     LinearProfile,
     LinkSpec,
     RodConstitutiveLaw,
-    StrainBasisSpec,
     TorsionRodModel,
     TransverseShearRodModel,
 )
@@ -489,15 +488,18 @@ if __name__ == "__main__":
     )
     joint1 = JointSpec(type="fixed")
     joint2 = JointSpec(type="fixed")
-    basis1 = StrainBasisSpec(
-        type="monomial",
-        strain_selector=[1, 1, 1, 1, 0, 0],
-        basis_order=[0, 1, 1, 1, 0, 0],
+    basis1 = FixedBasisStrainParameterization(
+        family="monomial",
+        components=("kappa_x", "kappa_y", "kappa_z", "sigma_x"),
+        order=(
+            0,
+            1,
+            1,
+            1,
+        ),
     )
-    basis2 = StrainBasisSpec(
-        type="monomial",
-        strain_selector=[0, 1, 1, 0, 0, 0],
-        basis_order=[0, 0, 0, 0, 0, 0],
+    basis2 = FixedBasisStrainParameterization(
+        family="monomial", components=("kappa_y", "kappa_z"), order=0
     )
 
     num_gauss_points = [8, 8]
@@ -530,10 +532,16 @@ if __name__ == "__main__":
 
     segments = [
         GVSSegment(
-            link=link1, joint=joint1, basis=basis1, num_gauss_points=num_gauss_points[0]
+            link=link1,
+            joint=joint1,
+            strain_parameterization=basis1,
+            num_gauss_points=num_gauss_points[0],
         ),
         GVSSegment(
-            link=link2, joint=joint2, basis=basis2, num_gauss_points=num_gauss_points[1]
+            link=link2,
+            joint=joint2,
+            strain_parameterization=basis2,
+            num_gauss_points=num_gauss_points[1],
         ),
     ]
     robot = GVS.from_segments(
@@ -801,13 +809,13 @@ if __name__ == "__main__":
             GVSSegment(
                 link=link1_hat,
                 joint=joint1,
-                basis=basis1,
+                strain_parameterization=basis1,
                 num_gauss_points=num_gauss_points[0],
             ),
             GVSSegment(
                 link=link2_hat,
                 joint=joint2,
-                basis=basis2,
+                strain_parameterization=basis2,
                 num_gauss_points=num_gauss_points[1],
             ),
         ],

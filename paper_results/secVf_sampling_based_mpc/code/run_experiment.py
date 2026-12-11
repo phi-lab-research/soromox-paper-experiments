@@ -24,11 +24,11 @@ import numpy as np
 import warp as wp
 
 from four_tendon_soft_arm import FourTendonSoftArm
+from newton_cosserat.contacts import PointContactParameters
 from newton_cosserat.gvs import add_gvs, gvs_control_view, gvs_state_views
 from newton_cosserat.gvs.sap import make_sap_entries
 from newton_cosserat.solvers import SolverCoupledSAP
 from newton_cosserat.solvers.integrators import LinearlyImplicitEuler
-from newton_cosserat.solvers.sap import SAPConfig
 from smpc import (
     SMPCParams,
     k_schedule,
@@ -412,14 +412,14 @@ def make_solver(
     model: newton.Model,
     robot: GVSRobot,
     *,
-    sap_config: SAPConfig | None = None,
+    contact_parameters: PointContactParameters | None = None,
 ) -> SolverCoupledSAP:
     """Construct the GVS/rigid coupled SAP solver for the tentacle/table/object scene, across every replicated world.
 
     Args:
         model: Finalized Newton model spanning all worlds.
         robot: SoRoMoX GVS model.
-        sap_config: Contact config.
+        contact_parameters: Contact config.
 
     Returns:
         The constructed coupled solver.
@@ -430,7 +430,12 @@ def make_solver(
         make_sap_entries(
             model, robots=[robot] * model.world_count, base_motion="kinematic", integrator=LinearlyImplicitEuler()
         ),
-        config=SolverCoupledSAP.Config(contact=sap_config or SAPConfig(), contact_capacity=CONTACT_CAPACITY),
+        config=SolverCoupledSAP.Config(
+            contact_mode="point",
+            point_contact_parameters=contact_parameters or PointContactParameters(1.0e5, 0.005),
+            normal_contact_model="kelvin_voigt",
+            contact_capacity=CONTACT_CAPACITY,
+        ),
     )
 
 
@@ -441,7 +446,7 @@ def build_scene(
     object_shape: str,
     object_mass: float,
     world_count: int,
-    sap_config: SAPConfig | None = None,
+    contact_parameters: PointContactParameters | None = None,
     object_xy: tuple[float, float] = (OBJECT_X_OFFSET, OBJECT_Y_OFFSET),
     initial_internal_q: np.ndarray | None = None,
     initial_base_xyz: tuple[float, float, float] | None = None,
@@ -459,7 +464,7 @@ def build_scene(
         object_shape: "box" or "cylinder".
         object_mass: Object mass [kg].
         world_count: Number of independent worlds batched into one Model.
-        sap_config: Contact config.
+        contact_parameters: Contact config.
         object_xy: Initial object-center (x, y) position in the world frame [m].
         initial_internal_q: Internal generalized coordinates baked into the rest pose.
         initial_base_xyz: World-frame base (x, y, z) baked in the same way.
@@ -492,7 +497,7 @@ def build_scene(
     solver = make_solver(
         model,
         robot,
-        sap_config=sap_config,
+        contact_parameters=contact_parameters,
     )
     control = model.control()
     tendon_control = gvs_control_view(
@@ -530,7 +535,7 @@ def build_execution_world(
     object_shape: str,
     object_mass: float,
     max_tendon_tension: float,
-    sap_config: SAPConfig | None = None,
+    contact_parameters: PointContactParameters | None = None,
 ) -> ExecutionWorld:
     """Build ONE persistent world_count=1 scene, via `build_scene`.
 
@@ -540,7 +545,7 @@ def build_execution_world(
         object_shape: "box" or "cylinder".
         object_mass: Object mass [kg].
         max_tendon_tension: Tendon tension cap [N].
-        sap_config: Contact config.
+        contact_parameters: Contact config.
 
     Returns:
         The built `ExecutionWorld`.
@@ -552,7 +557,7 @@ def build_execution_world(
         object_shape=object_shape,
         object_mass=object_mass,
         world_count=1,
-        sap_config=sap_config,
+        contact_parameters=contact_parameters,
     )
 
     gvs_solver = solver.solver("gvs")
@@ -625,7 +630,7 @@ def real_dynamics_rollout_from_state(
     object_shape: str,
     object_mass: float,
     max_tendon_tension: float,
-    sap_config: SAPConfig | None = None,
+    contact_parameters: PointContactParameters | None = None,
     initial_base_velocity: np.ndarray,
     initial_object_body_q: np.ndarray,
     initial_object_body_qd: np.ndarray,
@@ -642,7 +647,7 @@ def real_dynamics_rollout_from_state(
         object_shape: "box" or "cylinder".
         object_mass: Object mass [kg].
         max_tendon_tension: Tendon tension cap [N].
-        sap_config: Contact config.
+        contact_parameters: Contact config.
         initial_base_velocity: Real base linear velocity, shape (3,).
         initial_object_body_q: Real object body_q (xyz + scalar-last quaternion), shape (7,); the state row
             only carries planar x, y.
@@ -673,7 +678,7 @@ def real_dynamics_rollout_from_state(
             object_shape=object_shape,
             object_mass=object_mass,
             world_count=world_count,
-            sap_config=sap_config,
+            contact_parameters=contact_parameters,
             object_xy=(float(object_x), float(object_y)),
             initial_internal_q=q_internal,
             initial_base_xyz=base_xyz,
@@ -762,7 +767,7 @@ def plan_one_step(
     fraction_elites_reused: float = 0.3,
     planner: str = "icem",
     temp: float = 20.0,
-    sap_config: SAPConfig | None = None,
+    contact_parameters: PointContactParameters | None = None,
     initial_base_velocity: np.ndarray,
     initial_object_body_q: np.ndarray,
     initial_object_body_qd: np.ndarray,
@@ -792,7 +797,7 @@ def plan_one_step(
             average over the whole batch, octimal's ``mppi.solver.mppi_solve`` update rule; std stays
             fixed). Sampling/rollout/cost machinery is shared between both.
         temp: MPPI-only: softmax temperature, in cost units.
-        sap_config: Contact config.
+        contact_parameters: Contact config.
         initial_base_velocity: Real base linear velocity, shape (3,).
         initial_object_body_q: Real object body_q, shape (7,).
         initial_object_body_qd: Real object body_qd, shape (6,).
@@ -877,7 +882,7 @@ def plan_one_step(
             object_shape=object_shape,
             object_mass=object_mass,
             max_tendon_tension=max_tendon_tension,
-            sap_config=sap_config,
+            contact_parameters=contact_parameters,
             initial_base_velocity=initial_base_velocity,
             initial_object_body_q=initial_object_body_q,
             initial_object_body_qd=initial_object_body_qd,
@@ -1022,14 +1027,16 @@ def main() -> None:
 
     substeps_per_control = max(1, round(args.control_dt / args.dt))
 
-    sap_config = SAPConfig(stiffness=args.sap_stiffness, relaxation_time=args.sap_relaxation_time)
+    contact_parameters = PointContactParameters(
+        stiffness=args.sap_stiffness, contact_dissipation_constant=args.sap_relaxation_time
+    )
 
     robot = FourTendonSoftArm().model
     ndof = robot.num_internal_dofs
     num_actuators = robot.num_actuators
     num_controls = num_actuators + NUM_BASE_CONTROLS
 
-    world = build_execution_world(robot, args.device, **scene_kwargs, sap_config=sap_config)
+    world = build_execution_world(robot, args.device, **scene_kwargs, contact_parameters=contact_parameters)
     current_state_row = read_bridged_state(robot, world.state_0, world.object_bodies)[0]
     initial_object_x, initial_object_y, initial_object_yaw = (float(current_state_row[2 * ndof + i]) for i in (0, 2, 4))
     initial_object_z = float(world.state_0.body_q.numpy()[world.object_bodies[0], 2])
@@ -1099,7 +1106,7 @@ def main() -> None:
             fraction_elites_reused=args.fraction_elites_reused,
             planner=planner,
             temp=args.mppi_temp,
-            sap_config=sap_config,
+            contact_parameters=contact_parameters,
             initial_base_velocity=world.base_velocity[0],
             initial_object_body_q=world.state_0.body_q.numpy()[world.object_bodies[0]].copy(),
             initial_object_body_qd=world.state_0.body_qd.numpy()[world.object_bodies[0]].copy(),

@@ -61,3 +61,14 @@ to verify downloaded files. Experiment settings are documented with each case.
 
 Cite the paper using [CITATION.cff](CITATION.cff) and report the experiment
 release or commit, SoRoMoX version, and environment lockfile used.
+
+## SoRoMoX 0.8 migration
+
+The dependency declarations target `soromox==0.8.0`. GVS builders use
+`FixedBasisStrainParameterization` with ordered component names and active-component
+orders. Existing state ordering, material values, and quadrature counts are retained.
+
+Section Vf also requires the accompanying Newton-Cosserat migration. Its updated
+Newton/Warp stack needs fresh contact-rollout and RTX rendering validation before
+regenerating published results. Existing data and reported paper outcomes remain
+historical evidence from the environments documented in that section.

@@ -2,11 +2,11 @@ import jax.numpy as jnp
 from soromox.actuation import ThreadlikeActuator, ThreadlikeRouting
 from soromox.systems import (
     GVS,
+    FixedBasisStrainParameterization,
     GVSSegment,
     JointSpec,
     LinearProfile,
     LinkSpec,
-    StrainBasisSpec,
 )
 
 
@@ -44,25 +44,21 @@ class FourTendonSoftArm:
 
         joint = JointSpec.fixed()
 
-        basis1 = StrainBasisSpec(
-            type="legendre",
-            strain_selector=[0, 1, 1, 1, 0, 0],
-            basis_order=[0, 0, 0, 0, 0, 0],
+        basis1 = FixedBasisStrainParameterization(
+            family="legendre", components=("kappa_y", "kappa_z", "sigma_x"), order=0
         )
-        basis2 = StrainBasisSpec(
-            type="legendre",
-            strain_selector=[1, 1, 1, 1, 0, 0],
-            basis_order=[1, 1, 1, 1, 0, 0],
+        basis2 = FixedBasisStrainParameterization(
+            family="legendre",
+            components=("kappa_x", "kappa_y", "kappa_z", "sigma_x"),
+            order=1,
         )
-        basis3 = StrainBasisSpec(
-            type="legendre",
-            strain_selector=[1, 1, 1, 1, 0, 0],
-            basis_order=[0, 0, 0, 0, 0, 0],
+        basis3 = FixedBasisStrainParameterization(
+            family="legendre",
+            components=("kappa_x", "kappa_y", "kappa_z", "sigma_x"),
+            order=0,
         )
-        basis4 = StrainBasisSpec(
-            type="legendre",
-            strain_selector=[0, 1, 1, 0, 0, 0],
-            basis_order=[0, 0, 0, 0, 0, 0],
+        basis4 = FixedBasisStrainParameterization(
+            family="legendre", components=("kappa_y", "kappa_z"), order=0
         )
 
         clearances = jnp.array([0.004, 0.004, 0.003, 0.003])
@@ -95,25 +91,25 @@ class FourTendonSoftArm:
             GVSSegment(
                 link=link1,
                 joint=joint,
-                basis=basis1,
+                strain_parameterization=basis1,
                 num_gauss_points=num_gauss_points[0],
             ),
             GVSSegment(
                 link=link2,
                 joint=joint,
-                basis=basis2,
+                strain_parameterization=basis2,
                 num_gauss_points=num_gauss_points[1],
             ),
             GVSSegment(
                 link=link3,
                 joint=joint,
-                basis=basis3,
+                strain_parameterization=basis3,
                 num_gauss_points=num_gauss_points[2],
             ),
             GVSSegment(
                 link=link4,
                 joint=joint,
-                basis=basis4,
+                strain_parameterization=basis4,
                 num_gauss_points=num_gauss_points[3],
             ),
         ]

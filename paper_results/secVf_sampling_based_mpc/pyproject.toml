@@ -1,22 +1,16 @@
-# Section V-F figure environment: the summary figure and both RTX renderers, on
-# newton-cosserat a pinned upstream revision with a Newton 1.6 stack. Experiments run in env/.
-# Run from this folder:
-#   uv run --project . python code/rendering.py ...
+# SoRoMoX v0.8 migration; historical paper stacks are recorded in README.md.
 [project]
 name = "secvf-sampling-based-mpc"
 version = "0.0.0"
 requires-python = ">=3.11,<3.14"
-dependencies = ["soromox[cuda13]", "newton[rtx,sim,importers]", "newton-cosserat", "scipy", "matplotlib", "gitpython"]
+dependencies = ["soromox[cuda13]==0.8.0", "newton[rtx,sim,importers]", "newton-cosserat", "scipy", "matplotlib", "gitpython"]
 
 [tool.uv]
 package = false
-# ovrtx 0.5.x renders dense translucent sample clouds black; 0.4.1 and warp 1.16.0 are what
-# newton-cosserat main locks.
-constraint-dependencies = ["ovrtx==0.4.1.364340", "warp-lang==1.16.0"]
-# newton-cosserat pins soromox and newton from git; use the pinned SoRoMoX release and the newton rev below.
+constraint-dependencies = ["ovrtx>=0.5.1.385782,<0.6", "warp-lang>=1.19.0"]
 override-dependencies = [
-    "soromox[cuda13]==0.6.0",
-    "newton[rtx,sim,importers] @ git+https://github.com/newton-physics/newton.git@7c677b955e813f31edda5ba2e00c6ae4e992c9a9",
+    "soromox[cuda13]==0.8.0",
+    "newton[rtx,sim,importers] @ git+https://github.com/newton-physics/newton.git@b3528c6cc5d8fc261f59963890084abebce86cfc",
 ]
 
 [[tool.uv.index]]
@@ -25,7 +19,6 @@ url = "https://pypi.nvidia.com/"
 explicit = true
 
 [tool.uv.sources]
-# 21 commits past newton-cosserat main's pin (e3c5fdf4), which lacks log_mesh opacity.
-newton = { git = "https://github.com/newton-physics/newton.git", rev = "7c677b955e813f31edda5ba2e00c6ae4e992c9a9" }
-newton-cosserat = { git = "https://github.com/phi-lab-research/newton-cosserat.git", rev = "05c705592370ad6ff95bc1504face194fcdd3c5e" }
+newton = { git = "https://github.com/newton-physics/newton.git", rev = "b3528c6cc5d8fc261f59963890084abebce86cfc" }
+newton-cosserat = { git = "https://github.com/phi-lab-research/newton-cosserat.git", rev = "703a42918da0b3f89e659c1b0ab0b2b8f3dc4e47" }
 warp-lang = { index = "nvidia" }

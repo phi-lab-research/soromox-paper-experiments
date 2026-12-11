@@ -7,11 +7,11 @@ import jax
 import jax.numpy as jnp
 from soromox.systems import (
     GVS,
+    FixedBasisStrainParameterization,
     GVSSegment,
     JointSpec,
     LinkSpec,
     RodConstitutiveLaw,
-    StrainBasisSpec,
     TorsionRodModel,
     TransverseShearRodModel,
 )
@@ -25,7 +25,7 @@ jax.config.update("jax_enable_x64", True)
 def build_robot():
     links: list[LinkSpec] = []
     joints: list[JointSpec] = []
-    bases: list[StrainBasisSpec] = []
+    bases: list[FixedBasisStrainParameterization] = []
     num_gauss_points: list[int] = []
     link1 = LinkSpec.circular(
         constitutive_law=RodConstitutiveLaw(
@@ -43,10 +43,8 @@ def build_robot():
     links.append(link1)
     joint1 = JointSpec.fixed()
     joints.append(joint1)
-    basis1 = StrainBasisSpec(
-        type="legendre",
-        strain_selector=[0, 1, 1, 1, 0, 0],
-        basis_order=[0, 1, 1, 1, 0, 0],
+    basis1 = FixedBasisStrainParameterization(
+        family="legendre", components=("kappa_y", "kappa_z", "sigma_x"), order=1
     )
     bases.append(basis1)
     num_gauss_points.append(5)
@@ -66,15 +64,15 @@ def build_robot():
     links.append(link2)
     joint2 = JointSpec.fixed()
     joints.append(joint2)
-    basis2 = StrainBasisSpec(
-        type="legendre",
-        strain_selector=[0, 1, 1, 1, 0, 0],
-        basis_order=[0, 1, 1, 1, 0, 0],
+    basis2 = FixedBasisStrainParameterization(
+        family="legendre", components=("kappa_y", "kappa_z", "sigma_x"), order=1
     )
     bases.append(basis2)
     num_gauss_points.append(5)
     segments = [
-        GVSSegment(link=link, joint=joint, basis=basis, num_gauss_points=n)
+        GVSSegment(
+            link=link, joint=joint, strain_parameterization=basis, num_gauss_points=n
+        )
         for link, joint, basis, n in zip(links, joints, bases, num_gauss_points)
     ]
     robot = GVS.from_segments(
