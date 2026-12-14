@@ -63,7 +63,7 @@ paper-benchmarks = ["coomm @ git+https://github.com/mstoelzle/COOMM.git@0df454a4
 package = false
 
 [tool.uv.sources]
-soromox = { git = "https://github.com/phi-lab-research/soromox.git", rev = "4395b08176a7e0348e46efbd19557d1ff834f29a" }
+soromox = { git = "https://github.com/phi-lab-research/soromox.git", rev = "85a15f4b7a900aae25fac62dab1ffa4b63ba7cd7" }
 open3d = [
     { path = "third_party/open3d", marker = "sys_platform == 'darwin' or sys_platform == 'win32' or (sys_platform == 'linux' and (platform_machine == 'x86_64' or platform_machine == 'aarch64' or platform_machine == 'arm64') and platform_python_implementation == 'CPython')" },
 ]

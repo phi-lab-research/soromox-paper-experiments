@@ -2,15 +2,12 @@
 name = "secvf-sampling-based-mpc"
 version = "0.0.0"
 requires-python = ">=3.11,<3.14"
-dependencies = ["soromox[cuda13]", "newton[rtx,sim,importers]", "newton-cosserat", "scipy", "matplotlib", "pillow", "gitpython"]
+dependencies = ["soromox[cuda13]", "newton[rtx,sim,importers]==1.9.0", "newton-cosserat", "scipy", "matplotlib", "pillow", "gitpython"]
 
 [tool.uv]
 package = false
 constraint-dependencies = ["warp-lang>=1.19.0"]
-override-dependencies = [
-    "soromox[cuda13] @ git+https://github.com/phi-lab-research/soromox.git@4395b08176a7e0348e46efbd19557d1ff834f29a",
-    "newton[rtx,sim,importers] @ git+https://github.com/newton-physics/newton.git@b3528c6cc5d8fc261f59963890084abebce86cfc",
-]
+override-dependencies = ["soromox[cuda13] @ git+https://github.com/phi-lab-research/soromox.git@85a15f4b7a900aae25fac62dab1ffa4b63ba7cd7"]
 
 [[tool.uv.index]]
 name = "nvidia"
@@ -18,6 +15,5 @@ url = "https://pypi.nvidia.com/"
 explicit = true
 
 [tool.uv.sources]
-newton = { git = "https://github.com/newton-physics/newton.git", rev = "b3528c6cc5d8fc261f59963890084abebce86cfc" }
-newton-cosserat = { git = "https://github.com/phi-lab-research/newton-cosserat.git", rev = "8f948fbaafccb5fdf4a0cc42c5f7211a46ce8095" }
+newton-cosserat = { git = "https://github.com/phi-lab-research/newton-cosserat.git", rev = "a5a7c3f14db7296f10d5ab900ca984d11ff80aa1" }
 warp-lang = { index = "nvidia" }
