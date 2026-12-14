@@ -163,19 +163,19 @@ with `--save-samples`). The shared camera is fixed across the three frames:
 OUT_DIR=outputs/paper_snapshots/sampling code/render_sample_cloud.sh data/square_icem_seed0.npz 10 --force
 ```
 
-With ovrtx 0.7, overlapping predictions can obscure the arm in the first
-iteration. To preview six candidates spaced by cost rank alongside the best
-prediction, set `OUT_DIR=outputs/sampling_preview` and add `--max-samples 6`.
-
 Each PNG has a JSON sidecar with source and style provenance. The current
 recorded tentacle and cube use the overview's native geometry, coral/gold
 materials, and soft shadows. Their poses are identical across iterations,
 including the cube's full recorded position and quaternion. The viewing
 direction matches the overview. The lowest-cost predicted tentacle is faint
-coral (opacity 0.3). Translucent blue tentacles show all other candidates, with
-opacity decreasing from 0.12 to 0.012 by cost rank. Prediction overlays cast no
-shadows. Predicted objects are omitted by default (`--max-object-samples 0`),
-so only the current recorded cube is visible.
+coral (opacity 0.3). The other predictions appear as translucent blue
+tentacles. Their base opacity decreases from 0.12 to 0.012 by cost rank.
+The renderer fades surfaces behind other predictions to keep the recorded
+arm visible. For a faster preview of all candidates, add `--samples-per-pixel 128`
+to the command above. The default is 512.
+
+Prediction overlays cast no shadows. By default, the renderer shows only the
+recorded cube (`--max-object-samples 0`).
 
 Export the planner sweep scores once with the section environment (the scored
 JSON is also committed, so composing the main figure needs no JAX):

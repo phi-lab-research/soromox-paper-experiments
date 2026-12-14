@@ -199,6 +199,26 @@ def test_ghost_mesh_preserves_orientation_and_scale():
     np.testing.assert_allclose(normals, [[0, 1, 0]], atol=1e-6)
 
 
+def test_prediction_visibility_follows_camera_depth():
+    """Only nearer surfaces should attenuate a predicted tentacle vertex."""
+    wp = pytest.importorskip("warp")
+    from sample_visibility import visibility_uvs
+
+    # From either side the nearest triangle covers the other two.
+    triangle = np.array([[-1, -1, 0], [1, -1, 0], [0, 1, 0]], dtype=np.float32)
+    points = np.concatenate([triangle + [0, 0, z] for z in (1, 2, 3)]).astype(np.float32)
+    indices = np.arange(len(points), dtype=np.int32)
+    for device in ("cpu", "cuda") if wp.is_cuda_available() else ("cpu",):
+        front = visibility_uvs(points, indices, (0, 0, 0), device)
+        back = visibility_uvs(points, indices, (0, 0, 4), device)
+        np.testing.assert_array_equal(front[:, 1], 0)
+        weights = front[:, 0].reshape(3, 3)
+        np.testing.assert_array_equal(weights[0], 1)
+        assert np.all(np.diff(weights, axis=0) < 0)
+        assert np.all(weights[-1] > 0)
+        np.testing.assert_allclose(back[:, 0].reshape(3, 3), weights[::-1])
+
+
 def test_migrated_arm_and_point_contact_step():
     """Exercise the Section Vf environment when its optional simulator is installed."""
     pytest.importorskip("newton_cosserat")

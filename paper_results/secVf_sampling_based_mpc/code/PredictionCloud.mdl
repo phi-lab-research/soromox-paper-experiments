@@ -1,0 +1,26 @@
+mdl 1.7;
+import ::df::*;
+import ::math::*;
+import ::state::*;
+
+// The camera and candidate meshes use the same world coordinates.
+export material PredictionCloud(
+    uniform float3 eye,
+    uniform color tint,
+    uniform float coverage
+) = let {
+    float3 view = math::normalize(eye - state::position());
+    float cosine = math::min(1.0, math::abs(math::dot(state::normal(), view)));
+    float rim = math::pow(1.0 - cosine, 2.0);
+    // The first UV component stores the visibility computed for this camera.
+    float visibility = state::texture_coordinate(0).x;
+    float alpha = visibility * math::sqrt(coverage) * (1.23 + 3.4 * rim);
+} in material(
+    thin_walled: true,
+    surface: material_surface(scattering: df::weighted_layer(
+        weight: 0.12,
+        layer: df::microfacet_ggx_smith_bsdf(roughness_u: 0.32),
+        base: df::diffuse_reflection_bsdf(tint: 0.42 * color(0.1) + 0.58 * tint)
+    )),
+    geometry: material_geometry(cutout_opacity: math::clamp(alpha, 0.0, 1.0))
+);
