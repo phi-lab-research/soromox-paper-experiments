@@ -16,5 +16,5 @@ explicit = true
 
 [tool.uv.sources]
 newton = { git = "https://github.com/newton-physics/newton.git", rev = "b3528c6cc5d8fc261f59963890084abebce86cfc" }
-newton-cosserat = { git = "https://github.com/phi-lab-research/newton-cosserat.git", rev = "96b0fda499d51b7d349309b8f0c8647efa38f165" }
+newton-cosserat = { git = "https://github.com/phi-lab-research/newton-cosserat.git", rev = "8f948fbaafccb5fdf4a0cc42c5f7211a46ce8095" }
 warp-lang = { index = "nvidia" }
