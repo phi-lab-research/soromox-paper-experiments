@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install the Git-pinned SoRoMoX and locked dependencies for the CPU benchmark.
+# Install the locked SoRoMoX release and dependencies for the CPU benchmark.
 set -euo pipefail
 benchmark_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
 cd "$benchmark_root"

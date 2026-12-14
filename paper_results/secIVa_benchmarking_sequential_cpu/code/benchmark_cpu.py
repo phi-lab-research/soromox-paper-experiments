@@ -243,12 +243,16 @@ def matlab_string(value):
 
 def verify_soromox_installation():
     installed = soromox_installation()
-    pinned = tomllib.loads((ROOT / "pyproject.toml").read_text())["tool"]["uv"][
-        "sources"
-    ]["soromox"]["rev"]
-    if installed["revision"] != pinned:
+    lock = tomllib.loads((ROOT / "uv.lock").read_text())
+    (pinned,) = (pkg for pkg in lock["package"] if pkg["name"] == "soromox")
+    if (
+        installed["version"] != pinned["version"]
+        or installed["repository"] is not None
+        or "registry" not in pinned["source"]
+    ):
         raise RuntimeError(
-            "SoRoMoX installation does not match the pinned Git revision; run setup_cpu_benchmark.sh"
+            "SoRoMoX installation does not match the locked release. "
+            "Run setup_cpu_benchmark.sh to reinstall it."
         )
     expected_path = distribution("soromox").locate_file("soromox/__init__.py")
     spec = find_spec("soromox")

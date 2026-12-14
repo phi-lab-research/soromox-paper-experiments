@@ -18,7 +18,7 @@ CASES = ("planar_pcs", "spatial_pcs", "complex_gvs", "tendon_driven_gvs")
 
 
 def soromox_installation():
-    """Identify the installed library's Git source, beyond its package version."""
+    """Record the library version and any direct installation source."""
     package = distribution("soromox")
     direct = json.loads(package.read_text("direct_url.json") or "{}")
     return {
