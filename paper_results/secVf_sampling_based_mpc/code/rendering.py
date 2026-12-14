@@ -588,9 +588,9 @@ def update_goal_overlay(
 def render_snapshot_batch(args, output_root: Path) -> None:
     """Use an independent USD stage per state for reliable high-quality captures.
 
-    The pinned ovrtx 0.4 renderer can repeatedly invalidate path-tracing history
-    after runtime pose updates. Separate processes also release native resources
-    between snapshots. Publish the requested batch only after every capture succeeds.
+    A fresh process lets the path tracer accumulate samples for one pose
+    and releases native resources between snapshots. Publish the requested
+    batch after every capture succeeds.
     """
     output_root.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="snapshot-batch-", dir=output_root) as temporary:

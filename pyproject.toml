@@ -20,7 +20,7 @@ maintainers = [
   { name = "Maximilian Stölzle" },
 ]
 dependencies = [
-  "soromox[warp]==0.8.0",
+  "soromox[warp]",
   "cbfpy",
   "gymnasium",
   "ipython",
@@ -42,7 +42,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-cuda13 = ["soromox[cuda13]==0.8.0"]
+cuda13 = ["soromox[cuda13]"]
 # Optional extras used by the commands in the section READMEs.
 paper_results = []
 rendering = []
@@ -63,6 +63,7 @@ paper-benchmarks = ["coomm @ git+https://github.com/mstoelzle/COOMM.git@0df454a4
 package = false
 
 [tool.uv.sources]
+soromox = { git = "https://github.com/phi-lab-research/soromox.git", rev = "cb7c533434b19fe0e826f3e5ce5948458d592759" }
 open3d = [
     { path = "third_party/open3d", marker = "sys_platform == 'darwin' or sys_platform == 'win32' or (sys_platform == 'linux' and (platform_machine == 'x86_64' or platform_machine == 'aarch64' or platform_machine == 'arm64') and platform_python_implementation == 'CPython')" },
 ]

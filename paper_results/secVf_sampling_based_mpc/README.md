@@ -12,48 +12,22 @@ arm-object-table contacts with its SAP contact solver.
 
 ## Environment
 
-This case has two uv projects, one for the experiments and one for the
-figures. Run every command from this directory:
+From the repository root, install the experiment environment with uv.
 
 ```bash
 cd paper_results/secVf_sampling_based_mpc
-uv sync --project env   # experiments
-uv sync --project .              # renderers and summary figure
+uv sync --locked --project env
 ```
 
-Both projects target `soromox==0.8.0` and the accompanying Newton-Cosserat
-migration, which requires Newton revision `b3528c6` and Warp >=1.19.
-The figure project moves to ovrtx 0.5.x to match that Newton
-revision; dense translucent sample clouds need visual validation before publishing
-new figures because an earlier 0.5.1 stack rendered them black.
+Run the commands below from this directory. Use `--device cpu` or
+`--device cuda:0` for experiments. On a CPU host, set `JAX_PLATFORMS=cpu`.
 
-The following stacks describe the **committed paper data and figures**, not the
-new migration environment. Use the parent commit to reproduce those exact stacks.
+The figure environment uses the same SoRoMoX and Newton-Cosserat revisions.
+Install it on a Linux or Windows machine with an RTX GPU.
 
-The experiment project, [`env/pyproject.toml`](env/pyproject.toml),
-pins the stack the paper data was generated on:
-
-| Package | Version |
-| --- | --- |
-| `newton-cosserat` | [`phi-lab-research/newton-cosserat`](https://github.com/phi-lab-research/newton-cosserat) `8ac49ac9bdd5f411b1ed1a277d4979550c52501c` (Newton 1.7) |
-| `newton` | `1.7.0` |
-| `warp-lang` | `1.18.0` |
-| `jax` | `0.11.1` |
-
-The figure project, [`pyproject.toml`](pyproject.toml), stays on Newton 1.6
-because Newton 1.7's RTX viewer requires `ovrtx` 0.5, which renders the sample
-clouds black:
-
-| Package | Version |
-| --- | --- |
-| `newton-cosserat` | [`tud-phi/newton-cosserat`](https://github.com/phi-lab-research/newton-cosserat) `05c705592370ad6ff95bc1504face194fcdd3c5e` |
-| `newton` | `1.6.0.dev0`, git rev `7c677b95` (adds `log_mesh` opacity for the sample clouds) |
-| `ovrtx` | `0.4.1` |
-| `warp-lang` | `1.16.0` |
-
-Experiments run on the CPU or a GPU (`--device cpu` or `--device cuda:0`).
-Both renderers need an RTX GPU. On a machine without a GPU, set
-`JAX_PLATFORMS=cpu`; otherwise the JAX CUDA 13 plugin fails at import.
+```bash
+uv sync --locked --project .
+```
 
 ## Experiments
 
@@ -160,8 +134,8 @@ See [the shared rendering style](../RENDERING_STYLE.md) and
 
 Render only the required saved states on an RTX host, without rerunning the
 experiment or encoding a video. Run from this section directory with the pinned
-figure environment installed. Both JAX and Newton must use the GPU; do not set
-`JAX_PLATFORMS=cpu` for rendering.
+figure environment installed. Enable GPU execution for both JAX and Newton
+when rendering.
 
 ```bash
 uv run --project . python code/rendering.py \
@@ -172,17 +146,15 @@ uv run --project . python code/rendering.py \
 
 Images and provenance are written under `outputs/paper_snapshots/overview/`.
 Pass `--force` to replace existing snapshots. Steps are saved trajectory row
-indices, including the initial row; physical time is `step * --control-dt`.
+indices, including the initial row. Physical time is `step * --control-dt`.
 The overview uses opaque step 19 (0.95 s), with faint steps
 21 and 23 (1.05 and 1.15 s). The renderer verifies that all intervening states
 keep the same active goal and that the selected cube poses approach it
-(83.2 → 41.0 → 14.8 mm). The faint tentacle and cube use recorded configurations;
-the matching Franka poses use the existing kinematic display model. They show
-later executed motion, not predictions from the current MPC step. The active
-goal stays fixed. Omit `--future-steps` for a single-state overview. These times are fixed across the
-figure and are recorded in the manifests. Batches use a fresh render process
-for each snapshot to preserve path-tracing accumulation in the pinned RTX
-backend; the batch manifest is published after all selected states render.
+(83.2 → 41.0 → 14.8 mm). The faint tentacle and cube show the recorded motion at
+steps 21 and 23. The kinematic display model supplies the matching Franka
+poses. Omit `--future-steps` to show a single state. Each snapshot runs in a
+fresh process so the path tracer accumulates samples for that state. The
+batch manifest records the times once all snapshots have rendered.
 
 Render the three sampling iterations with the same studio (from the run saved
 with `--save-samples`). The shared camera is fixed across the three frames:
@@ -190,6 +162,10 @@ with `--save-samples`). The shared camera is fixed across the three frames:
 ```bash
 OUT_DIR=outputs/paper_snapshots/sampling code/render_sample_cloud.sh data/square_icem_seed0.npz 10 --force
 ```
+
+With ovrtx 0.7, overlapping predictions can obscure the arm in the first
+iteration. To preview six candidates spaced by cost rank alongside the best
+prediction, set `OUT_DIR=outputs/sampling_preview` and add `--max-samples 6`.
 
 Each PNG has a JSON sidecar with source and style provenance. The current
 recorded tentacle and cube use the overview's native geometry, coral/gold
@@ -247,8 +223,8 @@ the contact region, and `legacy` retains the previous camera. Explicit
 All views use the shared studio materials and lighting.
 
 Numbered video frames are kept under `outputs/<stem>_frames/frames/`. The
-committed legacy videos remain available and are stored with Git LFS. Encoding
-MP4/GIF requires ffmpeg; snapshot-only rendering does not. Sample-cloud scenes
+committed legacy videos remain available and are stored with Git LFS. Install FFmpeg
+to encode MP4 or GIF files. Sample-cloud scenes
 use translucent blue candidate overlays with the shared coral/gold scene materials.
 
 ### Interpreting the sampling views
@@ -265,7 +241,7 @@ prediction step 10. They are distinct renders of different candidate sets:
 The solid current tentacle and cube are intentionally identical in all three
 views. The candidate sets and faint selected tentacle predictions differ, and
 the best cost across the complete rollout improves by 4.61% in the last
-iteration. That cost change is not an error metric for the single frame.
+iteration.
 The predicted object positions in the table are diagnostics, omitted from the
 renderings; the last two differ by 1.22 mm at this prediction step.
 The source is `diagnostics_iter_X_samples[0]` and `diagnostics_iter_cost[0]` in

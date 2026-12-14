@@ -7,8 +7,7 @@ The current recorded rod and object use the same solid scene geometry and
 materials as the overview, unchanged across optimization iterations.
 Run once per iteration to show the elite population narrowing.
 
-Runs in this section's environment (../pyproject.toml) and needs an RTX GPU. Needs ovrtx 0.4.x:
-0.5.1 renders dense translucent sample clouds black.
+Run in the Section Vf figure environment on an RTX GPU.
 
 Usage:
     uv run --project . python code/render_sample_cloud.py \\

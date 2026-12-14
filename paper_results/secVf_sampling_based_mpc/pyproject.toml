@@ -1,15 +1,14 @@
-# SoRoMoX v0.8 migration; historical paper stacks are recorded in README.md.
 [project]
 name = "secvf-sampling-based-mpc"
 version = "0.0.0"
 requires-python = ">=3.11,<3.14"
-dependencies = ["soromox[cuda13]==0.8.0", "newton[rtx,sim,importers]", "newton-cosserat", "scipy", "matplotlib", "gitpython"]
+dependencies = ["soromox[cuda13]", "newton[rtx,sim,importers]", "newton-cosserat", "scipy", "matplotlib", "pillow", "gitpython"]
 
 [tool.uv]
 package = false
-constraint-dependencies = ["ovrtx>=0.5.1.385782,<0.6", "warp-lang>=1.19.0"]
+constraint-dependencies = ["warp-lang>=1.19.0"]
 override-dependencies = [
-    "soromox[cuda13]==0.8.0",
+    "soromox[cuda13] @ git+https://github.com/phi-lab-research/soromox.git@cb7c533434b19fe0e826f3e5ce5948458d592759",
     "newton[rtx,sim,importers] @ git+https://github.com/newton-physics/newton.git@b3528c6cc5d8fc261f59963890084abebce86cfc",
 ]
 
@@ -20,5 +19,5 @@ explicit = true
 
 [tool.uv.sources]
 newton = { git = "https://github.com/newton-physics/newton.git", rev = "b3528c6cc5d8fc261f59963890084abebce86cfc" }
-newton-cosserat = { git = "https://github.com/phi-lab-research/newton-cosserat.git", rev = "703a42918da0b3f89e659c1b0ab0b2b8f3dc4e47" }
+newton-cosserat = { git = "https://github.com/phi-lab-research/newton-cosserat.git", rev = "8788f633977132564ce37320ad6e1104534a973a" }
 warp-lang = { index = "nvidia" }

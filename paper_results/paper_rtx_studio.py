@@ -3,6 +3,7 @@
 import newton.viewer
 import numpy as np
 import warp as wp
+from PIL import Image
 
 from paper_render_style import PAPER_STUDIO, rgb
 
@@ -97,17 +98,16 @@ class PaperViewerRTX(newton.viewer.ViewerRTX):
                 f"RTX did not converge to the requested sample count: {[frame.progression for frame in frames]}"
             )
 
-    def _capture_screenshot_pixels(self) -> np.ndarray:
-        """Read LdrColor from the last render; ovrtx may prefix the render-var key with its path."""
-        from ovrtx import Device
+    def save_screenshot(self, path: str) -> None:
+        """Save the converged RGB frame after calling end_frame.
 
-        for product in self._render_products.values():
-            for frame in product.frames:
-                for key, render_var in frame.render_vars.items():
-                    if key == "LdrColor" or key.endswith("/LdrColor"):
-                        with render_var.map(device=Device.CPU) as mapping:
-                            return np.array(np.from_dlpack(mapping), copy=True)
-        raise RuntimeError("save_screenshot() could not find the LdrColor render output")
+        Args:
+            path: Destination image filename, including the extension.
+
+        Returns:
+            None. Writes the image in the format selected by the extension.
+        """
+        Image.fromarray(self.get_frame().numpy()).save(path)
 
     def _apply_ground_material(self) -> None:
         """Skip Newton's ground material; _add_studio binds the backdrop material to the ground."""
