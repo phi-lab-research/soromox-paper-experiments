@@ -278,10 +278,8 @@ damping-0.048 batch, median planar integration time changes from 0.334992 s
 to 0.346771 s, and throughput from 8.955 to 8.651. The new batch has a 0.62%
 timing coefficient of variation and a 1.60% range relative to the median.
 
-SoRoMoX is installed from `origin/main` revision
-`2f48237bdf963ad88da0056f469a46a7c7ba0041`, resolved November 30, 2026,
-and pinned in `pyproject.toml` and `uv.lock`. The runtime report records and
-verifies the installed Git revision.
+The runtime report verifies the installed SoRoMoX Git revision against
+the pin in [pyproject.toml](../../pyproject.toml).
 Every SoRoMoX model explicitly selects `backend="jax"`; the benchmark worker
 requires `jax.default_backend() == "cpu"`.
 

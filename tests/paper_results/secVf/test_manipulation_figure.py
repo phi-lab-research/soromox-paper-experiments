@@ -91,7 +91,9 @@ def test_sampling_frames_require_matching_iteration_and_source(tmp_path):
     metadata = {
         "source_sha256": figure.sha256(source),
         "studio": figure.PAPER_STUDIO.manifest(),
-        "timestep": 0, "iteration": 0, "horizon_step": 10,
+        "timestep": 0,
+        "iteration": 0,
+        "horizon_step": 10,
         "solid_configuration": "current_recorded_state",
     }
     sidecar = path.with_suffix(".json")
@@ -120,8 +122,11 @@ def test_tradeoff_preserves_every_scored_point_and_checks_sources(tmp_path):
         "sources": [{"file": source.name, "sha256": figure.sha256(source)}],
         "points": [
             {"family": family, "mean_time_s": time, "mean_negative_cost": cost}
-            for family, time, cost in (("mppi", 10, -1200), ("icem_fixed_iters", 30, -1000),
-                                      ("icem_fixed_batch", 30, -1000))
+            for family, time, cost in (
+                ("mppi", 10, -1200),
+                ("icem_fixed_iters", 30, -1000),
+                ("icem_fixed_batch", 30, -1000),
+            )
         ],
     }
     path = tmp_path / "scores.json"
@@ -140,14 +145,19 @@ def test_composed_trajectory_plot_preserves_equal_distance_scales(tmp_path):
     image = tmp_path / "render.png"
     figure.plt.imsave(image, np.ones((20, 20, 3)))
     goals = np.array([[0.05, -0.1], [0.15, -0.1], [0.15, 0.0], [0.05, 0.0]])
-    methods = {name: {"color": color, "trajectories": [goals] * 3}
-               for name, (_, color) in figure.METHODS.items()}
-    fig = figure.build_figure(methods, goals, [(image, {})], [(image, {})] * 3,
-                              {"points": []})
+    methods = {
+        name: {"color": color, "trajectories": [goals] * 3}
+        for name, (_, color) in figure.METHODS.items()
+    }
+    fig = figure.build_figure(
+        methods, goals, [(image, {})], [(image, {})] * 3, {"points": []}
+    )
     fig.canvas.draw()
     ax = next(ax for ax in fig.axes if ax.get_xlabel() == "$x$ [mm]")
     origin, x_step, y_step = ax.transData.transform([[50, -100], [150, -100], [50, 0]])
-    assert np.linalg.norm(x_step - origin) == pytest.approx(np.linalg.norm(y_step - origin))
+    assert np.linalg.norm(x_step - origin) == pytest.approx(
+        np.linalg.norm(y_step - origin)
+    )
     assert ax.get_aspect() == 1.0
     figure.plt.close(fig)
 
@@ -162,7 +172,9 @@ def test_future_poses_approach_the_same_goal_and_reject_transition():
     with np.load(source) as data:
         poses, goals = data["object_pose"], data["goal_xy"]
     distances = validate_future_steps(poses, goals, 19, [21, 23])
-    np.testing.assert_allclose(distances * 1000, [83.201699, 40.950878, 14.842057], atol=1e-5)
+    np.testing.assert_allclose(
+        distances * 1000, [83.201699, 40.950878, 14.842057], atol=1e-5
+    )
     with pytest.raises(ValueError, match="goal change"):
         validate_future_steps(poses, goals, 19, [21, 24])
     with pytest.raises(ValueError, match="chronological"):
@@ -177,7 +189,53 @@ def test_ghost_mesh_preserves_orientation_and_scale():
     from figure_states import transform_mesh
 
     half = np.sqrt(0.5)
-    points, normals = transform_mesh(np.array([[1, 0, 0]]), np.array([[1, 0, 0]]),
-                                    np.array([3, 4, 5, 0, 0, half, half]), (2, 1, 1))
+    points, normals = transform_mesh(
+        np.array([[1, 0, 0]]),
+        np.array([[1, 0, 0]]),
+        np.array([3, 4, 5, 0, 0, half, half]),
+        (2, 1, 1),
+    )
     np.testing.assert_allclose(points, [[3, 6, 5]], atol=1e-6)
     np.testing.assert_allclose(normals, [[0, 1, 0]], atol=1e-6)
+
+
+def test_migrated_arm_and_point_contact_step():
+    """Exercise the Section Vf environment when its optional simulator is installed."""
+    pytest.importorskip("newton_cosserat")
+    import jax
+    import warp as wp
+    from four_tendon_soft_arm import FourTendonSoftArm
+    from newton_cosserat.contacts import PointContactParameters
+    from run_experiment import build_execution_world, step_execution
+
+    with wp.ScopedDevice("cpu"), jax.default_device(jax.devices("cpu")[0]):
+        robot = FourTendonSoftArm().model
+        np.testing.assert_allclose(robot.segment_lengths, [0.025, 0.255, 0.05, 0.03])
+        assert robot.num_internal_dofs == 17
+        assert robot.num_actuators == 4
+        fields = tuple(
+            segment.strain_parameterization for segment in robot.params.segments
+        )
+        assert tuple(field.num_coordinates for field in fields) == (3, 8, 4, 2)
+        assert tuple(field.strain_components for field in fields) == (
+            ("kappa_y", "kappa_z", "sigma_x"),
+            ("kappa_x", "kappa_y", "kappa_z", "sigma_x"),
+            ("kappa_x", "kappa_y", "kappa_z", "sigma_x"),
+            ("kappa_y", "kappa_z"),
+        )
+        contact = PointContactParameters(
+            stiffness=1e5, contact_dissipation_constant=0.005
+        )
+        world = build_execution_world(
+            robot,
+            "cpu",
+            object_shape="box",
+            object_mass=0.05,
+            max_tendon_tension=10.0,
+            contact_parameters=contact,
+        )
+        result = step_execution(
+            world, np.zeros((1, 7)), dt=1e-3, substeps_per_control=1
+        )
+        assert np.all(np.isfinite(result))
+        assert result.shape[0] == 1

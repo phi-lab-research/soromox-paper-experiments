@@ -7,8 +7,7 @@ The current recorded rod and object use the same solid scene geometry and
 materials as the overview, unchanged across optimization iterations.
 Run once per iteration to show the elite population narrowing.
 
-Runs in this section's environment (../pyproject.toml) and needs an RTX GPU. Needs ovrtx 0.4.x:
-0.5.1 renders dense translucent sample clouds black.
+Run in the Section Vf figure environment on an RTX GPU.
 
 Usage:
     uv run --project . python code/render_sample_cloud.py \\
@@ -22,6 +21,7 @@ import argparse
 import hashlib
 import json
 import os
+import sys
 from pathlib import Path
 
 os.environ.setdefault("PXR_WORK_THREAD_LIMIT", "1")
@@ -30,6 +30,13 @@ os.environ.setdefault("XLA_PYTHON_CLIENT_PREALLOCATE", "false")
 import jax.numpy as jnp  # noqa: E402
 import numpy as np  # noqa: E402
 import warp as wp  # noqa: E402
+from pxr import Gf, Sdf, UsdShade
+
+PAPER_RESULTS_DIR = Path(__file__).resolve().parents[2]
+if str(PAPER_RESULTS_DIR) not in sys.path:
+    sys.path.insert(0, str(PAPER_RESULTS_DIR))
+
+import paper_rtx_visibility
 
 import run_experiment  # noqa: E402
 from rendering import (  # noqa: E402
@@ -58,6 +65,40 @@ CAMERA_EYE = tuple(np.asarray(CAMERA_TARGET) + 0.56 * (
 CAP_LATITUDE_RINGS = 4
 WORST_SAMPLE_OPACITY_FACTOR = 0.1  # worst-ranked sample's opacity relative to --sample-opacity
 OBJECT_MASS = 0.05  # render-only scene, never stepped, so the mass is irrelevant
+
+
+CLOUD_MATERIAL = Path(__file__).resolve().with_name("PredictionCloud.mdl")
+
+
+class SampleCloudViewer(ExampleViewerRTX):
+    """Use a shaded, translucent surface for the blue prediction tubes."""
+
+    def _get_preview_surface_material(self, mesh_name: str, **kwargs) -> UsdShade.Material:
+        """Bind the prediction shader to tubes and use studio materials elsewhere.
+
+        Args:
+            mesh_name: Scene mesh name. Only sample_<index> denotes a prediction tube.
+            **kwargs: Newton appearance parameters, including opacity by cost rank.
+
+        Returns:
+            The USD material for this mesh.
+        """
+        if not mesh_name.startswith("sample_") or not mesh_name.removeprefix("sample_").isdigit():
+            return super()._get_preview_surface_material(mesh_name, **kwargs)
+
+        # Newton caches preview materials by appearance. A predicted object can
+        # share a tube's color and opacity, so give the tube its own material.
+        material = UsdShade.Material.Define(self.stage, self._texture_material_path(mesh_name))
+        shader = UsdShade.Shader.Define(self.stage, material.GetPath().AppendChild("Cloud"))
+        shader.SetSourceAsset(Sdf.AssetPath(str(CLOUD_MATERIAL)), "mdl")
+        shader.SetSourceAssetSubIdentifier(CLOUD_MATERIAL.stem, "mdl")
+        shader.CreateInput("eye", Sdf.ValueTypeNames.Float3).Set(Gf.Vec3f(*CAMERA_EYE))
+        shader.CreateInput("tint", Sdf.ValueTypeNames.Color3f).Set(Gf.Vec3f(*kwargs["color"]))
+        coverage = self._preview_surface_opacity_value(kwargs["opacity"])
+        shader.CreateInput("coverage", Sdf.ValueTypeNames.Float).Set(coverage)
+        shader.CreateOutput("out", Sdf.ValueTypeNames.Token)
+        material.CreateSurfaceOutput("mdl").ConnectToSource(shader.ConnectableAPI(), "out")
+        return material
 
 
 def _rollout_backbone_poses(
@@ -342,14 +383,14 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--width", type=int, default=1200)
     parser.add_argument("--height", type=int, default=900)
-    parser.add_argument("--samples-per-pixel", type=int, default=128)
+    parser.add_argument("--samples-per-pixel", type=int, default=512)
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--backbone-points", type=int, default=35, help="Arc-length samples along each drawn tentacle shape.")
     parser.add_argument("--ring-sides", type=int, default=12, help="Cross-section polygon resolution (>=3) for the drawn tubes.")
     parser.add_argument(
         "--sample-opacity", type=float, default=0.12,
-        help="Display opacity in [0, 1] of the best non-best cloud sample; the others scale down by "
-             "cost rank to --sample-opacity * 0.1 at the worst.",
+        help="Base opacity in [0, 1] of the highest ranked blue prediction. It decreases by "
+             "cost rank to one tenth. Viewing angle and overlap also affect the displayed opacity.",
     )
     parser.add_argument(
         "--object-opacity", type=float, default=None,
@@ -377,14 +418,26 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def _log_solid_mesh(viewer, name: str, mesh: tuple, color, opacity: float | None = None) -> None:
-    """Log one (points, indices, normals) mesh with the matte material every cloud mesh uses."""
+def _log_solid_mesh(
+    viewer, name: str, mesh: tuple, color, opacity: float | None = None, *, uvs: np.ndarray | None = None
+) -> None:
+    """Log one solid mesh or prediction in the paper studio.
+
+    Args:
+        viewer: Newton RTX viewer.
+        name: Scene mesh name.
+        mesh: Vertex positions, triangle indices and normals.
+        color: Linear RGB color.
+        opacity: Base opacity before shading.
+        uvs: Optional per-vertex texture coordinates for the prediction material.
+    """
     points, indices, normals = mesh
     viewer.log_mesh(
         name,
         wp.array(points, dtype=wp.vec3),
         wp.array(indices, dtype=wp.int32),
         normals=wp.array(normals, dtype=wp.vec3),
+        uvs=wp.array(uvs, dtype=wp.vec2) if uvs is not None else None,
         color=color,
         roughness=PAPER_STUDIO.robot_roughness,
         metallic=0.0,
@@ -449,7 +502,8 @@ def main() -> None:
     box_body = int(box_bodies[0])
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    viewer = ExampleViewerRTX(
+    viewer = SampleCloudViewer(
+        render_settings={"omni:rtx:pt:fractionalCutoutOpacity": ("bool", True)},
         width=args.width, height=args.height, headless=True, fps=30, samples_per_pixel=args.samples_per_pixel,
     )
     viewer.set_model(model)
@@ -487,13 +541,19 @@ def main() -> None:
     print(f"drawing {n_cloud} of {step_X.shape[0] - 1} cloud samples (evenly spaced by cost rank), "
           f"{n_object_boxes} of them with a predicted-object box")
 
-    # Opacity falls linearly with cost rank; one log_mesh per sample since opacity is per call.
+    # Count intervening surfaces across all displayed candidates in one ray query per vertex.
+    rods = [rod_mesh(k) for k in cloud_idx]
+    if rods:
+        points = np.concatenate([rod[0] for rod in rods])
+        indices = tube_mesh_topology(n_cloud, len(s_ps), args.ring_sides)
+        uvs = paper_rtx_visibility.visibility_uvs(points, indices, CAMERA_EYE, args.device).reshape(n_cloud, -1, 2)
+
     sample_mesh_names = []
     for rank, k in enumerate(cloud_idx):
         factor = 1.0 if n_cloud <= 1 else 1.0 - (1.0 - WORST_SAMPLE_OPACITY_FACTOR) * (rank / (n_cloud - 1))
         name = f"sample_{k}"
         sample_mesh_names.append(name)
-        _log_solid_mesh(viewer, name, rod_mesh(k), SAMPLE_COLOR, args.sample_opacity * factor)
+        _log_solid_mesh(viewer, name, rods[rank], SAMPLE_COLOR, args.sample_opacity * factor, uvs=uvs[rank])
         if rank < n_object_boxes:
             sample_mesh_names.append(f"{name}_object")
             _log_solid_mesh(
@@ -547,6 +607,8 @@ def main() -> None:
         "source_file": args.npz.name,
         "source_sha256": hashlib.sha256(args.npz.read_bytes()).hexdigest(),
         "renderer_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        "cloud_material_sha256": hashlib.sha256(CLOUD_MATERIAL.read_bytes()).hexdigest(),
+        "visibility_sha256": hashlib.sha256(Path(paper_rtx_visibility.__file__).read_bytes()).hexdigest(),
         "studio_renderer_sha256": hashlib.sha256(Path(__file__).with_name("rendering.py").read_bytes()).hexdigest(),
         "studio": PAPER_STUDIO.manifest(),
         "camera_eye": list(CAMERA_EYE), "camera_target": list(CAMERA_TARGET),

@@ -28,6 +28,11 @@ geometry. Use a sufficiently wide and tall backdrop for oblique camera views
 so its boundary does not appear in the image. Intensity fields prefixed `rtx_` are calibrated for Newton RTX and
 must not be copied numerically into renderers with different lighting units.
 
+For overlapping translucent meshes, `paper_rtx_visibility.visibility_uvs` computes
+a weight for each vertex from the camera position and the combined mesh.
+The Section Vf prediction material uses the first texture coordinate to fade
+surfaces behind other predictions.
+
 ## Composition
 
 - Give the complete system the largest view, including its base and task.
