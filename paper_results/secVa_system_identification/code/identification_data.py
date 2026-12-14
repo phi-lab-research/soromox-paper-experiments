@@ -112,7 +112,7 @@ def build_robot(young=315000.0, poisson=0.45, density=1320.0):
     joint2 = JointSpec(type="fixed")
     basis1 = FixedBasisStrainParameterization(
         family="monomial",
-        components=("kappa_x", "kappa_y", "kappa_z", "sigma_x"),
+        strain_components=("kappa_x", "kappa_y", "kappa_z", "sigma_x"),
         order=(
             0,
             1,
@@ -121,7 +121,7 @@ def build_robot(young=315000.0, poisson=0.45, density=1320.0):
         ),
     )
     basis2 = FixedBasisStrainParameterization(
-        family="monomial", components=("kappa_y", "kappa_z"), order=0
+        family="monomial", strain_components=("kappa_y", "kappa_z"), order=0
     )
     num_gauss_points = [8, 8]
     g = [0.0, 0.0, -9.81]

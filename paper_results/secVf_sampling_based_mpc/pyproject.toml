@@ -8,7 +8,7 @@ dependencies = ["soromox[cuda13]", "newton[rtx,sim,importers]", "newton-cosserat
 package = false
 constraint-dependencies = ["warp-lang>=1.19.0"]
 override-dependencies = [
-    "soromox[cuda13] @ git+https://github.com/phi-lab-research/soromox.git@cb7c533434b19fe0e826f3e5ce5948458d592759",
+    "soromox[cuda13] @ git+https://github.com/phi-lab-research/soromox.git@4395b08176a7e0348e46efbd19557d1ff834f29a",
     "newton[rtx,sim,importers] @ git+https://github.com/newton-physics/newton.git@b3528c6cc5d8fc261f59963890084abebce86cfc",
 ]
 
@@ -19,5 +19,5 @@ explicit = true
 
 [tool.uv.sources]
 newton = { git = "https://github.com/newton-physics/newton.git", rev = "b3528c6cc5d8fc261f59963890084abebce86cfc" }
-newton-cosserat = { git = "https://github.com/phi-lab-research/newton-cosserat.git", rev = "8788f633977132564ce37320ad6e1104534a973a" }
+newton-cosserat = { git = "https://github.com/phi-lab-research/newton-cosserat.git", rev = "96b0fda499d51b7d349309b8f0c8647efa38f165" }
 warp-lang = { index = "nvidia" }

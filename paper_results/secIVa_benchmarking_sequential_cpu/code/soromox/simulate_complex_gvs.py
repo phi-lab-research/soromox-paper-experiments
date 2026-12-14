@@ -44,7 +44,7 @@ def build_robot():
     joint1 = JointSpec.fixed()
     joints.append(joint1)
     basis1 = FixedBasisStrainParameterization(
-        family="legendre", components=("kappa_y", "kappa_z", "sigma_x"), order=1
+        family="legendre", strain_components=("kappa_y", "kappa_z", "sigma_x"), order=1
     )
     bases.append(basis1)
     num_gauss_points.append(5)
@@ -65,7 +65,7 @@ def build_robot():
     joint2 = JointSpec.fixed()
     joints.append(joint2)
     basis2 = FixedBasisStrainParameterization(
-        family="legendre", components=("kappa_y", "kappa_z", "sigma_x"), order=1
+        family="legendre", strain_components=("kappa_y", "kappa_z", "sigma_x"), order=1
     )
     bases.append(basis2)
     num_gauss_points.append(5)

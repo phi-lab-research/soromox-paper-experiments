@@ -11,7 +11,7 @@ constraints = [
     { name = "jax", specifier = "==0.11.1" },
     { name = "warp-lang", specifier = ">=1.19.0", index = "https://pypi.nvidia.com/" },
 ]
-overrides = [{ name = "soromox", extras = ["cuda13"], git = "https://github.com/phi-lab-research/soromox.git?rev=cb7c533434b19fe0e826f3e5ce5948458d592759" }]
+overrides = [{ name = "soromox", extras = ["cuda13"], git = "https://github.com/phi-lab-research/soromox.git?rev=4395b08176a7e0348e46efbd19557d1ff834f29a" }]
 
 [[package]]
 name = "absl-py"
@@ -418,7 +418,7 @@ sim = [
 [[package]]
 name = "newton-cosserat"
 version = "0.1.0.dev0"
-source = { git = "https://github.com/phi-lab-research/newton-cosserat.git?rev=8788f633977132564ce37320ad6e1104534a973a#8788f633977132564ce37320ad6e1104534a973a" }
+source = { git = "https://github.com/phi-lab-research/newton-cosserat.git?rev=96b0fda499d51b7d349309b8f0c8647efa38f165#96b0fda499d51b7d349309b8f0c8647efa38f165" }
 dependencies = [
     { name = "jax" },
     { name = "newton" },
@@ -741,8 +741,8 @@ wheels = [
 
 [[package]]
 name = "soromox"
-version = "0.7.0"
-source = { git = "https://github.com/phi-lab-research/soromox.git?rev=cb7c533434b19fe0e826f3e5ce5948458d592759#cb7c533434b19fe0e826f3e5ce5948458d592759" }
+version = "0.8.0"
+source = { git = "https://github.com/phi-lab-research/soromox.git?rev=4395b08176a7e0348e46efbd19557d1ff834f29a#4395b08176a7e0348e46efbd19557d1ff834f29a" }
 dependencies = [
     { name = "diffrax" },
     { name = "equinox" },
@@ -774,7 +774,7 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "newton", extras = ["sim"], git = "https://github.com/newton-physics/newton.git?rev=b3528c6cc5d8fc261f59963890084abebce86cfc" },
-    { name = "newton-cosserat", git = "https://github.com/phi-lab-research/newton-cosserat.git?rev=8788f633977132564ce37320ad6e1104534a973a" },
+    { name = "newton-cosserat", git = "https://github.com/phi-lab-research/newton-cosserat.git?rev=96b0fda499d51b7d349309b8f0c8647efa38f165" },
     { name = "scipy" },
     { name = "soromox", extras = ["cuda13"] },
 ]

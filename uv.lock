@@ -2928,8 +2928,8 @@ wheels = [
 
 [[package]]
 name = "soromox"
-version = "0.7.0"
-source = { git = "https://github.com/phi-lab-research/soromox.git?rev=cb7c533434b19fe0e826f3e5ce5948458d592759#cb7c533434b19fe0e826f3e5ce5948458d592759" }
+version = "0.8.0"
+source = { git = "https://github.com/phi-lab-research/soromox.git?rev=4395b08176a7e0348e46efbd19557d1ff834f29a#4395b08176a7e0348e46efbd19557d1ff834f29a" }
 dependencies = [
     { name = "diffrax" },
     { name = "equinox" },
@@ -3018,8 +3018,8 @@ requires-dist = [
     { name = "pyelastica", specifier = ">=0.3.3.post2,<2" },
     { name = "pytest", marker = "extra == 'test'" },
     { name = "seaborn" },
-    { name = "soromox", extras = ["cuda13"], marker = "extra == 'cuda13'", git = "https://github.com/phi-lab-research/soromox.git?rev=cb7c533434b19fe0e826f3e5ce5948458d592759" },
-    { name = "soromox", extras = ["warp"], git = "https://github.com/phi-lab-research/soromox.git?rev=cb7c533434b19fe0e826f3e5ce5948458d592759" },
+    { name = "soromox", extras = ["cuda13"], marker = "extra == 'cuda13'", git = "https://github.com/phi-lab-research/soromox.git?rev=4395b08176a7e0348e46efbd19557d1ff834f29a" },
+    { name = "soromox", extras = ["warp"], git = "https://github.com/phi-lab-research/soromox.git?rev=4395b08176a7e0348e46efbd19557d1ff834f29a" },
     { name = "stable-baselines3" },
     { name = "trimesh" },
     { name = "viser" },

@@ -355,7 +355,7 @@ def _gvs_segment(strain_basis_order: int, gauss_points: int) -> GVSSegment:
         joint=JointSpec(type="fixed"),
         strain_parameterization=FixedBasisStrainParameterization(
             family="legendre",
-            components=(
+            strain_components=(
                 "kappa_x",
                 "kappa_y",
                 "kappa_z",

@@ -51,7 +51,7 @@ def make_robot():
     bases = [
         FixedBasisStrainParameterization(
             family="monomial",
-            components=("kappa_x", "kappa_y", "kappa_z", "sigma_x"),
+            strain_components=("kappa_x", "kappa_y", "kappa_z", "sigma_x"),
             order=(
                 0,
                 1,
@@ -60,7 +60,7 @@ def make_robot():
             ),
         ),
         FixedBasisStrainParameterization(
-            family="monomial", components=("kappa_y", "kappa_z"), order=0
+            family="monomial", strain_components=("kappa_y", "kappa_z"), order=0
         ),
     ]
     angles = jnp.deg2rad(jnp.array([30.0, 150.0]))

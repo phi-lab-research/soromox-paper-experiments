@@ -45,20 +45,22 @@ class FourTendonSoftArm:
         joint = JointSpec.fixed()
 
         basis1 = FixedBasisStrainParameterization(
-            family="legendre", components=("kappa_y", "kappa_z", "sigma_x"), order=0
+            family="legendre",
+            strain_components=("kappa_y", "kappa_z", "sigma_x"),
+            order=0,
         )
         basis2 = FixedBasisStrainParameterization(
             family="legendre",
-            components=("kappa_x", "kappa_y", "kappa_z", "sigma_x"),
+            strain_components=("kappa_x", "kappa_y", "kappa_z", "sigma_x"),
             order=1,
         )
         basis3 = FixedBasisStrainParameterization(
             family="legendre",
-            components=("kappa_x", "kappa_y", "kappa_z", "sigma_x"),
+            strain_components=("kappa_x", "kappa_y", "kappa_z", "sigma_x"),
             order=0,
         )
         basis4 = FixedBasisStrainParameterization(
-            family="legendre", components=("kappa_y", "kappa_z"), order=0
+            family="legendre", strain_components=("kappa_y", "kappa_z"), order=0
         )
 
         clearances = jnp.array([0.004, 0.004, 0.003, 0.003])

@@ -490,7 +490,7 @@ if __name__ == "__main__":
     joint2 = JointSpec(type="fixed")
     basis1 = FixedBasisStrainParameterization(
         family="monomial",
-        components=("kappa_x", "kappa_y", "kappa_z", "sigma_x"),
+        strain_components=("kappa_x", "kappa_y", "kappa_z", "sigma_x"),
         order=(
             0,
             1,
@@ -499,7 +499,7 @@ if __name__ == "__main__":
         ),
     )
     basis2 = FixedBasisStrainParameterization(
-        family="monomial", components=("kappa_y", "kappa_z"), order=0
+        family="monomial", strain_components=("kappa_y", "kappa_z"), order=0
     )
 
     num_gauss_points = [8, 8]
