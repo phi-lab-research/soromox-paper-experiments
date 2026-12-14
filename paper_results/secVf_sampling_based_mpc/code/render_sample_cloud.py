@@ -21,6 +21,7 @@ import argparse
 import hashlib
 import json
 import os
+import sys
 from pathlib import Path
 
 os.environ.setdefault("PXR_WORK_THREAD_LIMIT", "1")
@@ -29,9 +30,13 @@ os.environ.setdefault("XLA_PYTHON_CLIENT_PREALLOCATE", "false")
 import jax.numpy as jnp  # noqa: E402
 import numpy as np  # noqa: E402
 import warp as wp  # noqa: E402
-
 from pxr import Gf, Sdf, UsdShade
-from sample_visibility import visibility_uvs
+
+PAPER_RESULTS_DIR = Path(__file__).resolve().parents[2]
+if str(PAPER_RESULTS_DIR) not in sys.path:
+    sys.path.insert(0, str(PAPER_RESULTS_DIR))
+
+import paper_rtx_visibility
 
 import run_experiment  # noqa: E402
 from rendering import (  # noqa: E402
@@ -541,7 +546,7 @@ def main() -> None:
     if rods:
         points = np.concatenate([rod[0] for rod in rods])
         indices = tube_mesh_topology(n_cloud, len(s_ps), args.ring_sides)
-        uvs = visibility_uvs(points, indices, CAMERA_EYE, args.device).reshape(n_cloud, -1, 2)
+        uvs = paper_rtx_visibility.visibility_uvs(points, indices, CAMERA_EYE, args.device).reshape(n_cloud, -1, 2)
 
     sample_mesh_names = []
     for rank, k in enumerate(cloud_idx):
@@ -603,7 +608,7 @@ def main() -> None:
         "source_sha256": hashlib.sha256(args.npz.read_bytes()).hexdigest(),
         "renderer_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "cloud_material_sha256": hashlib.sha256(CLOUD_MATERIAL.read_bytes()).hexdigest(),
-        "visibility_sha256": hashlib.sha256(Path(__file__).with_name("sample_visibility.py").read_bytes()).hexdigest(),
+        "visibility_sha256": hashlib.sha256(Path(paper_rtx_visibility.__file__).read_bytes()).hexdigest(),
         "studio_renderer_sha256": hashlib.sha256(Path(__file__).with_name("rendering.py").read_bytes()).hexdigest(),
         "studio": PAPER_STUDIO.manifest(),
         "camera_eye": list(CAMERA_EYE), "camera_target": list(CAMERA_TARGET),

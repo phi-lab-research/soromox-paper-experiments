@@ -1,4 +1,4 @@
-"""Weight predicted tentacle surfaces by their visibility from the sampling camera."""
+"""Compute visibility weights for overlapping translucent meshes in the paper RTX studio."""
 
 import numpy as np
 import warp as wp
@@ -11,10 +11,10 @@ def _visible_layers(
     points: wp.array(dtype=wp.vec3),
     weights: wp.array(dtype=wp.vec2),
 ):
-    """Estimate how much each vertex contributes through the closer predictions.
+    """Attenuate each vertex according to the number of intervening surfaces.
 
     Args:
-        mesh: Combined mesh of the nonwinning predictions.
+        mesh: Triangle mesh containing all surfaces that attenuate each other.
         eye: Camera position in world coordinates.
         points: Vertices of the combined mesh in world coordinates.
         weights: Output UVs with the visibility factor in the first component.
@@ -36,18 +36,23 @@ def _visible_layers(
     weights[i] = wp.vec2(1.0 / wp.pow(1.0 + 0.55 * float(count), 1.85), 0.0)
 
 
-def visibility_uvs(points: np.ndarray, indices: np.ndarray, eye: tuple, device: str) -> np.ndarray:
-    """Compute the visibility input for the prediction material.
+def visibility_uvs(
+    points: np.ndarray, indices: np.ndarray, eye: tuple, device: str
+) -> np.ndarray:
+    """Encode per-vertex visibility in the first texture coordinate.
+
+    Combine all translucent surfaces in one mesh and recompute the weights
+    whenever the camera position or geometry changes.
 
     Args:
-        points: World positions of all candidate vertices, shape (N, 3).
-        indices: Flat triangle indices into the combined candidate mesh.
+        points: World positions of the mesh vertices in metres, shape (N, 3).
+        indices: Flat triangle indices into the combined mesh.
         eye: Camera position in world coordinates.
         device: Warp device used for ray queries.
 
     Returns:
         Texture coordinates of shape (N, 2). The first component attenuates
-        opacity behind nearer surfaces. The material ignores the second.
+        opacity behind nearer surfaces. The second is zero.
     """
     vertices = wp.array(points, dtype=wp.vec3, device=device)
     mesh = wp.Mesh(
