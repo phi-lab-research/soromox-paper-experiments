@@ -9,7 +9,7 @@ resolution-markers = [
 
 [manifest]
 constraints = [{ name = "warp-lang", specifier = ">=1.19.0", index = "https://pypi.nvidia.com/" }]
-overrides = [{ name = "soromox", extras = ["cuda13"], git = "https://github.com/phi-lab-research/soromox.git?rev=85a15f4b7a900aae25fac62dab1ffa4b63ba7cd7" }]
+overrides = [{ name = "soromox", extras = ["cuda13"], specifier = "==0.8.0" }]
 
 [[package]]
 name = "absl-py"
@@ -1113,7 +1113,7 @@ sim = [
 [[package]]
 name = "newton-cosserat"
 version = "0.1.0.dev0"
-source = { git = "https://github.com/phi-lab-research/newton-cosserat.git?rev=a5a7c3f14db7296f10d5ab900ca984d11ff80aa1#a5a7c3f14db7296f10d5ab900ca984d11ff80aa1" }
+source = { git = "https://github.com/phi-lab-research/newton-cosserat.git?rev=9f9a91a3767c8fb4f3a0137aea76492c7ebe9284#9f9a91a3767c8fb4f3a0137aea76492c7ebe9284" }
 dependencies = [
     { name = "jax", version = "0.10.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "jax", version = "0.12.0.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
@@ -1732,10 +1732,10 @@ requires-dist = [
     { name = "gitpython" },
     { name = "matplotlib" },
     { name = "newton", extras = ["rtx", "sim", "importers"], specifier = "==1.9.0" },
-    { name = "newton-cosserat", git = "https://github.com/phi-lab-research/newton-cosserat.git?rev=a5a7c3f14db7296f10d5ab900ca984d11ff80aa1" },
+    { name = "newton-cosserat", git = "https://github.com/phi-lab-research/newton-cosserat.git?rev=9f9a91a3767c8fb4f3a0137aea76492c7ebe9284" },
     { name = "pillow" },
     { name = "scipy" },
-    { name = "soromox", extras = ["cuda13"] },
+    { name = "soromox", extras = ["cuda13"], specifier = "==0.8.0" },
 ]
 
 [[package]]
@@ -1821,7 +1821,7 @@ wheels = [
 [[package]]
 name = "soromox"
 version = "0.8.0"
-source = { git = "https://github.com/phi-lab-research/soromox.git?rev=85a15f4b7a900aae25fac62dab1ffa4b63ba7cd7#85a15f4b7a900aae25fac62dab1ffa4b63ba7cd7" }
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "diffrax" },
     { name = "equinox" },
@@ -1833,6 +1833,10 @@ dependencies = [
     { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "slsqp-jax" },
     { name = "tqdm" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/25/a5/c2305a59779f989865103ee689cc227532cda3b5e53e08201dc71ff79a71/soromox-0.8.0.tar.gz", hash = "sha256:089171435b5d4e72f7f146963aa4a1ce15d8b8256be9bb303c4561ff101fd27a", size = 1508414, upload-time = "2026-12-14T17:07:55.286Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/df/21/3e148f0872c52ac730564b9b26c450ec2c865f946d3e5e14400e126766a9/soromox-0.8.0-py3-none-any.whl", hash = "sha256:1f9be12bf4e945c9a41b8fdb175806b3f530c630745d75c903dfd5d62971aec2", size = 1665272, upload-time = "2026-12-14T17:07:53.424Z" },
 ]
 
 [package.optional-dependencies]

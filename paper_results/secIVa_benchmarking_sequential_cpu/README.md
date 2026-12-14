@@ -253,7 +253,7 @@ simulation duration (3 s for these runs), then summarized by the median:
 | Complex GVS | 6.620 | 0.145 | 0.783 |
 | Tendon-driven GVS | 0.597 | 0.107 | 0.728 |
 
-The four SoRoMoX batches were remeasured with the pinned main revision below.
+The archived report records the Git revision used for the four SoRoMoX batches.
 Planar PyElastica was remeasured on December 4 with the fitted 13-element
 configuration. Its full report is archived in
 `data/benchmark_cpu_planar_pyelastica_refresh.json`. SoRoSim and the other three
@@ -278,8 +278,9 @@ damping-0.048 batch, median planar integration time changes from 0.334992 s
 to 0.346771 s, and throughput from 8.955 to 8.651. The new batch has a 0.62%
 timing coefficient of variation and a 1.60% range relative to the median.
 
-The runtime report verifies the installed SoRoMoX Git revision against
-the pin in [pyproject.toml](../../pyproject.toml).
+For new runs, the benchmark checks the installed SoRoMoX version against
+[uv.lock](../../uv.lock) and rejects direct installs and local source overrides.
+The report records the package version. PyPI installs have no Git revision.
 Every SoRoMoX model explicitly selects `backend="jax"`; the benchmark worker
 requires `jax.default_backend() == "cpu"`.
 

@@ -2,12 +2,13 @@
 name = "secvf-sampling-based-mpc"
 version = "0.0.0"
 requires-python = ">=3.11,<3.14"
-dependencies = ["soromox[cuda13]", "newton[rtx,sim,importers]==1.9.0", "newton-cosserat", "scipy", "matplotlib", "pillow", "gitpython"]
+dependencies = ["soromox[cuda13]==0.8.0", "newton[rtx,sim,importers]==1.9.0", "newton-cosserat", "scipy", "matplotlib", "pillow", "gitpython"]
 
 [tool.uv]
 package = false
 constraint-dependencies = ["warp-lang>=1.19.0"]
-override-dependencies = ["soromox[cuda13] @ git+https://github.com/phi-lab-research/soromox.git@85a15f4b7a900aae25fac62dab1ffa4b63ba7cd7"]
+# Newton-Cosserat at 9f9a91a still selects the SoRoMoX release candidate.
+override-dependencies = ["soromox[cuda13]==0.8.0"]
 
 [[tool.uv.index]]
 name = "nvidia"
@@ -15,5 +16,5 @@ url = "https://pypi.nvidia.com/"
 explicit = true
 
 [tool.uv.sources]
-newton-cosserat = { git = "https://github.com/phi-lab-research/newton-cosserat.git", rev = "a5a7c3f14db7296f10d5ab900ca984d11ff80aa1" }
+newton-cosserat = { git = "https://github.com/phi-lab-research/newton-cosserat.git", rev = "9f9a91a3767c8fb4f3a0137aea76492c7ebe9284" }
 warp-lang = { index = "nvidia" }

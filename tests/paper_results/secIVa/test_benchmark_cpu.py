@@ -14,7 +14,7 @@ CODE = (
 sys.path.insert(0, str(CODE))
 from benchmark_cpu import compare_rollouts, cpu_list, summarize
 from benchmark_cpu_worker import check_affinity
-from rollout_data import save_rollout
+from rollout_data import save_rollout, soromox_installation
 
 
 def test_timing_summary_uses_median_and_preserves_range():
@@ -128,13 +128,20 @@ def test_idle_check_allows_busy_other_cores(monkeypatch):
     assert benchmark_cpu.wait_for_idle(4) == 1.0
 
 
-def test_benchmark_rejects_wrong_soromox_revision(monkeypatch):
+@pytest.mark.parametrize(
+    "override",
+    [
+        {"version": "0.0.0"},
+        {"repository": "file:///override"},
+        {"repository": "https://example.org/src.git", "revision": "abc123"},
+    ],
+)
+def test_benchmark_rejects_wrong_soromox_installation(monkeypatch, override):
     import benchmark_cpu
 
-    monkeypatch.setattr(
-        benchmark_cpu, "soromox_installation", lambda: {"revision": "wrong"}
-    )
-    with pytest.raises(RuntimeError, match="pinned Git revision"):
+    installed = {**soromox_installation(), **override}
+    monkeypatch.setattr(benchmark_cpu, "soromox_installation", lambda: installed)
+    with pytest.raises(RuntimeError, match="locked release"):
         benchmark_cpu.verify_soromox_installation()
 
 
@@ -171,12 +178,7 @@ def test_benchmark_checks_module_origin_without_importing_library(monkeypatch):
     import benchmark_cpu
     from types import SimpleNamespace
 
-    pinned = benchmark_cpu.tomllib.loads(
-        (benchmark_cpu.ROOT / "pyproject.toml").read_text()
-    )["tool"]["uv"]["sources"]["soromox"]["rev"]
-    monkeypatch.setattr(
-        benchmark_cpu, "soromox_installation", lambda: {"revision": pinned}
-    )
+    installed = soromox_installation()
     monkeypatch.setattr(
         benchmark_cpu,
         "distribution",
@@ -189,7 +191,7 @@ def test_benchmark_checks_module_origin_without_importing_library(monkeypatch):
         "find_spec",
         lambda _: SimpleNamespace(origin="/installed/soromox/__init__.py"),
     )
-    assert benchmark_cpu.verify_soromox_installation()["revision"] == pinned
+    assert benchmark_cpu.verify_soromox_installation() == installed
     monkeypatch.setattr(
         benchmark_cpu,
         "find_spec",
