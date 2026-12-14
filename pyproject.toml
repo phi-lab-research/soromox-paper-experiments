@@ -12,13 +12,18 @@ authors = [
   { name = "Vito Daniele Perfetta" },
   { name = "Michele Martini" },
   { name = "Chuhan Zhang" },
+  { name = "Johanna Probst" },
   { name = "Kiwan Wong" },
+  { name = "Mohammed Tarnini" },
+  { name = "Anup Teejo Mathew" },
+  { name = "Federico Renda" },
   { name = "Daniela Rus" },
   { name = "Cosimo Della Santina" },
 ]
 maintainers = [
   { name = "Maximilian Stölzle" },
 ]
+classifiers = ["Development Status :: 4 - Beta"]
 dependencies = [
   "soromox[warp]==0.8.0",
   "cbfpy",
