@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 import rl_training_curves as curves
 
-from paper_results.rendering.video_data import pcs, save
+from paper_results.rendering.video_data import BUILD, pcs, save
 
 
 def export():
@@ -22,9 +22,14 @@ def export():
         if "CPU" in key or "512" in key:
             traces[key] = np.column_stack([ts, mean, std])
     save("learning", traces)
-    with np.load(root / "traj/rl_rollout_trained_64_envs.npz") as a:
-        # The ten-second camera pass uses all twenty seconds of recorded motion.
-        np.testing.assert_allclose(a["ts"], np.arange(301) / 15)
+    # The 20 s paper recording is too short for a 10 s camera pass at 5×.
+    # Use a continuous rollout from the released policy (see video/README.md).
+    with np.load(BUILD / "population_50s.npz") as a:
+        np.testing.assert_allclose(a["ts"], np.arange(751) / 15)
+        if a["q_ts"].shape != (751, 64, 6) or a["ball_ts"].shape != (751, 64, 3):
+            raise ValueError(
+                "Expected 50 seconds of robot and target poses at 15 Hz in 64 environments"
+            )
         save(
             "population",
             dict(body=pcs(a["q_ts"], 0.25, n=10), ball=a["ball_ts"]),

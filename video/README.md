@@ -94,6 +94,9 @@ uv run python paper_results/secIVb_parallel_rollouts_gpu/code/video_helices.py "
 uv run python paper_results/secVa_system_identification/code/video_fit.py
 uv run python paper_results/secVd_control_gain_optimization/code/video_gains.py
 uv run python paper_results/secVf_sampling_based_mpc/code/video_horizon.py
+uv run python paper_results/secVg_parallel_rl/code/run_rl_policy.py \
+  --policy trained --num-envs 64 --game-time 50 --control-fps 15 --seed 40 \
+  --trajectory-output video/build/population_50s.npz --force
 uv run python video/scripts/data.py
 uv run python video/scripts/curves.py
 cd video
@@ -140,9 +143,9 @@ interpreting the animations.
   paths use recorded states and rigid object poses. The display clock does
   not measure compute latency.
 - **Learning**. The camera descends along an aisle, then rises above the grid.
-  The population repeats the 64 recorded environments of Figure 14A.
-  Both fly-throughs play robot and target motion at 2×. The camera follows
-  its original path in film time.
+  The grid repeats 64 environments from a continuous 50 s rollout of the
+  released policy. Both fly-throughs play robot and target motion at 5×.
+  The camera follows its original path in film time.
   The two checkpoint replays use a fixed camera. [Replay provenance](../paper_results/secVg_parallel_rl/VIDEO.md)
   explains how the new policy motions are aligned to the paper's wall clock.
 
