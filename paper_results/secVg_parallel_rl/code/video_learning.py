@@ -23,9 +23,11 @@ def export():
             traces[key] = np.column_stack([ts, mean, std])
     save("learning", traces)
     with np.load(root / "traj/rl_rollout_trained_64_envs.npz") as a:
+        # The ten-second camera pass uses all twenty seconds of recorded motion.
+        np.testing.assert_allclose(a["ts"], np.arange(301) / 15)
         save(
             "population",
-            dict(body=pcs(a["q_ts"][:151], 0.25, n=10), ball=a["ball_ts"][:151]),
+            dict(body=pcs(a["q_ts"], 0.25, n=10), ball=a["ball_ts"]),
         )
     replay = root / "traj/video_policy_replays.npz"
     if replay.exists():

@@ -141,6 +141,8 @@ interpreting the animations.
   not measure compute latency.
 - **Learning**. The camera descends along an aisle, then rises above the grid.
   The population repeats the 64 recorded environments of Figure 14A.
+  Both fly-throughs play robot and target motion at 2×. The camera follows
+  its original path in film time.
   The two checkpoint replays use a fixed camera. [Replay provenance](../paper_results/secVg_parallel_rl/VIDEO.md)
   explains how the new policy motions are aligned to the paper's wall clock.
 

@@ -65,8 +65,10 @@ export function setup(S, d) {
     S.look([eyeX, eyeY, eyeZ], [eyeX + 0.046 * Math.cos(t * 0.8), eyeY + 1, eyeZ - Math.tan(pitch)]);
     S.light.target.position.y = eyeY + 1.55;
     S.light.position.copy(startLight).add(S.light.target.position);
-    const bodies = sample(d.body, t * 15),
-      balls = sample(d.ball, t * 15);
+    // Only the simulation clock runs at 2×. The camera uses film seconds above.
+    const simulationTime = 2 * t;
+    const bodies = sample(d.body, simulationTime * 15),
+      balls = sample(d.ball, simulationTime * 15);
     // Build a single continuous surface per recorded robot, then instance it
     // at fixed offsets. The near rows retain their circular cross sections.
     const directions = bodies.map((points, i) => {

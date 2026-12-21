@@ -19,6 +19,13 @@ function draw() {
     if (u < 0 || u >= clip.duration) continue;
     const { x, y, w, h } = clip;
     ctx.clearRect(x, y, w, h);
+    if (clip.id === 'population') {
+      const size = w < 1000 ? 28 : 40;
+      const cx = x + w - 1.62 * size;
+      const cy = y + 1.18 * size;
+      g.rect(cx - size, cy - 0.72 * size, 2 * size, 1.44 * size, '#152637cf', 6);
+      g.text('2×', cx, cy, size, paper, '600');
+    }
     let opacity = sat(Math.min(u, clip.duration - u) / 0.23);
     // Fade at common simulation restarts without interpolating the robot states.
     const restarts = {
