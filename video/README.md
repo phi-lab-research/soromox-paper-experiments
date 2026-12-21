@@ -1,0 +1,150 @@
+# SoRoMoX video attachment
+
+The silent attachment runs for 5 min 41 s at 1920 × 1080 and 30 fps.
+Run `npm ci` and `npm run render` here to generate `Storyboard.html` and
+`SoRoMoX.mp4`. Keep them together and open the HTML file for chapter
+selection and replay controls. The 12 generated clips and the finished film
+are local build products. This branch includes the animation source, plot
+data and policy replays.
+
+## Prepare the media
+
+For a quick preview without simulation data, run `npm ci` and
+`npm run render -- framework` in `video/`. Open `outputs/framework.mp4` to
+review the animated overview.
+
+For the full composition, [regenerate the clips](#regenerate-the-simulation-clips)
+or restore the local clip archive from the repository root. The checksums
+identify the exact inputs used for this cut. Regenerated clips can differ
+across renderers and hardware.
+
+```sh
+tar -xzf /path/to/SoRoMoX-clips.tar.gz
+shasum -a 256 -c video/clips.sha256
+```
+
+## Edit and render
+
+Use Node 24, npm, Chrome, FFmpeg and ffprobe. Run these commands in `video/`.
+Set `CHROME` to the executable path if Chrome is installed outside its usual location.
+
+```sh
+npm ci
+npm test
+npm run render
+```
+
+For a live preview run `npm run preview` in HyperFrames Studio. The full render builds each scene as
+a separate composition, reuses the opening for the closing credits and joins
+the H.264 streams. It replaces the local MP4 and chapter page. To revise one
+scene after a full render, use e.g. `npm run render -- planning join`. Set
+`WORKERS=1` to reduce parallel captures. To verify the encoded result from
+the repository root, run `uv run python video/scripts/verify.py`.
+
+- [Timeline](src/timeline.js) defines durations, media positions and QR destinations.
+- [Framework](src/framework.js) draws the opening, models and computation.
+  [Figure 1](src/overview.js) builds the overview from animated vector shapes.
+  [Section cards](src/sections.js) use the manuscript headings.
+  Run `python3 scripts/formulas.py` with LaTeX and dvisvgm after changing equations.
+  The resulting SVG paths are stored in `assets/formulas.json`.
+- [Applications](src/applications.js) and [learning](src/learning.js) draw the
+  experiments. The [drawing functions](src/drawing.js) share typography, plots
+  and feedback diagrams. [main.js](src/main.js) uses one seekable GSAP playhead.
+- [Shot list](scripts/shots.mjs) maps each render to the experiment that owns it.
+  [curves.json](assets/curves.json) lets the editor rebuild plots without Python.
+  The [Python example](scripts/example.py) includes the link specifications.
+
+## Storyboard
+
+| Start | Scene | Visual sequence |
+| --- | --- | --- |
+| 0:00 | Title | SoRoMoX mark, paper title, authors and institutional logos |
+| 0:08 | Three applications | Simultaneous tracking, manipulation and training clips with animated feedback diagrams |
+| 0:20 | What SoRoMoX Provides | Section II |
+| 0:24 | Framework | Reveal the central robot models, computational capabilities and application case studies |
+| 0:34 | Models | Joint rotations, constant strain segments and a spatial strain basis deform beside each other |
+| 0:52 | Getting Started and User Interface | Section III |
+| 0:56 | Python | Construct the model and reveal the inertia, Jacobian and actuation calls |
+| 1:08 | Computational Performance Evaluation | Section IV |
+| 1:12 | Compilation | Trace and compile with JAX, capture and replay CUDA launches with Warp, compare sequential CPU rollouts with SoRoSim |
+| 1:35 | Derivatives | Propagate the state forward and sensitivities backward, then insert the analytical dynamics derivative |
+| 1:56 | GPU | Expand the helicoidal robot grid as aggregate throughput increases |
+| 2:12 | Application Case Studies | Section V |
+| 2:16 | Identification | Fit material properties, fit residuals per input, then predict residual forces from the tendon forces |
+| 2:48 | Control | Compare PD, PID, potential compensation, feedforward and computed torque, then track the desired tip pose |
+| 3:20 | Gain optimization | Replay responses at five iterations with the initial response and loss for comparison |
+| 3:45 | Contact | Compare nominal and constrained motion beside contact force and target distance |
+| 4:07 | Planning | Slow down one cycle, accelerate through replanning and show the full box and cylinder paths |
+| 4:40 | Reinforcement learning | Animate PPO, fill the view with robots and compare matched replays against the measured training curves |
+| 5:20 | Software | Installation command and QR codes for documentation, source and experiments |
+| 5:33 | Title | Repeat the opening frame sequence |
+
+## Regenerate the simulation clips
+
+The local MP4s in `paper_results/<section>/data/video/` are the
+inputs to HyperFrames. To regenerate the geometry, use the repository setup
+and a checkout of [SoRoMoX v0.8.0](https://github.com/phi-lab-research/soromox/tree/v0.8.0)
+for the helicoidal example. From the repository root, set `SOROMOX_SOURCE` to
+that checkout, then run the following commands.
+
+```sh
+mkdir -p video/build
+export PYTHONPATH="$PWD"
+uv run python paper_results/secIVb_parallel_rollouts_gpu/code/video_helices.py "$SOROMOX_SOURCE"
+uv run python paper_results/secVa_system_identification/code/video_fit.py
+uv run python paper_results/secVd_control_gain_optimization/code/video_gains.py
+uv run python paper_results/secVf_sampling_based_mpc/code/video_horizon.py
+uv run python video/scripts/data.py
+uv run python video/scripts/curves.py
+cd video
+npm run shots
+```
+
+The GPU grid uses the paper's Newton RTX studio. Render it separately
+on a CUDA host with Newton 1.8, Warp 1.19, OVRTX 0.7 and Pillow.
+From the repository root, use the poses exported by `video_helices.py`.
+
+```sh
+section=paper_results/secIVb_parallel_rollouts_gpu
+python "$section/code/video_batch_rtx.py" video/build/helix.npz video/build/grid --samples 32
+ffmpeg -framerate 24 -i video/build/grid/%04d.png -c:v libx264 -preset fast \
+  -crf 17 -pix_fmt yuv420p -movflags +faststart "$section/data/video/batching.mp4"
+```
+
+For the other clips, `npm run shots -- tuning receding` rebuilds just those
+two examples. Each section defines its own camera and geometry. Three.js draws each frame at a specified
+simulation time and FFmpeg encodes 24 fps source clips. HyperFrames schedules
+the clips, fades, formulas, diagrams and charts. A few details matter when
+interpreting the animations.
+
+- **CPU and GPU**. The CPU comparison uses published speed ratios and
+  co-timed backbone samples. The helicoidal grid repeats a simulated three-module
+  example for illustration. The chart uses the separate single-segment GVS
+  throughput benchmark, normalized to one GPU rollout.
+- **Identification**. The material fit uses the eight calibration inputs and
+  checks all 100 losses against the archive. The force fit for input 18
+  shows the best objective so far across 300 Adam updates. The synchronized
+  error trace measures marker RMSE on this input alone. This independent refit agrees
+  with the saved fitted marker coordinates to within 1 mm. The final neural prediction and
+  all four pooled RMSEs use the original 22-configuration evaluation.
+- **Control**. The comparison uses the common 30 s reference. The operational
+  example uses the archived two-segment trajectory. Its tip positions are checked
+  against the recorded poses. The tracking, planning and learning scenes share
+  the Three.js studio, with colors taken from the paper palette. Gain responses at iterations
+  0, 1, 4, 15 and 99 come from the same optimization run. The script checks
+  each loss and the final state history. Both controllers restart at the same
+  physical time for each comparison.
+- **Planning**. The blue trajectories span cost ranks in the last iCEM
+  population. Each selected first action is checked against the executed
+  action. The accelerated sequence shows successive plans. The complete
+  paths use recorded states and rigid object poses. The display clock does
+  not measure compute latency.
+- **Learning**. The camera descends along an aisle, then rises above the grid.
+  The population repeats the 64 recorded environments of Figure 14A.
+  The two checkpoint replays use a fixed camera. [Replay provenance](../paper_results/secVg_parallel_rl/VIDEO.md)
+  explains how the new policy motions are aligned to the paper's wall clock.
+
+The project and institution marks identify SoRoMoX, TU Delft, MIT and
+[Khalifa University](https://www.ku.ac.ae/media/visual-identity-and-branding-guidelines).
+Their respective owners retain the rights to the marks. The composition
+uses KaTeX Main and IBM Plex Sans and Mono from the locked npm packages.

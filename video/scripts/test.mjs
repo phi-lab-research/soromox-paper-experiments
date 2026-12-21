@@ -1,0 +1,75 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import { shots } from './shots.mjs';
+import { sequence, timeline, urls } from '../src/timeline.js';
+import { cycle } from '../../paper_results/secVf_sampling_based_mpc/code/video_cycle.js';
+
+test('The linear film covers the storyboard and closes on the title', () => {
+  const { scenes, duration } = sequence();
+  assert.equal(duration, 341);
+  assert.equal(scenes[0].name, 'title');
+  assert.equal(scenes.at(-1).name, 'credits');
+  assert.equal(scenes[0].duration, scenes.at(-1).duration);
+  assert.equal(new Set(scenes.map((x) => x.name)).size, scenes.length);
+  assert.equal(new Set(urls).size, 3);
+  for (const scene of scenes) {
+    assert.equal(sequence(scene.name).duration, scene.duration);
+    for (const { id, x, y, w, h, start, duration } of scene.clips) {
+      assert.ok(start >= 0 && duration > 0 && start + duration <= scene.duration, id);
+      assert.ok(x >= 0 && y >= 0 && x + w <= 1920 && y + h <= 1080, id);
+      assert.ok(duration <= (shots[id]?.seconds ?? 10), id);
+    }
+  }
+});
+test('Every new animation is used, decodable and the expected length', () => {
+  const used = new Set(timeline.flatMap((scene) => scene.clips.map((clip) => clip.id)));
+  for (const [id, { section, seconds, width, height }] of Object.entries(shots)) {
+    assert.ok(used.has(id));
+    const file = '../paper_results/' + section + '/data/video/' + id + '.mp4';
+    const info = JSON.parse(
+      execFileSync('ffprobe', [
+        '-v',
+        'error',
+        '-count_frames',
+        '-select_streams',
+        'v:0',
+        '-show_entries',
+        'stream=nb_read_frames,duration,width,height',
+        '-of',
+        'json',
+        file,
+      ]),
+    );
+    const stream = info.streams[0];
+    assert.equal(+stream.nb_read_frames, 24 * seconds, id);
+    assert.equal(+stream.duration, seconds, id);
+    assert.deepEqual([stream.width, stream.height], [width, height], id);
+  }
+});
+test('Replanning accelerates and always stays within the archived trajectory', () => {
+  let t = 0,
+    i = 0;
+  while (t < shots.receding.seconds) {
+    assert.ok(i < 51);
+    if (i > 0) assert.ok(cycle(i) <= cycle(i - 1));
+    t += cycle(i++);
+  }
+  assert.ok(i > 5);
+});
+test('Plots cover the reported ranges and use minutes', () => {
+  const d = JSON.parse(fs.readFileSync('assets/curves.json'));
+  assert.deepEqual(d.rmse, [49.8, 19.3, 6.9]);
+  assert.equal(d.fit_trace.length, 300);
+  assert.ok(d.fit_trace.every(Number.isFinite));
+  assert.ok(d.fit_trace.at(-1) < d.fit_trace[0]);
+  assert.equal(d.fitted.toFixed(1), '6.6');
+  assert.equal(d.throughput.at(-1), 679.7);
+  assert.deepEqual(d.gain.steps, [0, 1, 4, 15, 99]);
+  assert.deepEqual(d.minutes, [0, 3, 6, 10, 20]);
+  assert.deepEqual(
+    Object.values(d.learning).map((v) => Math.round(v.at(-1)[0])),
+    [422, 679, 51],
+  );
+});

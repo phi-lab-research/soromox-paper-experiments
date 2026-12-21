@@ -1,0 +1,46 @@
+import { dividers } from './sections.js';
+import { drawing, paper, sat } from './drawing.js';
+import { framework } from './framework.js';
+import { applications } from './applications.js';
+import { endCard } from './resources.js';
+const { scenes, duration } = SEQUENCE;
+const ctx = document.querySelector('#board').getContext('2d');
+const g = drawing(ctx);
+const paint = { ...dividers(g), ...framework(g), ...applications(g), resources: endCard(g) };
+const playhead = { time: 0 };
+function draw() {
+  const { time } = playhead;
+  const scene = scenes.findLast((s) => time >= s.start);
+  const t = time - scene.start;
+  ctx.save();
+  g.rect(0, 0, 1920, 1080, paper);
+  for (const clip of scene.clips) {
+    const u = t - clip.start;
+    if (u < 0 || u >= clip.duration) continue;
+    const { x, y, w, h } = clip;
+    ctx.clearRect(x, y, w, h);
+    let opacity = sat(Math.min(u, clip.duration - u) / 0.23);
+    // Fade at common simulation restarts without interpolating the robot states.
+    const restarts = {
+      tuning: [2.5, 5, 7.5, 10],
+      identification: [9, 19],
+      agreement: [3, 6, 9],
+      policies: [4, 8, 12, 16],
+    };
+    for (const cut of restarts[clip.id] || [])
+      opacity = Math.min(opacity, sat(Math.abs(u - cut) / 0.16));
+    g.layer(1 - opacity, 0, 0, () => g.rect(x, y, w, h, paper));
+  }
+  paint[scene.name](t);
+  const fade = sat(Math.min(t, scene.duration - t) / 0.28);
+  g.layer(1 - fade, 0, 0, () => g.rect(0, 0, 1920, 1080, paper));
+  ctx.restore();
+}
+const tl = gsap.timeline({ paused: true });
+tl.to(playhead, { time: duration, duration, ease: 'none' }, 0).eventCallback('onUpdate', draw);
+window.__timelines = { soromoxFilm: tl };
+draw();
+Promise.all([
+  ...Array.from(document.fonts, (f) => f.load()),
+  ...Array.from(document.images, (f) => f.decode()),
+]).then(draw);

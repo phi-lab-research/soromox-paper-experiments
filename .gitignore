@@ -9,3 +9,6 @@ __pycache__/
 *.egg-info/
 /.open3d-uv-build/
 paper_results/secVd_control_gain_optimization/outputs/*_diagnostics/
+
+# Local source clips for the HyperFrames attachment
+paper_results/*/data/video/*.mp4

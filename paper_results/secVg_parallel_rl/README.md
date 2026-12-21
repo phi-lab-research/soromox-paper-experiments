@@ -5,6 +5,8 @@ training, evaluation, rollout generation, reward plotting, and offline video
 rendering. Released checkpoints and source data live in `data/`; canonical paper
 outputs live in `outputs/`.
 
+See the [video attachment](VIDEO.md) for the supplementary checkpoint replays and their timing.
+
 Install the paper and RL dependencies:
 
 ```bash
