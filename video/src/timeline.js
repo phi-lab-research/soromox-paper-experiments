@@ -62,7 +62,7 @@ export function sequence(key) {
   return { scenes, duration: start };
 }
 export const urls = [
+  'https://arxiv.org/abs/2608.06650',
   'https://phi-lab-research.github.io/soromox/',
   'https://github.com/phi-lab-research/soromox',
-  'https://arxiv.org/abs/2608.06650',
 ];

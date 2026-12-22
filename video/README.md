@@ -57,7 +57,9 @@ the repository root, run `uv run python video/scripts/verify.py`.
   The plots use their own legends. [main.js](src/main.js) uses one seekable GSAP playhead.
 - [Shot list](scripts/shots.mjs) maps each render to the experiment that owns it.
   [curves.json](assets/curves.json) lets the editor rebuild plots without Python.
-  The [Python example](scripts/example.py) includes the link specifications.
+  [motion.json](assets/motion.json) supplies the sampled backbones, targets and
+  rewards for the animated diagrams. The [Python example](scripts/example.py)
+  defines the GVS segment and its strain basis.
 
 ## Storyboard
 
@@ -69,7 +71,7 @@ the repository root, run `uv run python video/scripts/verify.py`.
 | 0:24 | Framework | Reveal the central robot models, computational capabilities and application case studies |
 | 0:34 | Models | Track the centerlines of the three model families as the arm deforms |
 | 0:52 | A Common Python Interface | Section III |
-| 0:56 | Python | Construct the model and reveal the inertia, Jacobian and actuation calls |
+| 0:56 | Python | Construct a GVS model and query its dynamics terms, tip Jacobian and actuation matrix |
 | 1:08 | Computational Capabilities and Performance | Section IV |
 | 1:12 | Compilation | Trace a PCS model evaluation and compare eager and JIT execution |
 | 1:24 | CUDA graph capture | Capture the same model's kernel sequence and compare individual launches with graph replay |
@@ -82,11 +84,11 @@ the repository root, run `uv run python video/scripts/verify.py`.
 | 3:08 | Setpoint regulation | Compare PID feedback, potential compensation and computed torque on two setpoint changes |
 | 3:15 | Trajectory tracking | Follow the moving reference and compare signed bending curvature errors |
 | 3:23 | Operational-space impedance control | Show partial feedback linearization, acceleration feedforward and gravity cancellation alongside tip tracking |
-| 3:33 | Gain optimization | Propagate each tracking error through earlier states and accumulate the gain gradient |
+| 3:33 | Gain optimization | Show four tip errors, propagate loss gradients through earlier states and update the PID gains |
 | 4:04 | Contact | Compare nominal and constrained motion beside contact force and target distance |
 | 4:26 | Planning | Slow down one cycle, accelerate through replanning and show the selected plan during both full pushes with the Franka FR3 |
-| 4:59 | Reinforcement learning | Animate PPO, fill the view with robots and compare matched replays against the measured training curves |
-| 5:39 | Software | Installation command and QR codes for Documentation, GitHub and the paper |
+| 4:59 | Reinforcement learning | Animate four parallel trajectories and rewards, fly through the grid and compare policy replays with the training curves |
+| 5:39 | Software | Installation command and QR codes for the paper, documentation and GitHub |
 | 5:52 | Title | Repeat the opening frame sequence |
 
 ## Regenerate the simulation clips
@@ -161,7 +163,9 @@ interpreting the animations.
   the Three.js studio, with colors taken from the paper palette. Gain responses at iterations
   0, 1, 4, 15 and 99 come from the same optimization run. The script checks
   each loss and the final state history. Both controllers restart at the same
-  physical time for each comparison. In the gradient animation, the state includes
+  physical time for each comparison. The gradient diagram shows the first 300 ms
+  after one gain update. It reports the 3D tip error at 100 ms intervals before
+  projecting the arm into a side view. The state includes
   configuration, velocity and the controller integral. Each transition integrates
   the full closed loop between samples, so its derivatives include the controller
   evaluations inside the integrator. The reverse pass adds the local loss gradient
@@ -189,7 +193,11 @@ interpreting the animations.
   and predicted tentacle mounts by inverse kinematics, using the table
   placement and flange alignment from `rendering.py`.
   The arm is for visualization only. Playback follows simulation time.
-- **Learning**. The camera descends along an aisle, then rises above the grid.
+- **Learning**. The PPO diagram shows four environments from the first four
+  seconds of the same rollout. Each reward corresponds to the state after
+  the action. The marker indicates the moving target. The environment adds
+  a bonus of 1.5 for tip errors below 1 cm. The camera then descends along
+  an aisle and rises above the grid.
   The grid repeats 64 environments from a continuous 50 s rollout of the
   released policy. Both fly-throughs play robot and target motion at 5×.
   The camera follows its original path in film time.

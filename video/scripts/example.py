@@ -1,29 +1,42 @@
+"""GVS model queries from the Python interface scene."""
+
 import jax
 import jax.numpy as jnp
-from soromox.systems import PCS, LinkSpec
+from soromox.systems import (
+    GVS,
+    FixedBasisStrainParameterization,
+    GVSSegment,
+    JointSpec,
+    LinkSpec,
+)
 
 jax.config.update("jax_enable_x64", True)
 
-# Two-segment spatial PCS rod with shared link specs.
-num_segments = 2
-ref_strain = jnp.array([0.0, 0.0, 0.0, 1.0, 0.0, 0.0])
-links = [
-    LinkSpec.circular(
-        length=0.15,
-        radius=0.01,
-        density=1000.0,
-        young_modulus=1e6,
-        shear_modulus=1e5,
-        material_damping_coefficient=362.0,  # Pa s
-        reference_strain=ref_strain,
+# A single continuum segment with linearly varying bending strain.
+link = LinkSpec.circular(
+    length=0.3,
+    radius=0.01,
+    density=1000.0,
+    young_modulus=1e6,
+    poisson_ratio=0.4,
+    material_damping_coefficient=362.0,
+    reference_strain=[0.0, 0.0, 0.0, 1.0, 0.0, 0.0],
+)
+basis = FixedBasisStrainParameterization(
+    family="legendre", strain_components=("kappa_y", "kappa_z"), order=1
+)
+segments = [
+    GVSSegment(
+        link=link,
+        joint=JointSpec.fixed(),
+        strain_parameterization=basis,
+        num_gauss_points=8,
     )
-    for _ in range(num_segments)
 ]
 
-# Defaults: upright +z mounting and world -z gravity.
-robot = PCS.from_links(links)
+robot = GVS.from_segments(segments)
 q = jnp.zeros(robot.num_coordinates)
-s_tip = robot.segment_length.sum()
-M = robot.inertia_matrix(q)
-J = robot.jacobian(q, s_tip)
+v = jnp.zeros(robot.num_velocities)
+M, Cv, G = robot.dynamics_terms(q, v)
+J = robot.jacobian(q, robot.length)
 A = robot.actuation_matrix(q)

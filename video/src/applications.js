@@ -192,7 +192,7 @@ export function applications(g) {
       'Measured configuration and velocity',
       'control',
       'The controller can evaluate model terms at the current or desired state.',
-      'The three controllers use the same robot, reference and matched feedback gains.',
+      'The controllers differ in how they use the robot model to compute feedback forces.',
       false,
       1,
     );
@@ -227,7 +227,7 @@ export function applications(g) {
     note(
       j === 4
         ? 'The optimized controller settles in 455 ms.'
-        : 'The same reference and initial state are used at each optimization step.',
+        : 'The gain updates reduce the tracking loss and shorten the settling time.',
     );
   }
   function contact(t) {
@@ -283,7 +283,7 @@ export function applications(g) {
       );
       roman('Box', 508, 199, 40);
       roman('Cylinder', 1412, 199, 40);
-      note('The predicted poses at 50, 100 and 150 ms appear from darkest to lightest.');
+      note('The predicted shapes at 50, 100 and 150 ms appear from darkest to lightest.');
       return;
     }
     header(

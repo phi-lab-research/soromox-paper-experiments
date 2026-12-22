@@ -31,6 +31,7 @@ test('The linear film covers the storyboard and closes on the title', () => {
   assert.equal(scenes[0].duration, scenes.at(-1).duration);
   assert.equal(new Set(scenes.map((x) => x.name)).size, scenes.length);
   assert.equal(new Set(urls).size, 3);
+  assert.equal(urls[0], 'https://arxiv.org/abs/2608.06650');
   for (const scene of scenes) {
     assert.equal(sequence(scene.name).duration, scene.duration);
     for (const { id, x, y, w, h, start, duration } of scene.clips) {
@@ -75,6 +76,35 @@ test('Replanning accelerates and always stays within the archived trajectory', (
   }
   assert.ok(i > 5);
 });
+test('The GVS scene uses the executable example in query order', () => {
+  const source = fs.readFileSync('scripts/example.py', 'utf8');
+  const lines = source.slice(source.indexOf('robot = GVS.from_segments')).trim().split('\n');
+  assert.equal(lines.length, 6);
+  const scene = fs.readFileSync('src/framework.js', 'utf8').split('function python(t)')[1];
+  let index = 0;
+  for (const line of lines) {
+    index = scene.indexOf("'" + line + "'", index);
+    assert.ok(index >= 0, line);
+  }
+});
+
+test('The diagrams pair 3D tip errors and rewards with the resulting states', () => {
+  const { gain, rollouts } = JSON.parse(fs.readFileSync('assets/motion.json'));
+  const error = (points, goal) => Math.hypot(...points.at(-1).map((v, i) => v - goal[i]));
+  assert.deepEqual(
+    [0, 5, 10, 15].map((i) => error(gain.body[i], gain.target).toFixed(1)),
+    ['21.9', '15.8', '11.8', '8.7'],
+  );
+  assert.equal(rollouts.length, 4);
+  for (const { body, target, reward } of rollouts) {
+    assert.equal(body.length, 61);
+    assert.equal(target.length, 61);
+    assert.equal(reward.length, 60);
+    assert.ok(reward.some((v) => v > 0) && reward.some((v) => v < 0));
+    reward.forEach((v, i) => assert.equal(v > 0, error(body[i + 1], target[i + 1]) < 10));
+  }
+});
+
 test('Plots cover the reported ranges and use minutes', () => {
   const d = JSON.parse(fs.readFileSync('assets/curves.json'));
   assert.deepEqual(d.rmse, [49.8, 19.3, 6.9]);

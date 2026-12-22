@@ -11,7 +11,7 @@ const entries = {
   performance: ['Capabilities', 'Computational Capabilities and Performance'],
   cases: ['Application Case Studies', 'Application Case Studies'],
   models: ['Models', 'Soft robot models'],
-  python: ['Python interface', 'Model queries in Python'],
+  python: ['Python interface', 'GVS model queries in Python'],
   compile: ['Capabilities', 'Just-in-time compilation'],
   capture: ['Capabilities', 'CUDA graph capture'],
   sequential: ['Capabilities', 'Sequential simulation on the CPU'],
@@ -25,7 +25,7 @@ const entries = {
   contact: ['Application Case Studies', 'Safety-constrained control'],
   planning: ['Application Case Studies', 'Model predictive control'],
   learning: ['Application Case Studies', 'Parallel reinforcement learning'],
-  resources: ['Closing', 'Software and paper'],
+  resources: ['Closing', 'Paper and software'],
   credits: ['Closing', 'Paper title and authors'],
 };
 const time = (s) => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');

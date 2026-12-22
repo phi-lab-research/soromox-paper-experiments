@@ -1,154 +1,146 @@
-import { blue, ink, gray, orange, line, sat } from './drawing.js';
+import { blue, ink, gray, orange, sat, paper } from './drawing.js';
+import { armView } from './motion.js';
+import motion from '../assets/motion.json';
 
-// F_k integrates the closed loop over one interval, including the PID
-// integrator. Its Jacobians include all intermediate controller evaluations.
 export function gradient(g, t) {
   const { text, roman, math, node, layer, arrow, icon, path, note } = g;
-  const reveal = (start, draw) => layer(sat((t - start) / 0.36), 0, 0, draw);
+  const reveal = (start, draw) => layer(sat((t - start) / 0.32), 0, 0, draw);
   const blocks = [
-    ['Feedback control', 'gains', 'ctl'],
-    ['Soft robot dynamics', 'arm', 'dyn'],
-    ['Tip kinematics', 'tip', 'kin'],
-    ['Tracking loss', 'loss', 'err'],
+    ['Feedback control', 'gains'],
+    ['Soft robot dynamics', 'arm'],
+    ['Tip kinematics', 'tip'],
+    ['Tracking loss', 'loss'],
   ];
-  blocks.forEach(([label, symbol, eq], i) => {
-    const x = 260 + i * 467;
-    reveal(0.34 * i, () => {
-      node('', x, 277, 375, true, 32, blue, 182);
+  const xs = [260, 727, 1194, 1661];
+  blocks.forEach(([label, symbol], i) => {
+    const x = xs[i];
+    reveal(0.29 * i, () => {
+      const back = t >= [10.1, 6.6, 5.4, 4.55][i];
+      node('', x, 268, 375, true, 32, back ? orange : blue, 152);
       if (i === 2) {
         const bend = 30 + 20 * Math.sin(2 * t);
         const arm = Array.from({ length: 24 }, (_, j) => [
           x - 24 + bend * (j / 23) ** 2,
-          246 - (46 * j) / 23,
+          269 - (59 * j) / 23,
         ]);
-        path(arm, blue, 7);
-        g.ellipse(...arm.at(-1), 8, 8, orange);
-        g.rect(x - 40, 246, 32, 5, ink);
-      } else icon(symbol, x, 226, t, 0.6);
-      text(label, x, 277, 32, blue, '600');
-      math(eq, x, 329, 34);
+        path(arm, blue, 9);
+        g.ellipse(...arm.at(-1), 9, 9, orange);
+        g.rect(x - 40, 269, 32, 6, ink);
+      } else icon(symbol, x, 240, t, 0.82);
+      text(label, x, 308, 32, ink, '600');
+      if (i < 3) {
+        arrow(
+          [
+            [x + 188, 252],
+            [x + 276, 252],
+          ],
+          (t - 0.29 * i - 0.14) / 0.32,
+        );
+        const start = [9.3, 5.75, 4.65][i];
+        reveal(start, () =>
+          arrow(
+            [
+              [x + 276, 290],
+              [x + 188, 290],
+            ],
+            (t - start) / 0.7,
+            orange,
+            true,
+          ),
+        );
+      }
+    });
+  });
+  reveal(1, () => {
+    arrow(
+      [
+        [727, 344],
+        [727, 380],
+        [260, 380],
+        [260, 344],
+      ],
+      (t - 1) / 0.9,
+    );
+    g.rect(382, 364, 223, 32, paper);
+    text('State feedback', 493, 380, 26, gray);
+  });
+
+  // Consecutive samples from the same closed-loop response. A local loss
+  // contributes to each adjoint together with the propagated future gradient.
+  const { body, target } = motion.gain;
+  xs.forEach((x, i) => {
+    const start = 1.25 + i * 0.73;
+    reveal(start, () => {
+      const frame = Math.max(0, 5 * i - Math.round(5 * (1 - sat((t - start) / 0.53))));
+      text(frame * 20 + ' ms', x, 434, 30, gray);
+      const error = armView(g, body[frame], target, x, 481, 1.68, true);
+      text(error.toFixed(1) + ' mm', x, 695, 35, ink, '600');
       if (i < 3)
         arrow(
           [
-            [x + 188, 277],
-            [x + 276, 277],
+            [x + 107, 562],
+            [xs[i + 1] - 105, 562],
           ],
-          (t - 0.34 * i - 0.14) / 0.32,
+          (t - start - 0.16) / 0.57,
         );
     });
-  });
-  // Show the same controller acting at consecutive times. The middle
-  // state receives both its own loss and the future loss through F_k.
-  reveal(1.1, () => {
-    arrow(
-      [
-        [727, 368],
-        [727, 393],
-        [260, 393],
-        [260, 368],
-      ],
-      (t - 1.1) / 0.95,
-    );
-    g.rect(382, 378, 223, 31, 'white');
-    text('State feedback', 493, 394, 26, gray);
-  });
-  const xs = [359, 960, 1561];
-  xs.forEach((x, j) => {
-    reveal(1.35 + 0.52 * j, () => {
-      node('', x, 476, 175, true, 30, blue, 86);
-      math(['previous', 'current', 'next'][j], x, 476, 43);
-      if (j < 2) {
-        arrow(
-          [
-            [x + 88, 476],
-            [x + 509, 476],
-          ],
-          (t - 1.55 - j * 0.52) / 0.5,
-        );
-        math(j ? 'stepRight' : 'stepLeft', x + 300, 426, 36);
-      }
+    reveal(5.2 + 0.12 * i, () => {
+      arrow(
+        [
+          [x, 723],
+          [x, 766],
+        ],
+        (t - 5.2 - 0.12 * i) / 0.56,
+        orange,
+        true,
+      );
+      g.ellipse(x, 789, 22, 22, orange);
+      g.ellipse(x, 789, 19, 19, paper);
+      if (i < 3) text('+', x, 788, 34, ink);
+      else g.ellipse(x, 789, 6, 6, orange);
     });
-    const start = [8.8, 7.4, 6.3][j];
-    reveal(start, () => {
-      math(['lambdaLeft', 'lambdaCenter', 'lambdaRight'][j], x, 614, 41);
-      if (j > 0) {
+    const back = 6.5 + (3 - i) * 1.06;
+    if (i > 0)
+      reveal(back, () =>
         arrow(
           [
-            [x - 95, 614],
-            [x - 500, 614],
+            [x - 23, 789],
+            [xs[i - 1] + 24, 789],
           ],
-          (t - start) / 1.1,
+          (t - back) / 1.04,
           orange,
           true,
-        );
-        math(j === 2 ? 'stateFlow' : 'priorFlow', x - 300, 562, 32);
-      }
-    });
+        ),
+      );
   });
-  reveal(4.7, () => {
-    math('lossInput', 866, 553, 32);
-    arrow(
-      [
-        [960, 520],
-        [960, 577],
-      ],
-      (t - 4.7) / 0.65,
-      orange,
-      true,
-    );
-  });
-  path(
-    [
-      [75, 671],
-      [1845, 671],
-    ],
-    line,
-    2,
-  );
-  const [start, title, eq, caption] = [
+  const [start, title, caption] = [
     [
       0,
-      'Loss along the trajectory',
-      'cost',
-      'The tracking loss accumulates weighted tip errors over the rollout.',
+      'Tip position error',
+      'The controller uses the robot state to compute the next control input.',
     ],
     [
-      2.45,
-      'One step of the closed loop',
-      'closedStep',
-      'Each step advances configuration, velocity and the integral of the feedback error.',
+      4.55,
+      'Local loss gradients',
+      'Tip kinematics map the loss gradient back to the robot configuration.',
     ],
     [
-      4.7,
-      'Local contribution from tip kinematics',
-      'localLoss',
-      'The transposed tip Jacobian maps each position error gradient to configuration space.',
+      6.5,
+      'Gradient through earlier states',
+      'Each state affects the current tip error and future errors through the dynamics.',
     ],
     [
-      6.6,
-      'Propagating loss through earlier states',
-      'reverseStep',
-      'Each state affects its own tracking error and all later errors through the closed loop.',
+      9.9,
+      'Gradient with respect to the PID gains',
+      'Each control step contributes to the gradient of the shared gains.',
     ],
-    [
-      10.1,
-      'Contributions from the shared feedback gains',
-      'gainSum',
-      'The same gains affect every transition. Sum their contributions over the rollout.',
-    ],
-    [
-      13,
-      'Update of the PID gains',
-      'gains',
-      'Gradient descent updates the proportional, integral and derivative gains.',
-    ],
+    [12.1, '', 'Gradient descent updates the proportional, integral and derivative gains.'],
   ]
     .filter(([time]) => t >= time)
     .at(-1);
   reveal(start, () => {
-    roman(title, 960, 735, 44, ink);
-    math(eq, 960, 847, eq === 'gainSum' ? 46 : 48);
-    if (t < 4.65) math('phi', 960, 595, 41);
+    if (title) roman(title, 960, 884, 46, ink);
+    else math('gains', 960, 880, 48);
   });
   note(caption);
 }

@@ -105,13 +105,13 @@ export function framework(g) {
     note('The generalized coordinates describe the deformation of the robot.');
   }
   function python(t) {
-    header('A Common Python Interface', 'Kinematics, dynamics, and actuation');
+    header('A Common Python Interface', 'Kinematics, dynamics and actuation of a GVS robot');
     const rows = [
-      'robot = PCS.from_links(links)',
+      'robot = GVS.from_segments(segments)',
       'q = jnp.zeros(robot.num_coordinates)',
-      's_tip = robot.segment_length.sum()',
-      'M = robot.inertia_matrix(q)',
-      'J = robot.jacobian(q, s_tip)',
+      'v = jnp.zeros(robot.num_velocities)',
+      'M, Cv, G = robot.dynamics_terms(q, v)',
+      'J = robot.jacobian(q, robot.length)',
       'A = robot.actuation_matrix(q)',
     ];
     const u = [0, 1.1, 2.2, 3.6, 6, 8.4];
@@ -130,7 +130,7 @@ export function framework(g) {
             (t - u[i]) / 0.6,
           );
           text(
-            ['Inertia matrix', 'Tip Jacobian', 'Actuation matrix'][i - 3],
+            ['Dynamics terms', 'Tip Jacobian', 'Actuation matrix'][i - 3],
             1316,
             y,
             42,
@@ -142,9 +142,17 @@ export function framework(g) {
       });
     });
     layer(1, 1525, 526, () => {
-      rod(1, 0.58 + 0.32 * Math.sin(t));
+      rod(2, 0.59 + 0.26 * Math.sin(t));
     });
-    note('Controllers can query individual model terms at any configuration.');
+    note(
+      t < 3.6
+        ? 'The strain basis in each segment determines how the backbone can deform.'
+        : t < 6
+          ? 'One call returns the inertia matrix, Coriolis and centrifugal forces, and gravity.'
+          : t < 8.4
+            ? 'The tip Jacobian maps generalized velocities to the tip twist.'
+            : 'The actuation matrix maps control inputs to generalized forces.',
+    );
   }
   function compile(t) {
     if (t < 2 * evaluationSeconds) return evaluation(g, t);

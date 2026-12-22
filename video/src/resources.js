@@ -7,13 +7,13 @@ export function endCard(g) {
     (url) => QRCode.create(url, { errorCorrectionLevel: 'H', version: 5 }).modules,
   );
   const { rect, text, logo, path, roman, layer, ellipse } = g;
-  const colors = [blue, '#08795f', '#c44823'];
+  const colors = ['#c44823', blue, '#08795f'];
   function emblem(i) {
     ellipse(0, 0, 62, 62, paper);
     ellipse(0, 0, 53, 53, colors[i]);
     // Symbols remain inside the error-corrected centre of each code.
     const stroke = (points, w = 5) => path(points, paper, w);
-    if (i === 0) {
+    if (i === 1) {
       for (const a of [-1, 1]) {
         stroke([
           [0, -19],
@@ -41,7 +41,7 @@ export function endCard(g) {
           3,
         );
       }
-    } else if (i === 1) {
+    } else if (i === 2) {
       for (const a of [-1, 1])
         stroke(
           [
@@ -114,7 +114,7 @@ export function endCard(g) {
             );
         });
         emblem(i);
-        roman(['Documentation', 'GitHub', 'Paper'][i], 0, 289, 50, ink);
+        roman(['Paper', 'Documentation', 'GitHub'][i], 0, 289, 50, ink);
       });
     });
   };
