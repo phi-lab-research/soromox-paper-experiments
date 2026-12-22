@@ -283,7 +283,7 @@ export function applications(g) {
       );
       roman('Box', 508, 199, 40);
       roman('Cylinder', 1412, 199, 40);
-      note('Translucent poses show the planned motion of the Franka arm, tentacle and object.');
+      note('The predicted poses at 50, 100 and 150 ms appear from darkest to lightest.');
       return;
     }
     header(

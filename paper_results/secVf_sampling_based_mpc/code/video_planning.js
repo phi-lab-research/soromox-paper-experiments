@@ -1,3 +1,4 @@
+import { cycle, previewOpacity } from './video_cycle.js';
 import { franka } from './video_franka.js';
 import { sample, clamp, mix, red, blue, gold, green } from '../../rendering/video/studio.js';
 export function setup(S, d, id) {
@@ -67,7 +68,7 @@ export function setup(S, d, id) {
     for (const p of points.slice(1)) {
       if (new S.T.Vector3(...p).distanceTo(new S.T.Vector3(...path.at(-1))) > 0.001) path.push(p);
     }
-    if (path.length > 1) S.rod(path, 0.0018, red, 0.94 * fade);
+    if (path.length > 1) S.rod(path, 0.0018, red, 0.52 * fade);
   }
   return (t) => {
     // Show a complete plan first, then shorten each successive planning cycle.
@@ -127,18 +128,18 @@ export function setup(S, d, id) {
         mix([0.22, 0.16, 0.32], [0.074, -0.049, 0.193], zoom),
       );
       moveArm(f);
-      // Hold the selected forecast until the next action. Trace the remaining
-      // horizon from the current frame and show its terminal configuration.
+      // Hold the first three predictions of the selected rollout until the
+      // next replan. Index zero is the measured state, not a prediction.
       const step = Math.floor(f);
       if (step < states.length - 1) {
-        const plan = d[obj + 'Plan'][step],
-          object = d[obj + 'PlanPose'][step];
+        const plan = d[obj + 'Plan'][step].slice(1, 1 + previewOpacity.length),
+          object = d[obj + 'PlanPose'][step].slice(1, 1 + previewOpacity.length);
         const fade = clamp(states.length - 1 - f);
-        prediction(plan.at(-1), object.at(-1), true, 0.76 * fade);
-        for (const index of [0, -1])
-          trail([arm.at(index), ...plan.slice(1).map((x) => x.at(index))], fade);
+        for (let i = plan.length - 1; i >= 0; i--)
+          prediction(plan[i], object[i], true, previewOpacity[i] * fade);
+        for (const index of [0, -1]) trail([arm.at(index), ...plan.map((x) => x.at(index))], fade);
         trail(
-          [pose, ...object.slice(1)].map(([x, y]) => [x, y, 0.003]),
+          [pose, ...object].map(([x, y]) => [x, y, 0.003]),
           fade,
         );
       }
@@ -147,4 +148,3 @@ export function setup(S, d, id) {
     S.base(arm[0], 0.022, [0, 0, -1]);
   };
 }
-import { cycle } from './video_cycle.js';

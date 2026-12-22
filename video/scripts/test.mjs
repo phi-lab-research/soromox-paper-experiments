@@ -15,7 +15,10 @@ import {
   regulation,
   tracking,
 } from '../../paper_results/secVc_model_based_control/code/video_excerpt.js';
-import { cycle } from '../../paper_results/secVf_sampling_based_mpc/code/video_cycle.js';
+import {
+  cycle,
+  previewOpacity,
+} from '../../paper_results/secVf_sampling_based_mpc/code/video_cycle.js';
 
 test('The linear film covers the storyboard and closes on the title', () => {
   const { scenes, duration } = sequence();
@@ -153,6 +156,10 @@ test('Controller comparison plays the two recorded excerpts in real time', () =>
 test('Planning excerpts use the same rollout data and preserve separate executed trials', () => {
   const intro = sequence('teaser').scenes[0].clips[1];
   const [cycle, box, cylinder] = sequence('planning').scenes[0].clips;
+  assert.equal(previewOpacity.length, 3);
+  for (const [i, opacity] of previewOpacity.entries()) {
+    assert.ok(opacity > 0 && opacity < (previewOpacity[i - 1] ?? 1));
+  }
   assert.equal(intro.id, 'shapePlans');
   assert.equal(shots[intro.id].data, shots[cycle.id].data);
   assert.equal(shots[intro.id].src, shots[cycle.id].src);

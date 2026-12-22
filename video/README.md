@@ -169,15 +169,16 @@ interpreting the animations.
   [operational space impedance controller in Section 2.3 of Stölzle (2025)](https://repository.tudelft.nl/file/File_dc3735b2-6bfe-43ce-8ddc-ed23c03b3f93#page=76).
 - **Planning**. The blue trajectories span cost ranks in the last iCEM
   population. Both the introduction and the detailed planning sequence
-  animate the same predicted backbones, base translations and planar cube poses.
+  animate predicted backbones, base translations and planar cube poses
+  across the full 500 ms horizon.
   The optimizer predicts the cube's horizontal position and yaw. The solid cube
   follows the recorded pose, including height and tilt. The introduction shows
   two consecutive planning cycles starting at step 3 (zero based).
   Both pushes start with a full view of the Franka. The cameras move
   together from 1.45 to 5.25 seconds into the shot, then hold on the contact.
-  Each control step shows one selected plan. Lines trace the predicted base,
-  tip and object paths. The translucent tentacle and object mark the horizon
-  endpoint. Two translucent Franka poses mark the midpoint and endpoint.
+  For each selected plan, the final pushes show the Franka, tentacle and
+  object at 50, 100 and 150 ms after the replan. Opacity decreases with
+  prediction time. Lines trace the base, tip and object over those three steps.
   A stencil keeps the executed arm visible wherever the poses overlap.
   The exporter checks the initial and first predicted states against all
   51 box and 53 cylinder transitions. The Franka FR3 follows the recorded

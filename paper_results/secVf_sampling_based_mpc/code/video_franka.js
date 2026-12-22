@@ -1,5 +1,6 @@
-// The solid arm follows execution. Two poses share its geometry and show
-// the midpoint and endpoint of the current selected plan.
+import { previewOpacity } from './video_cycle.js';
+
+// Each translucent arm shares the solid arm's geometry.
 export function franka({ T, scene }, { meshes, ...poses }, trial) {
   const makeLinks = () => {
     const groups = Array.from({ length: 8 }, () => new T.Group());
@@ -7,9 +8,12 @@ export function franka({ T, scene }, { meshes, ...poses }, trial) {
     return groups;
   };
   const links = makeLinks();
-  const ghosts = [0.21, 0.43].map((opacity) => ({
+  const { executed, predicted } = poses[trial];
+  if (predicted.some((row) => row.length !== previewOpacity.length))
+    throw new Error('Regenerate the three Franka predictions with video_franka.py');
+  const ghosts = previewOpacity.map((opacity) => ({
     links: makeLinks(),
-    opacity,
+    opacity: 0.64 * opacity,
     material: new T.MeshStandardMaterial({
       color: 0xf27f61,
       roughness: 0.62,
@@ -51,8 +55,7 @@ export function franka({ T, scene }, { meshes, ...poses }, trial) {
         ghost.links[link].add(part);
       }
   }
-  const { executed, predicted } = poses[trial],
-    p = new T.Vector3(),
+  const p = new T.Vector3(),
     q = new T.Quaternion();
   return (f) => {
     const k = Math.floor(f),

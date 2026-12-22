@@ -74,10 +74,13 @@ def poses(robot, targets, plans):
         q, links = solve(target, q)
         executed.append(links)
         if k < len(plans):
-            horizon = plans[k]
-            mid_q, mid = solve(horizon[len(horizon) // 2], q)
-            _, end = solve(horizon[-1], mid_q)
-            predicted.append([mid, end])
+            # Use the first three future samples (50, 100 and 150 ms).
+            seed = q
+            future = []
+            for mount in plans[k, 1:4]:
+                seed, links = solve(mount, seed)
+                future.append(links)
+            predicted.append(future)
     return {
         "executed": np.array(executed).round(8).tolist(),
         "predicted": np.array(predicted).round(8).tolist(),
