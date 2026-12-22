@@ -1,5 +1,5 @@
 import { franka } from './video_franka.js';
-import { sample, clamp, red, blue, gold, green } from '../../rendering/video/studio.js';
+import { sample, clamp, mix, red, blue, gold, green } from '../../rendering/video/studio.js';
 export function setup(S, d, id) {
   const teaser = id === 'shapePlans',
     planning = teaser || id === 'receding',
@@ -13,7 +13,6 @@ export function setup(S, d, id) {
     S.cam.updateProjectionMatrix();
     S.renderer.shadowMap.type = S.T.PCFShadowMap;
     S.light.shadow.radius = 5;
-    S.look([0.98, -0.92, 0.84], [0.22, 0.16, 0.32]);
   } else S.look([0.485, -0.834, 0.704], [0.1, -0.05, 0.195]);
   function prop(p) {
     let mesh =
@@ -120,6 +119,13 @@ export function setup(S, d, id) {
         }
       }
     } else {
+      // Both views use the same camera clock, independent of replan count.
+      const progress = clamp((t - 1.45) / 3.8);
+      const zoom = progress ** 3 * (10 - 15 * progress + 6 * progress ** 2);
+      S.look(
+        mix([0.98, -0.92, 0.84], [0.49, -0.667, 0.548], zoom),
+        mix([0.22, 0.16, 0.32], [0.074, -0.049, 0.193], zoom),
+      );
       moveArm(f);
       // Hold the selected forecast until the next action. Trace the remaining
       // horizon from the current frame and show its terminal configuration.

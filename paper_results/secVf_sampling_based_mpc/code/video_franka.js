@@ -1,7 +1,26 @@
-// Keep the arm in the scene across frames. Only the executed state drives its joints.
+// The solid arm follows execution. Two poses share its geometry and show
+// the midpoint and endpoint of the current selected plan.
 export function franka({ T, scene }, { meshes, ...poses }, trial) {
-  const links = Array.from({ length: 8 }, () => new T.Group());
-  scene.add(...links);
+  const makeLinks = () => {
+    const groups = Array.from({ length: 8 }, () => new T.Group());
+    scene.add(...groups);
+    return groups;
+  };
+  const links = makeLinks();
+  const ghosts = [0.21, 0.43].map((opacity) => ({
+    links: makeLinks(),
+    opacity,
+    material: new T.MeshStandardMaterial({
+      color: 0xf27f61,
+      roughness: 0.62,
+      transparent: true,
+      depthWrite: false,
+      // Draw predictions only outside the silhouette of the solid arm.
+      stencilWrite: true,
+      stencilFunc: T.EqualStencilFunc,
+      stencilRef: 0,
+    }),
+  }));
   const decode = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0)).buffer;
   for (const { link, vertices, normals, faces, color } of meshes) {
     const geometry = new T.BufferGeometry();
@@ -14,21 +33,44 @@ export function franka({ T, scene }, { meshes, ...poses }, trial) {
     );
     const mesh = new T.Mesh(
       geometry,
-      new T.MeshStandardMaterial({ color: paint, roughness: 0.52 }),
+      new T.MeshStandardMaterial({
+        color: paint,
+        roughness: 0.52,
+        stencilWrite: true,
+        stencilRef: 1,
+        stencilZPass: T.ReplaceStencilOp,
+      }),
     );
     mesh.castShadow = true;
     links[link].add(mesh);
+    // The pedestal never moves.
+    if (link > 0)
+      for (const ghost of ghosts) {
+        const part = new T.Mesh(geometry, ghost.material);
+        part.renderOrder = -1;
+        ghost.links[link].add(part);
+      }
   }
-  const trajectory = poses[trial],
+  const { executed, predicted } = poses[trial],
     p = new T.Vector3(),
     q = new T.Quaternion();
   return (f) => {
     const k = Math.floor(f),
-      a = trajectory[k],
-      b = trajectory[Math.ceil(f)];
+      a = executed[k],
+      b = executed[Math.ceil(f)];
     links.forEach((link, i) => {
       link.position.fromArray(a[i]).lerp(p.fromArray(b[i]), f - k);
       link.quaternion.fromArray(a[i], 3).slerp(q.fromArray(b[i], 3), f - k);
+    });
+    ghosts.forEach(({ links, material, opacity }, index) => {
+      const pose = predicted[k]?.[index];
+      material.opacity = opacity * Math.min(1, predicted.length - f);
+      links.forEach((link, i) => {
+        link.visible = !!pose;
+        if (!pose) return;
+        link.position.fromArray(pose[i]);
+        link.quaternion.fromArray(pose[i], 3);
+      });
     });
   };
 }

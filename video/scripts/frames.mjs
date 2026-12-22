@@ -27,6 +27,7 @@ try {
       );
       continue;
     }
+    const showFranka = id === 'box' || id === 'cylinder';
     const page = await browser.newPage();
     page.on('pageerror', (e) => console.error(e));
     page.on('console', (m) => {
@@ -37,7 +38,7 @@ try {
         contents: `import {studio} from '../paper_results/rendering/video/studio.js';
           import {setup} from '../paper_results/${section}/code/${src}.js';
           window.run = (data) => {
-            const scene = studio(${w},${h})
+            const scene = studio(${w},${h}, { stencil: ${showFranka} })
             const frame = setup(scene, data, '${id}')
             window.shot = (time) => {
               frame(time)
@@ -53,7 +54,7 @@ try {
     });
     await page.addScriptTag({ content: bundle.outputFiles[0].text });
     const input = data ? JSON.parse(fs.readFileSync('build/' + data + '.json')) : null;
-    if (id === 'box' || id === 'cylinder') {
+    if (showFranka) {
       input.franka = JSON.parse(fs.readFileSync('build/franka.json'));
     }
     await page.evaluate((d) => window.run(d), input);

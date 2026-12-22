@@ -283,7 +283,7 @@ export function applications(g) {
       );
       roman('Box', 508, 199, 40);
       roman('Cylinder', 1412, 199, 40);
-      note('Translucent shapes show the predicted tentacle and object at the end of each horizon.');
+      note('Translucent poses show the planned motion of the Franka arm, tentacle and object.');
       return;
     }
     header(

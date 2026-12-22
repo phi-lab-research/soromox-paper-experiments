@@ -21,7 +21,7 @@ def transform(xyz, rotation):
     return frame
 
 
-def poses(robot, targets):
+def poses(robot, targets, plans):
     """Solve for fr3_link8 using the mounting convention in rendering.FrankaDisplay."""
     joints = [robot.find(f"joint[@name='fr3_joint{i}']") for i in range(1, 9)]
     origins = []
@@ -50,24 +50,38 @@ def poses(robot, targets):
             links.append(link)
         return np.stack(links), links[-1] @ origins[-1]
 
-    result = []
-    for target in targets:
-
+    def solve(target, seed):
         def residual(angles):
             _, flange = frames(angles)
             error = Rotation.from_matrix(orientation.T @ flange[:3, :3]).as_rotvec()
             # Resolve redundancy by staying close to the preceding solution.
-            return np.r_[flange[:3, 3] - target, 0.1 * error, 1e-4 * (angles - q)]
+            return np.r_[flange[:3, 3] - target, 0.1 * error, 1e-4 * (angles - seed)]
 
-        q = least_squares(residual, q, bounds=bounds, gtol=1e-11).x
+        q = least_squares(residual, seed, bounds=bounds, gtol=1e-11).x
         links, flange = frames(q)
         np.testing.assert_allclose(
             flange, transform(target, Rotation.from_matrix(orientation)), atol=2e-5
         )
-        result.append(
-            np.c_[links[:, :3, 3], Rotation.from_matrix(links[:, :3, :3]).as_quat()]
-        )
-    return np.array(result).round(8).tolist()
+        return q, np.c_[
+            links[:, :3, 3], Rotation.from_matrix(links[:, :3, :3]).as_quat()
+        ]
+
+    # Branch each forecast from its own executed configuration. A predicted
+    # joint solution never seeds the next executed state.
+    executed, predicted = [], []
+    assert len(targets) == len(plans) + 1
+    for k, target in enumerate(targets):
+        q, links = solve(target, q)
+        executed.append(links)
+        if k < len(plans):
+            horizon = plans[k]
+            mid_q, mid = solve(horizon[len(horizon) // 2], q)
+            _, end = solve(horizon[-1], mid_q)
+            predicted.append([mid, end])
+    return {
+        "executed": np.array(executed).round(8).tolist(),
+        "predicted": np.array(predicted).round(8).tolist(),
+    }
 
 
 def visuals(asset, robot):
@@ -99,6 +113,9 @@ if __name__ == "__main__":
     asset = parser.parse_args().asset
     robot = ElementTree.parse(asset / "urdf/fr3.urdf")
     with np.load(BUILD / "horizon.npz") as data:
-        output = {name: poses(robot, data[name][:, 0]) for name in ("box", "cylinder")}
+        output = {
+            name: poses(robot, data[name][:, 0], data[name + "Plan"][:, :, 0])
+            for name in ("box", "cylinder")
+        }
     output["meshes"] = list(visuals(asset, robot))
     (BUILD / "franka.json").write_text(json.dumps(output))

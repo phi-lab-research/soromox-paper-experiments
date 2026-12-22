@@ -173,12 +173,16 @@ interpreting the animations.
   The optimizer predicts the cube's horizontal position and yaw. The solid cube
   follows the recorded pose, including height and tilt. The introduction shows
   two consecutive planning cycles starting at step 3 (zero based).
-  The two complete pushes show one selected plan at each control step.
-  Lines trace the predicted base, tip and object paths. Translucent shapes
-  mark the end of that horizon. The exporter checks the initial and first
-  predicted states against all 51 box and 53 cylinder transitions. The
-  Franka FR3 follows the recorded tentacle mount by inverse kinematics,
-  using the table placement and flange alignment from `rendering.py`.
+  Both pushes start with a full view of the Franka. The cameras move
+  together from 1.45 to 5.25 seconds into the shot, then hold on the contact.
+  Each control step shows one selected plan. Lines trace the predicted base,
+  tip and object paths. The translucent tentacle and object mark the horizon
+  endpoint. Two translucent Franka poses mark the midpoint and endpoint.
+  A stencil keeps the executed arm visible wherever the poses overlap.
+  The exporter checks the initial and first predicted states against all
+  51 box and 53 cylinder transitions. The Franka FR3 follows the recorded
+  and predicted tentacle mounts by inverse kinematics, using the table
+  placement and flange alignment from `rendering.py`.
   The arm is for visualization only. Playback follows simulation time.
 - **Learning**. The camera descends along an aisle, then rises above the grid.
   The grid repeats 64 environments from a continuous 50 s rollout of the

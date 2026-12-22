@@ -16,8 +16,8 @@ export function sample(rows, f) {
     j = Math.floor(i);
   return j === i ? rows[j] : mix(rows[j], rows[j + 1], i - j);
 }
-export function studio(width, height) {
-  const renderer = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+export function studio(width, height, { stencil = false } = {}) {
+  const renderer = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, stencil });
   renderer.setSize(width, height);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.VSMShadowMap;
