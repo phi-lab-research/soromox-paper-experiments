@@ -113,12 +113,18 @@ npm run shots
 The GPU grid uses the paper's Newton RTX studio. Render it separately
 on a CUDA host with Newton 1.8, Warp 1.19, OVRTX 0.7 and Pillow.
 From the repository root, use the poses exported by `video_helices.py`.
+The second pass uses OpenCV and NumPy on the original PNGs. It retains the
+RTX robot pixels and replaces the neutral background with a fixed studio
+gradient. Soft contact shadows follow the projected mount footprints and
+fade in over seven frames. Both passes share the camera and grid geometry.
 
 ```sh
 section=paper_results/secIVb_parallel_rollouts_gpu
-python "$section/code/video_batch_rtx.py" video/build/helix.npz video/build/grid --samples 64
+python "$section/code/video_batch_rtx.py" video/build/helix.npz video/build/grid-rtx --samples 64
+uv run python "$section/code/video_batch_studio.py" video/build/grid-rtx video/build/grid
+mkdir -p "$section/data/video"
 ffmpeg -framerate 24 -i video/build/grid/%04d.png -c:v libx264 -preset fast \
-  -crf 17 -pix_fmt yuv420p -movflags +faststart "$section/data/video/batching.mp4"
+  -crf 15 -pix_fmt yuv420p -movflags +faststart "$section/data/video/batching.mp4"
 ```
 
 For the other clips, `npm run shots -- tuning receding` rebuilds just those

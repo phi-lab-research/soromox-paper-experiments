@@ -11,6 +11,7 @@ import warp as wp
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from paper_render_style import PAPER_STUDIO, rgb
 from paper_rtx_studio import PaperViewerRTX, look_at, STUDIO_FLOOR_HEIGHT
+from video_batch_studio import FOV, FLOOR, FPS, RADIUS, layout
 
 
 class BatchViewer(PaperViewerRTX):
@@ -54,28 +55,11 @@ def radial(frame, sides, phase=0):
 
 
 def scene(viewer, poses, frame):
-    m = np.clip((frame / 24 - 1.6) / 1.05, 0, 10)
-    # Add neighbours around a fixed front row and fill the studio behind it.
-    # No global recentering or changes in tessellation as the population grows.
-    n = round(2**m)
-    x, y = np.meshgrid(np.arange(-16, 16), np.arange(-2, 30))
-    order = np.argsort((x**2 + y**2 + 20 * (y < 0)).ravel(), kind="stable")[:n]
-    i = np.arange(n)
-    offset = np.column_stack((x.ravel()[order], y.ravel()[order], np.zeros(n))) * 0.36
+    offset, eye, target = layout(frame)
+    i = np.arange(len(offset))
     pose = poses[60 + frame + (i * 37) % 106].copy()
     pose[..., 3] += offset[:, None, :]
-    u = np.clip((frame / 24 - 2.6) / 10.6, 0, 1)
-    ease = u * u * (3 - 2 * u)
-    distance = (0.98 + 1.55 * ease) / (2 * np.tan(np.deg2rad(viewer.camera.fov / 2)))
-    angle = np.deg2rad(12 + 1.8 * ease)
-    target = np.array([0, 0.22 * ease, 0.315 + 0.13 * ease])
-    look_at(
-        viewer,
-        target
-        + distance
-        * np.array([0.18 * np.cos(angle), -0.98367 * np.cos(angle), np.sin(angle)]),
-        target,
-    )
+    look_at(viewer, eye, target)
 
     sides, stride = 16, 2
     body = pose[:, ::stride]
@@ -114,7 +98,7 @@ def scene(viewer, poses, frame):
     lathe(
         "mount",
         pose[:, [0]],
-        [0.07, 0.07, 0.065, 0.062, 0.046, 0.044, 0.0001],
+        [RADIUS, RADIUS, 0.065, 0.062, 0.046, 0.044, 0.0001],
         [STUDIO_FLOOR_HEIGHT, -0.036, -0.034, -0.033, 0.002, 0.005, 0.005],
     )
     lathe(
@@ -138,17 +122,21 @@ def main():
         width=960,
         height=760,
         headless=True,
-        fps=24,
+        fps=FPS,
         samples_per_pixel=args.samples,
         backdrop_start=14.0,
     )
+    # The studio pass projects the contact patches with this same camera.
+    viewer.camera.fov = FOV
+    if STUDIO_FLOOR_HEIGHT != FLOOR:
+        raise ValueError("Studio floor and contact shadow plane must coincide")
     model = newton.ModelBuilder().finalize(device="cuda")
     viewer.set_model(model)
     state = model.state()
     try:
         for frame in args.frames:
             scene(viewer, poses, frame)
-            viewer.begin_frame(frame / 24)
+            viewer.begin_frame(frame / FPS)
             viewer.log_state(state)
             viewer.end_frame()
             viewer.save_screenshot(str(args.output / f"{frame:04d}.png"))
