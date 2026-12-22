@@ -322,11 +322,13 @@ export function drawing(c) {
     lines,
     until = xt.at(-1),
     cursor = false,
+    upperLimit,
     format = String,
   }) {
     const px = (v) => x + (w * (v - xt[0])) / (xt.at(-1) - xt[0]),
       py = (v) => y + h - (h * (v - yt[0])) / (yt.at(-1) - yt[0]);
     text(title, x, y - 46, 32, ink, '500', 'left');
+    if (upperLimit !== undefined) rect(x, y, w, py(upperLimit) - y, '#fbe0e0');
     for (const v of yt) {
       const ty = py(v);
       path(
@@ -339,6 +341,16 @@ export function drawing(c) {
       );
       text(String(v), x - 18, ty, 26, gray, '500', 'right');
     }
+    if (upperLimit !== undefined)
+      path(
+        [
+          [x, py(upperLimit)],
+          [x + w, py(upperLimit)],
+        ],
+        gray,
+        3,
+        [8, 7],
+      );
     for (const v of xt) text(format(v), px(v), y + h + 28, 26, gray);
     text(label, x + w / 2, y + h + 75, 30, gray);
     c.save();

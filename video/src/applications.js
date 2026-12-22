@@ -246,18 +246,16 @@ export function applications(g) {
         [D.contact.without[key], blue],
         [D.contact.with[key], orange],
       ];
-      if (i === 0) {
-        lines.unshift([[5, 5], gray, [8, 7], 3]);
-        legend('Limit', 1590, 224, gray, [8, 7]);
-      }
+      const area = { x: 1238, y: 270 + 370 * i, w: 548, h: 182 };
+      const limit = 5;
+      const yt = i ? [0, 60, 120] : [0, limit, 20, 35];
+      if (i === 0) legend('5 N limit', 1590, 224, gray, [8, 7]);
       chart({
-        x: 1238,
-        y: 270 + 370 * i,
-        w: 548,
-        h: 182,
+        ...area,
+        upperLimit: i === 0 ? limit : undefined,
         title: ['Peak contact force (N)', 'Distance to target (mm)'][i],
         xt: [0, 2, 4, 6, 8],
-        yt: i ? [0, 60, 120] : [0, 5, 20, 35],
+        yt,
         label: 'Time (s)',
         until: 8 * sat(u / 10),
         lines,

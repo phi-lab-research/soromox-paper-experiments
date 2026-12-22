@@ -28,27 +28,17 @@ export function learning(g) {
         'Policy optimization with parallel rollouts',
       );
       if (t < 7) {
-        flow(
-          [
-            'Policy',
-            'Parallel GPU|simulations',
-            'Reward|calculation',
-            'Rollout|buffer',
-            'PPO update',
-          ],
-          t,
-          {
-            y: 289,
-            h: 202,
-            x: 70,
-            width: 1780,
-            gap: 78,
-            size: 32,
-            icons: ['network', 'lanes', 'reward', 'paths', 'update'],
-            loop: 'Updated policy',
-            period: 1.35,
-          },
-        );
+        flow(['Policy', 'Parallel GPU|simulations', 'Rewards', 'Rollout|buffer', 'PPO update'], t, {
+          y: 289,
+          h: 202,
+          x: 70,
+          width: 1780,
+          gap: 78,
+          size: 32,
+          icons: ['network', 'lanes', 'reward', 'paths', 'update'],
+          loop: 'Updated policy',
+          period: 1.35,
+        });
         note('An intermediate policy generates trajectories in parallel for the next PPO update.');
       } else note('The trained policy tracks a different moving target in each environment.');
       return;

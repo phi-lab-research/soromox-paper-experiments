@@ -34,6 +34,14 @@ def frame(t):
 
 scenes = {s["name"]: s for s in timeline["scenes"]}
 np.testing.assert_array_equal(frame(4), frame(scenes["credits"]["start"] + 4))
+# Check the filmed comparison, including the force band above the limit.
+comparison = frame(scenes["contact"]["start"] + 12).astype(float)
+blue, _, red = cv2.split(comparison)
+for x1, x2, contrast in [(64, 584, blue - red), (584, 1104, red - blue)]:
+    assert np.count_nonzero(contrast[264:898, x1:x2] > 65) > 8000
+# At this point both curves end before x=1500. Sample the empty grid.
+assert np.median((red - blue)[275:422, 1500:1770]) > 15
+assert abs(np.median((red - blue)[434:449, 1500:1770])) < 5
 card = frame(scenes["resources"]["start"] + 4)
 for w in [1920, 1280]:
     im = cv2.resize(card, (w, round(w * 9 / 16)))

@@ -179,6 +179,9 @@ interpreting the animations.
   nominal input onto the HOCBF halfspace. This correction can sacrifice
   the HOCLF decrease condition. The plot illustrates this geometry. Its axes
   do not represent specific tendon tensions from the six-input experiment.
+  The blue arm shows the High-Order Control Lyapunov Function (HOCLF)
+  controller. The orange arm adds the High-Order Control Barrier Function
+  (HOCBF). The force graph shades the range above 5 N in red.
   The contact comparison uses the archived shapes, forces and distances.
   When reusing the archived tendon commands, check the sign convention.
   Evaluating the SoRoMoX 0.8.0 controller at the 8,000 saved states in each
