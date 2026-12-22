@@ -17,11 +17,11 @@ CASE = Path(__file__).resolve().parents[1]
 PAPER = CASE.parent
 sys.path.insert(0, str(PAPER))
 from paper_render_style import PAPER_STUDIO
-from paper_style import PAPER_COLORS, PAPER_STYLE_PATH
+from paper_style import PAPER_STYLE_PATH, SAFETY_ROBOT_COLORS
 
 METHODS = {
-    'without_cbf': ('HOCLF', PAPER_COLORS['pre_opt_1'], '-'),
-    'with_cbf': ('HOCLF + HOCBF', PAPER_COLORS['post_opt_1'], '-'),
+    'without_cbf': ('HOCLF', SAFETY_ROBOT_COLORS['without_cbf'], '-'),
+    'with_cbf': ('HOCLF + HOCBF', SAFETY_ROBOT_COLORS['with_cbf'], '-'),
 }
 
 
@@ -72,7 +72,9 @@ def load_snapshots(root, results, parameters_path):
         meta = json.loads(path.with_suffix('.json').read_text())
         if meta['source_sha256'] != results[key]['source_sha256'] or meta['parameters_sha256'] != sha256(parameters_path):
             raise ValueError('Snapshot data differ from plotted data')
-        if meta['studio'] != json.loads(json.dumps(PAPER_STUDIO.manifest())):
+        expected = json.loads(json.dumps(PAPER_STUDIO.manifest()))
+        expected['robot'] = SAFETY_ROBOT_COLORS[key]
+        if meta['studio'] != expected:
             raise ValueError('Snapshot studio is stale')
         if meta.get('tip_geometry') != 'contact-model hemisphere':
             raise ValueError('Snapshot tip does not represent the contact-model hemisphere')
@@ -135,6 +137,8 @@ def build_figure(results, limit, snapshots):
         ax.set_axisbelow(True)
     axes[0].axhline(limit, color='.3', ls=':', lw=1, label=f'{limit:g} N limit')
     axes[0].set(ylim=(0, 37), yticks=(0, 5, 15, 25, 35))
+    axes[0].axhspan(limit, axes[0].get_ylim()[1], facecolor='#FBE0E0',
+                    edgecolor='none', zorder=0)
     axes[0].legend(loc='center right', frameon=False, handlelength=1.6, labelspacing=.25)
     axes[1].set(ylim=(0, 120), yticks=(0, 30, 60, 90, 120))
     axes[1].legend(loc='upper right', frameon=False, handlelength=1.6)

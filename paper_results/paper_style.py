@@ -18,3 +18,9 @@ PAPER_COLORS: Final = {
     "y_t": "#e9c46a",
     "z_t": "#D81159",
 }
+
+# The safety figure uses the same color for each arm, label and curve.
+SAFETY_ROBOT_COLORS: Final = {
+    "without_cbf": PAPER_COLORS["pre_opt_1"],
+    "with_cbf": PAPER_COLORS["post_opt_1"].upper(),
+}
