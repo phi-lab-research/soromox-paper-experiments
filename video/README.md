@@ -3,7 +3,7 @@
 The silent attachment runs for 6 min at 1920 × 1080 and 30 fps.
 Run `npm ci` and `npm run render` here to generate `Storyboard.html` and
 `SoRoMoX.mp4`. Keep them together and open the HTML file for chapter
-selection and replay controls. The 12 generated clips and the finished film
+selection and replay controls. The 13 generated clips and the finished film
 are local build products. This branch includes the animation source, plot
 data and policy replays.
 
@@ -64,7 +64,7 @@ the repository root, run `uv run python video/scripts/verify.py`.
 | Start | Scene | Visual sequence |
 | --- | --- | --- |
 | 0:00 | Title | SoRoMoX mark, paper title, authors and institutional logos |
-| 0:08 | Three applications | Simultaneous tracking, manipulation and training clips with animated feedback diagrams |
+| 0:08 | Three applications | Track a tip, predict the arm and cube motion for alternative plans, and train a policy in parallel |
 | 0:20 | Control-Oriented Soft Robot Models | Section II |
 | 0:24 | Framework | Reveal the central robot models, computational capabilities and application case studies |
 | 0:34 | Models | Track the centerlines of the three model families as the arm deforms |
@@ -81,8 +81,8 @@ the repository root, run `uv run python video/scripts/verify.py`.
 | 3:01 | Model-based control | Introduce configuration feedback and the model terms available to the controller |
 | 3:08 | Setpoint regulation | Compare PID feedback, potential compensation and computed torque on two setpoint changes |
 | 3:15 | Trajectory tracking | Follow the moving reference and compare signed bending curvature errors |
-| 3:23 | Operational-space impedance control | Show the wrench calculation alongside tip tracking |
-| 3:33 | Gain optimization | Trace the loss gradient to the PID gains and replay five optimization steps |
+| 3:23 | Operational-space impedance control | Show partial feedback linearization, acceleration feedforward and gravity cancellation alongside tip tracking |
+| 3:33 | Gain optimization | Propagate each tracking error through earlier states and accumulate the gain gradient |
 | 4:04 | Contact | Compare nominal and constrained motion beside contact force and target distance |
 | 4:26 | Planning | Slow down one cycle, accelerate through replanning and show the full box and cylinder paths |
 | 4:59 | Reinforcement learning | Animate PPO, fill the view with robots and compare matched replays against the measured training curves |
@@ -157,9 +157,19 @@ interpreting the animations.
   the Three.js studio, with colors taken from the paper palette. Gain responses at iterations
   0, 1, 4, 15 and 99 come from the same optimization run. The script checks
   each loss and the final state history. Both controllers restart at the same
-  physical time for each comparison.
+  physical time for each comparison. In the gradient animation, the state includes
+  configuration, velocity and the controller integral. Each transition integrates
+  the full closed loop between samples, so its derivatives include the controller
+  evaluations inside the integrator. The reverse pass adds the local loss gradient
+  to the contribution from later samples. The impedance law follows the
+  [operational space impedance controller in Section 2.3 of Stölzle (2025)](https://repository.tudelft.nl/file/File_dc3735b2-6bfe-43ce-8ddc-ed23c03b3f93#page=76).
 - **Planning**. The blue trajectories span cost ranks in the last iCEM
-  population. Each selected first action is checked against the executed
+  population. Both the introduction and the detailed planning sequence
+  animate the same predicted backbones, base translations and planar cube poses.
+  The optimizer predicts the cube's horizontal position and yaw. The solid cube
+  follows the recorded pose, including height and tilt. The introduction shows
+  two consecutive planning cycles starting at step 3 (zero based).
+  Each selected first action is checked against the executed
   action. The accelerated sequence shows successive plans. The complete
   paths use recorded states and rigid object poses. The display clock does
   not measure compute latency.

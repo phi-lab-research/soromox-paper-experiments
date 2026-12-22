@@ -21,7 +21,7 @@ export function learning({ header, flow, text, roman, chart, legend, note, path,
         'Policy optimization with parallel rollouts',
       );
       if (t < 7) {
-        flow(['Policy', 'Parallel PCS|environments', 'Trajectories', 'PPO update'], t, {
+        flow(['Policy', 'Parallel robot|simulations', 'Trajectories', 'PPO update'], t, {
           y: 410,
           h: 208,
           size: 32,

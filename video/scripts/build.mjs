@@ -39,18 +39,19 @@ const formulas = Object.entries(JSON.parse(fs.readFileSync('assets/formulas.json
       .map(Number);
     const color =
       ['motion', 'material', 'control', 'gains', 'barrier', 'analytical', 'terms'].includes(name) ||
-      name.startsWith('gain')
+      /^gain[0-9]+$/.test(name)
         ? '#006BA6'
         : [
               'gradients',
-              'ctlAdj',
-              'kinAdj',
-              'dynAdj',
-              'lossAdj',
-              'dCost',
-              'dDyn',
-              'dCtl',
-              'dKin',
+              'lambdaLeft',
+              'lambdaCenter',
+              'lambdaRight',
+              'lossInput',
+              'stateFlow',
+              'priorFlow',
+              'reverseStep',
+              'localLoss',
+              'gainSum',
             ].includes(name)
           ? '#b93816'
           : '#152637';

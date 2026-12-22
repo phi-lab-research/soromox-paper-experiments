@@ -270,7 +270,8 @@ export function drawing(c) {
         const small = h < 160;
         const color = icons[i] === 'constraint' ? purple : blue;
         node('', center, y, w, active, size, color, h);
-        icon(icons[i], center, y - (small ? 20 : 32), Math.max(0, u - i), small ? 0.65 : 1);
+        const clock = ['shapes', 'plan'].includes(icons[i]) ? u : Math.max(0, u - i);
+        icon(icons[i], center, y - (small ? 20 : 32), clock, small ? 0.65 : 1);
         const lines = name.split('|');
         lines.forEach((s, j) =>
           text(

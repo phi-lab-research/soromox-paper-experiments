@@ -19,6 +19,7 @@ const shot = (s, src, data, width, height, seconds) => ({
 export const shots = {
   setpoint: shot('c', 'video_setpoint', 'control', 2736, 570, 15),
   tracking: shot('c', 'video_tracking', 'tracking', 1280, 720, 10),
+  shapePlans: shot('f', 'video_planning', 'horizon', 1152, 648, 10),
   receding: shot('f', 'video_planning', 'horizon', 1056, 768, 16),
   box: shot('f', 'video_planning', 'horizon', 960, 720, 15),
   cylinder: shot('f', 'video_planning', 'horizon', 960, 720, 15),

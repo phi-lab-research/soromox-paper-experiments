@@ -122,21 +122,35 @@ export function symbol(draw, kind, t) {
       );
       dot(56 * Math.cos(t * 2), 28 * Math.sin(t * 4), 7, green);
       break;
-    case 'constraint':
+    case 'constraint': {
+      const f = Math.min(1, 2 * t);
       rect(23, -39, 16, 80, purple, 2);
-      arm(-20, 21 + 11 * signal);
-      path(
-        [
-          [16, -23],
-          [-8, -23],
-          [-1, -31],
-          [-8, -23],
-          [-1, -15],
-        ],
-        purple,
-        4,
-      );
+      arm(-20, 36 * f);
+      if (f === 1) {
+        const x = 11 - 41 * Math.min(1, 2 * t - 1);
+        path(
+          [
+            [13, -28],
+            [x, -28],
+            [x + 8, -36],
+            [x, -28],
+            [x + 8, -20],
+          ],
+          purple,
+          4,
+        );
+        path(
+          [
+            [-32, -39],
+            [-32, -14],
+          ],
+          purple,
+          2,
+          [4, 3],
+        );
+      }
       break;
+    }
     case 'forces':
       for (const x of [-33, 0, 33]) {
         const y = -14 - 20 * Math.cos(x / 25 + t) ** 2;
@@ -209,21 +223,36 @@ export function symbol(draw, kind, t) {
         }
       for (const y of [-32, 0, 32]) dot(0, y, 8, kind === 'update' ? orange : blue);
       break;
+    case 'shapes':
+    case 'plan': {
+      // Constant arc length with varying curvature. Show one selected
+      // backbone from the same moving family of candidate shapes.
+      const phase = 0.5 - 0.5 * Math.cos(3 * t);
+      const selected = kind === 'plan';
+      for (const j of [-2, -1, 0, 2, 1]) {
+        const bend = (j * 0.92 + 0.34) * (0.32 + 0.68 * phase);
+        const shape = sample((s) => [
+          (72 * (1 - Math.cos(bend * s))) / bend,
+          35 - (72 * Math.sin(bend * s)) / bend,
+        ]);
+        const highlight = selected && j === 1;
+        const color = highlight ? orange : selected ? '#b1cbd9' : blue;
+        path(shape, color, highlight ? 12 : 5);
+        dot(...shape.at(-1), highlight ? 6 : 3, color);
+      }
+      rect(-18, 32, 36, 10, ink, 2);
+      break;
+    }
     case 'paths':
-    case 'plan':
       for (const j of [-2, -1, 0, 1, 2]) {
-        const selected = kind === 'plan' && j === 0;
         path(
-          sample((s) => [
-            -56 + 112 * s,
-            32 - 56 * s + 18 * j * Math.sin(s * Math.PI * (kind === 'plan' ? 1 : 0.6)),
-          ]),
-          selected ? orange : blue,
-          selected ? 6 : 3,
+          sample((s) => [-56 + 112 * s, 32 - 56 * s + 18 * j * Math.sin(s * Math.PI * 0.6)]),
+          blue,
+          3,
         );
       }
       dot(-56, 32, 7, ink);
-      if (kind === 'plan') dot(56, -24, 8, green);
+
       break;
     default:
       throw new Error('Unknown diagram symbol ' + kind);

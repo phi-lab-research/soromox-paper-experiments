@@ -76,22 +76,48 @@ export function overview(g) {
       );
       axis((s) => response(s, 7));
     } else if (i === 3) {
-      const x = -14 + 28 * f;
-      rect(25, -36, 12, 72, '#7B2CBF', 1);
+      // The tip reaches the wall and then stays in contact as the load rises.
+      const touch = ease(u / 0.6);
+      const load = ease((u - 0.6) / 0.72);
+      const x = -14 + 30 * touch;
+      rect(23, -25, 12, 64, '#7B2CBF', 1);
+      rect(-53, 31, 34, 8, charcoal, 2);
       path(
-        curve((s) => [-32 + (32 + x) * s * s, 31 - 59 * s]),
+        curve((s) => [-36 + (x + 36) * s * s, 31 - 44 * s]),
         orange,
         14,
       );
-      dot(x, -28, 7, orange);
-      arrow(
-        [
-          [22, 11],
-          [-14, 11],
-        ],
-        f,
-        teal,
-      );
+      dot(x, -13, 7, orange);
+      if (load > 0) {
+        const end = 11 - 53 * load;
+        path(
+          [
+            [11, -13],
+            [end, -13],
+          ],
+          teal,
+          5,
+        );
+        path(
+          [
+            [end + 9, -21],
+            [end, -13],
+            [end + 9, -5],
+          ],
+          teal,
+          4,
+        );
+        path(
+          [
+            [-45, -26],
+            [-45, 0],
+          ],
+          teal,
+          2,
+          [4, 3],
+        );
+        text('5 N', -17, -39, 23, teal, '600');
+      }
     } else if (i === 4) {
       const track = (s, v) => [-42 + s * 77, 25 - 45 * s + v * Math.sin(pi * s)];
       for (let v of [-27, -9, 13, 34])

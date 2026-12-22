@@ -8,7 +8,7 @@ export const timeline = [
     12,
     [
       clip('tracking', 1, 10, 70, 302, 576, 324),
-      clip('box', 1, 10, 672, 302, 576, 324),
+      clip('shapePlans', 1, 10, 672, 302, 576, 324),
       clip('population', 1, 10, 1274, 302, 576, 324),
     ],
   ],

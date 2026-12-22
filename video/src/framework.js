@@ -56,7 +56,7 @@ export function framework(g) {
       flow(
         [
           ['Controller', 'Robot'],
-          ['Rollouts', 'Plan'],
+          ['Arm rollouts', 'Selected plan'],
           ['Policy', 'Robots'],
         ][i],
         Math.max(0, t - 1 - i * 0.45),
@@ -70,14 +70,20 @@ export function framework(g) {
           h: 118,
           icons: [
             ['feedback', 'arm'],
-            ['paths', 'plan'],
+            ['shapes', 'plan'],
             ['network', 'population'],
           ][i],
           gap: 86,
         },
       );
     });
-    note('Each task requires repeated evaluation of soft robot dynamics.');
+    note(
+      t < 3.6
+        ? 'Control, planning and learning require repeated evaluations of soft robot dynamics.'
+        : t < 7.8
+          ? 'Each rollout predicts how the soft arm changes shape and moves the cube.'
+          : 'The planner selects the lowest-cost sequence and applies its first action.',
+    );
   }
   function model(t) {
     header('Models', 'Control-oriented soft robot models');

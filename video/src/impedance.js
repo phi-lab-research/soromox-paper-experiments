@@ -16,7 +16,7 @@ export function impedance(g, t) {
       math(eq, x, cy + 23, size);
     });
   };
-  block('Tip pose and velocity from the model', 'taskErrors', 255, 0);
+  block('Tip pose and velocity from the kinematics', 'taskErrors', 255, 0);
   if (t > 0.55)
     arrow(
       [
@@ -26,7 +26,7 @@ export function impedance(g, t) {
       (t - 0.55) / 0.43,
     );
   block('Impedance feedback', 'feedback', 438, 1);
-  block('Inertia and internal force compensation', 'comp', 631, 2.7, 37);
+  block('Partial feedback linearization and feedforward', 'comp', 631, 2.7, 37);
   const a = sat((t - 3.3) / 0.6);
   layer(a, 0, 0, () => {
     // Independently computed wrench components meet at a summing junction.
@@ -81,7 +81,7 @@ export function impedance(g, t) {
       ],
       (t - 4.3) / 0.4,
     );
-  block('Generalized forces with gravity compensation', 'command', 885, 4.6, 43);
+  block('Generalized forces with gravity cancellation', 'command', 885, 4.6, 43);
   for (const [j, [label, value]] of [
     ['Position RMSE', '2.84 mm'],
     ['Orientation RMSE', '2.29°'],
@@ -95,7 +95,7 @@ export function impedance(g, t) {
     t < 2.8
       ? 'Forward kinematics and the tip Jacobian give the pose and velocity errors.'
       : t < 5.6
-        ? 'The model compensates for elasticity, damping and coupling with motion in the null space.'
+        ? 'The controller cancels projected elastic and damping forces and null-space coupling.'
         : 'The transposed tip Jacobian maps the desired wrench to generalized forces.',
   );
 }

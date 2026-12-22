@@ -48,7 +48,22 @@ def export():
                             ranking[np.linspace(0, len(ranking) - 1, 16, dtype=int)]
                         ]
                     )
-                result["forecasts"] = points(np.stack(preds))
+                plans = np.stack(preds)
+                result["forecasts"] = points(plans)
+                # The prediction model carries planar object position and yaw.
+                # Its base orientation is fixed, and the first backbone point
+                # gives its translation in the world frame.
+                result["cubeForecasts"] = plans[..., [34, 36, 38]]
+                np.testing.assert_allclose(
+                    result["forecasts"][..., 0, :], plans[..., 43:46], atol=1e-6
+                )
+                np.testing.assert_allclose(
+                    plans[:, :, 0], np.broadcast_to(a["X_final"][:-1, None], plans[:, :, 0].shape),
+                    atol=1e-6,
+                )
+                np.testing.assert_allclose(
+                    result["cubeForecasts"][:, 0, 0, :2], result["boxPose"][:-1, :2], atol=1e-6
+                )
                 np.testing.assert_allclose(
                     result["forecasts"][:, 0, 0], result["box"][:-1], atol=1e-5
                 )

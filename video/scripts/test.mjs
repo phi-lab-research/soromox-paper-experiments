@@ -149,3 +149,12 @@ test('Controller comparison plays the two recorded excerpts in real time', () =>
   );
   assert.equal(ky.length, 901);
 });
+
+test('Planning excerpts use the same rollout data and preserve separate executed trials', () => {
+  const intro = sequence('teaser').scenes[0].clips[1];
+  const [cycle, box, cylinder] = sequence('planning').scenes[0].clips;
+  assert.equal(intro.id, 'shapePlans');
+  assert.equal(shots[intro.id].data, shots[cycle.id].data);
+  assert.equal(shots[intro.id].src, shots[cycle.id].src);
+  assert.deepEqual([cycle.id, box.id, cylinder.id], ['receding', 'box', 'cylinder']);
+});
