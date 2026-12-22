@@ -110,8 +110,8 @@ export function framework(g) {
       'robot = GVS.from_segments(segments)',
       'q = jnp.zeros(robot.num_coordinates)',
       'v = jnp.zeros(robot.num_velocities)',
-      'M, Cv, G = robot.dynamics_terms(q, v)',
       'J = robot.jacobian(q, robot.length)',
+      'M, Cv, G = robot.dynamics_terms(q, v)',
       'A = robot.actuation_matrix(q)',
     ];
     const u = [0, 1.1, 2.2, 3.6, 6, 8.4];
@@ -130,7 +130,7 @@ export function framework(g) {
             (t - u[i]) / 0.6,
           );
           text(
-            ['Dynamics terms', 'Tip Jacobian', 'Actuation matrix'][i - 3],
+            ['Tip Jacobian', 'Dynamics terms', 'Actuation matrix'][i - 3],
             1316,
             y,
             42,
@@ -148,9 +148,9 @@ export function framework(g) {
       t < 3.6
         ? 'The strain basis in each segment determines how the backbone can deform.'
         : t < 6
-          ? 'One call returns the inertia matrix, Coriolis and centrifugal forces, and gravity.'
+          ? 'The tip Jacobian maps generalized velocities to the tip twist.'
           : t < 8.4
-            ? 'The tip Jacobian maps generalized velocities to the tip twist.'
+            ? 'One call returns the inertia matrix, Coriolis and centrifugal forces, and gravity.'
             : 'The actuation matrix maps control inputs to generalized forces.',
     );
   }

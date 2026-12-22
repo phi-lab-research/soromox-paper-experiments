@@ -37,6 +37,6 @@ segments = [
 robot = GVS.from_segments(segments)
 q = jnp.zeros(robot.num_coordinates)
 v = jnp.zeros(robot.num_velocities)
-M, Cv, G = robot.dynamics_terms(q, v)
 J = robot.jacobian(q, robot.length)
+M, Cv, G = robot.dynamics_terms(q, v)
 A = robot.actuation_matrix(q)

@@ -70,7 +70,7 @@ the repository root, run `uv run python video/scripts/verify.py`.
 | 0:24 | Framework | Reveal the central robot models, computational capabilities and application case studies |
 | 0:34 | Models | Track the centerlines of the three model families as the arm deforms |
 | 0:52 | A Common Python Interface | Section III |
-| 0:56 | Python | Construct a GVS model and query its dynamics terms, tip Jacobian and actuation matrix |
+| 0:56 | Python | Construct a GVS model and query its tip Jacobian, dynamics terms and actuation matrix |
 | 1:08 | Computational Capabilities and Performance | Section IV |
 | 1:12 | Compilation | Trace a PCS model evaluation and compare eager and JIT execution |
 | 1:24 | CUDA graph capture | Capture the same model's kernel sequence and compare individual launches with graph replay |
