@@ -4,6 +4,7 @@ import importlib.util
 import json
 from pathlib import Path
 
+import matplotlib.colors
 import numpy as np
 import pytest
 
@@ -25,6 +26,14 @@ def test_all_saved_trace_points_and_force_limit():
     fig = figure.build_figure(results, limit, snapshots)
     try:
         force_ax, distance_ax = fig.axes[-2:]
+        band, = force_ax.patches
+        np.testing.assert_allclose(band.get_bbox().intervaly, [limit, force_ax.get_ylim()[1]])
+        assert matplotlib.colors.to_hex(band.get_facecolor()) == '#fbe0e0'
+        assert not distance_ax.patches
+        for i, color in enumerate(('#006ba6', '#f1552e')):
+            assert snapshots[i][1]['studio']['robot'].lower() == color
+            for ax in (force_ax, distance_ax):
+                assert ax.lines[i].get_color().lower() == color
         for i, r in enumerate(results.values()):
             np.testing.assert_array_equal(force_ax.lines[i].get_ydata(), r['force'])
             np.testing.assert_array_equal(distance_ax.lines[i].get_ydata(), r['distance']*1000)
@@ -42,6 +51,12 @@ def test_reject_different_camera_or_saved_data(tmp_path):
         (tmp_path/f'{key}.png').write_bytes(b'image')
     path = tmp_path/'with_cbf.json'
     meta = json.loads(path.read_text())
+    original_color = meta['studio']['robot']
+    meta['studio']['robot'] = '#006BA6'
+    path.write_text(json.dumps(meta))
+    with pytest.raises(ValueError, match='studio is stale'):
+        figure.load_snapshots(tmp_path, results, CASE/'data/system_parameters.npz')
+    meta['studio']['robot'] = original_color
     meta['camera_eye'][0] += .1
     path.write_text(json.dumps(meta))
     with pytest.raises(ValueError, match='camera_eye'):

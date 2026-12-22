@@ -15,8 +15,8 @@ renderers can adopt these settings as their figures are revised.
 | Support surface | Light neutral `#DEE1E5` |
 | Backdrop | Light neutral `#C9CDD2` |
 
-Keep robot materials fixed across controller comparisons. Distinguish methods
-through labels and plot traces, using the existing `paper_style.py` palette.
+Keep robot materials fixed across controller comparisons except in the safety
+figure. Distinguish methods through labels and plot traces, using the existing `paper_style.py` palette.
 Always list MPPI before iCEM in legends, tables, and comparative caption text.
 Preserve platform geometry and mounting, including the Franka's original rigid
 materials. Robot identity should come from geometry rather than renderer style.
@@ -115,8 +115,9 @@ and rigid-arm transforms in the snapshot manifest.
 ## Safety reference
 
 Use two matched views of the final recorded state, with the nominal HOCLF
-controller first and HOCLF + HOCBF second. Both robots are coral with the same
-dark mount. Show the complete system and all three purple obstacles. A small
+controller first and HOCLF + HOCBF second. Match the robots to their curves
+using blue for HOCLF and coral for HOCLF + HOCBF. Both mounts are dark.
+Show the complete system and all three purple obstacles. A small
 green ring marks the exact projected target position. A white dot with a dark
 border marks the terminal backbone point. Both markers remain visible through
 the robot. Use a compact marker
@@ -124,9 +125,8 @@ legend; these are graphical overlays at the true camera projections.
 The paired scenes dominate the figure. Separate force and goal-distance plots
 below them share their time range and method encoding. Keep each legend clear
 of data. The force quantity is maximum pairwise normal contact force, with
-the prescribed 5 N reference retained in the main plot. HOCLF uses blue
-(`pre_opt_1`) and HOCLF + HOCBF coral (`post_opt_1`). Both recorded controller
-traces are solid; the force-limit reference is dotted.
+the region above the prescribed 5 N limit shaded pale red. Both controller
+traces are solid. The force limit is dotted.
 
 Read all plotted values from the saved rollouts. Before rendering, verify
 forward-kinematic goal distance and discretized contact force against the

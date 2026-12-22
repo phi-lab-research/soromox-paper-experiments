@@ -107,8 +107,8 @@
   "width": 1600,
   "height": 1400,
   "samples_per_pixel": 128,
-  "renderer_sha256": "dfeb8b0326da889530d6df456d12ef09af9ecc4af7f04a32665a6ce74a4d2ab0",
-  "studio_renderer_sha256": "9106744ab59835ba033904ec3a4d79d3a91564c6504ba508b7f6cf709a1eeaa5",
+  "renderer_sha256": "cc5a0d5eae682455dc6a7d4b978f39fc90f152deeeb2fd382d0113143f8d62a9",
+  "studio_renderer_sha256": "b03e6f3501d1188e73f24e4a760305c41464ffefb4975561d2d79452a72a018b",
   "geometry_sha256": "39ddbb43415b4ee5b2f5d637db68341c1c4428c2f0a20c49c2fa6fa6ab8eba77",
   "file": "with_cbf.png"
 }

@@ -4,7 +4,9 @@ The main figure gives one message: the contact-force constraint holds in the
 saved rollout while the robot accepts a larger final goal error. Panel A is
 a matched pair at the last recorded instant (7.999 s); panels B and C show
 force and goal distance separately with identical time axes. Nominal HOCLF
-always precedes HOCLF + HOCBF. Robot materials stay identical across methods.
+always precedes HOCLF + HOCBF. The arms match their
+traces, blue for HOCLF and coral for HOCLF + HOCBF. Panel B shades the
+region above the 5 N limit in red.
 
 Only saved data are used. The two rollouts have 8,000 samples each. The
 maximum pairwise normal forces are 33.6121 and 4.98668 N; terminal distances
