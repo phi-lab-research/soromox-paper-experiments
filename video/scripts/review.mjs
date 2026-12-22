@@ -25,7 +25,7 @@ const entries = {
   contact: ['Application Case Studies', 'Safety-constrained control'],
   planning: ['Application Case Studies', 'Model predictive control'],
   learning: ['Application Case Studies', 'Parallel reinforcement learning'],
-  resources: ['Closing', 'Software and experiments'],
+  resources: ['Closing', 'Software and paper'],
   credits: ['Closing', 'Paper title and authors'],
 };
 const time = (s) => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');

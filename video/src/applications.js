@@ -283,7 +283,7 @@ export function applications(g) {
       );
       roman('Box', 508, 199, 40);
       roman('Cylinder', 1412, 199, 40);
-      note('The same controller guides both objects through four successive target positions.');
+      note('Translucent shapes show the predicted tentacle and object at the end of each horizon.');
       return;
     }
     header(

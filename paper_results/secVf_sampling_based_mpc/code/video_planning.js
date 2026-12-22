@@ -1,3 +1,4 @@
+import { franka } from './video_franka.js';
 import { sample, clamp, red, blue, gold, green } from '../../rendering/video/studio.js';
 export function setup(S, d, id) {
   const teaser = id === 'shapePlans',
@@ -6,7 +7,14 @@ export function setup(S, d, id) {
     states = d[obj],
     goals = d[obj + 'Goal'],
     poses = d[obj + 'Pose'];
-  S.look([0.485, -0.834, 0.704], [0.1, -0.05, 0.195]);
+  const moveArm = planning ? null : franka(S, d.franka, obj);
+  if (!planning) {
+    S.cam.fov = 34.5;
+    S.cam.updateProjectionMatrix();
+    S.renderer.shadowMap.type = S.T.PCFShadowMap;
+    S.light.shadow.radius = 5;
+    S.look([0.98, -0.92, 0.84], [0.22, 0.16, 0.32]);
+  } else S.look([0.485, -0.834, 0.704], [0.1, -0.05, 0.195]);
   function prop(p) {
     let mesh =
       obj === 'box'
@@ -15,10 +23,9 @@ export function setup(S, d, id) {
     if (obj === 'box') mesh.quaternion.fromArray(p, 3);
     else mesh.quaternion.premultiply(new S.T.Quaternion().fromArray(p, 3));
   }
-  // Sample the base, the deforming backbone and the pushed cube at the
+  // Sample the base, the deforming backbone and the pushed object at the
   // same horizon time. Only the executed state casts a shadow.
-  function prediction(arm, cube, selected, fade) {
-    const [x, y, yaw] = cube;
+  function prediction(arm, [x, y, yaw], selected, fade) {
     const color = selected ? red : blue;
     const alpha = (selected ? 0.72 : 0.12) * fade;
     S.rod(arm, 0.014, color, alpha, 0.0048);
@@ -31,11 +38,15 @@ export function setup(S, d, id) {
       m.rotation.x = Math.PI / 2;
       m.renderOrder = selected ? 3 : 1;
     }
-    const mesh = S.add(new S.T.BoxGeometry(0.05, 0.05, 0.05), color, [x, y, 0.025], alpha * 0.64);
+    const shape =
+      obj === 'box'
+        ? new S.T.BoxGeometry(0.05, 0.05, 0.05)
+        : new S.T.CylinderGeometry(0.025, 0.025, 0.05, 48).rotateX(Math.PI / 2);
+    const mesh = S.add(shape, color, [x, y, 0.025], alpha * 0.64);
     mesh.rotation.z = yaw;
     mesh.renderOrder = selected ? 3 : 1;
     // A thin outline preserves the yaw when several predictions coincide.
-    const edges = new S.T.EdgesGeometry(mesh.geometry);
+    const edges = new S.T.EdgesGeometry(mesh.geometry, 12);
     const wire = new S.T.LineSegments(
       edges,
       new S.T.LineBasicMaterial({
@@ -51,6 +62,13 @@ export function setup(S, d, id) {
       edges.dispose();
       wire.material.dispose();
     });
+  }
+  function trail(points, fade) {
+    const path = [points[0]];
+    for (const p of points.slice(1)) {
+      if (new S.T.Vector3(...p).distanceTo(new S.T.Vector3(...path.at(-1))) > 0.001) path.push(p);
+    }
+    if (path.length > 1) S.rod(path, 0.0018, red, 0.94 * fade);
   }
   return (t) => {
     // Show a complete plan first, then shorten each successive planning cycle.
@@ -82,7 +100,8 @@ export function setup(S, d, id) {
     ];
     corners.forEach((p, i) => S.rod([p, corners[(i + 1) % 4]], 0.0016, green));
     S.disk([...g, 0.0015], 0.022, 0.002, green);
-    prop(sample(poses, f));
+    const pose = sample(poses, f);
+    prop(pose);
     if (planning) {
       const forecast = d.forecasts[k],
         cubes = d.cubeForecasts[k];
@@ -99,6 +118,23 @@ export function setup(S, d, id) {
           if (new S.T.Vector3(...trail[0]).distanceTo(new S.T.Vector3(...points[0])) > 0.002)
             S.rod(trail, 0.0017, red, 0.89 * fade);
         }
+      }
+    } else {
+      moveArm(f);
+      // Hold the selected forecast until the next action. Trace the remaining
+      // horizon from the current frame and show its terminal configuration.
+      const step = Math.floor(f);
+      if (step < states.length - 1) {
+        const plan = d[obj + 'Plan'][step],
+          object = d[obj + 'PlanPose'][step];
+        const fade = clamp(states.length - 1 - f);
+        prediction(plan.at(-1), object.at(-1), true, 0.76 * fade);
+        for (const index of [0, -1])
+          trail([arm.at(index), ...plan.slice(1).map((x) => x.at(index))], fade);
+        trail(
+          [pose, ...object.slice(1)].map(([x, y]) => [x, y, 0.003]),
+          fade,
+        );
       }
     }
     S.rod(arm, 0.015, red, 1, 0.0048);

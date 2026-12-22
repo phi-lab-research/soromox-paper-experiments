@@ -59,7 +59,7 @@ export function learning({ header, flow, text, roman, chart, legend, note, path,
         line,
         3,
       );
-      text('Recorded training time', 580, 812, 34, gray);
+      text('Wall-clock time', 580, 812, 34, gray);
       roman(Math.round(clock) + ' min', 580, 891, 62, ink);
       legendAt(1252, 260);
       const axes = {
@@ -68,7 +68,7 @@ export function learning({ header, flow, text, roman, chart, legend, note, path,
         w: 563,
         h: 342,
         title: 'Mean episode return',
-        label: 'Wall time (min)',
+        label: 'Wall-clock time (min)',
         xt: [0, 5, 10, 15, 20],
         yt: [-60, 0, 60, 120],
         lines,
@@ -80,7 +80,7 @@ export function learning({ header, flow, text, roman, chart, legend, note, path,
     }
     header(
       'Application Case Studies     /     Parallel Reinforcement Learning',
-      'Wall time for policy training',
+      'Wall-clock time for policy training',
     );
     const a = sat((t - 35) / 2.45);
     chart({
@@ -89,7 +89,7 @@ export function learning({ header, flow, text, roman, chart, legend, note, path,
       w: 1030,
       h: 481,
       title: 'Mean episode return',
-      label: 'Wall time (min)',
+      label: 'Wall-clock time (min)',
       xt: [0, 100, 200, 300, 400, 500, 600, 700],
       yt: [-60, 0, 60, 120],
       lines,

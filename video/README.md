@@ -84,9 +84,9 @@ the repository root, run `uv run python video/scripts/verify.py`.
 | 3:23 | Operational-space impedance control | Show partial feedback linearization, acceleration feedforward and gravity cancellation alongside tip tracking |
 | 3:33 | Gain optimization | Propagate each tracking error through earlier states and accumulate the gain gradient |
 | 4:04 | Contact | Compare nominal and constrained motion beside contact force and target distance |
-| 4:26 | Planning | Slow down one cycle, accelerate through replanning and show the full box and cylinder paths |
+| 4:26 | Planning | Slow down one cycle, accelerate through replanning and show the selected plan during both full pushes with the Franka FR3 |
 | 4:59 | Reinforcement learning | Animate PPO, fill the view with robots and compare matched replays against the measured training curves |
-| 5:39 | Software | Installation command and QR codes for documentation, source and experiments |
+| 5:39 | Software | Installation command and QR codes for Documentation, GitHub and the paper |
 | 5:52 | Title | Repeat the opening frame sequence |
 
 ## Regenerate the simulation clips
@@ -95,7 +95,10 @@ The local MP4s in `paper_results/<section>/data/video/` are the
 inputs to HyperFrames. To regenerate the geometry, use the repository setup
 and a checkout of [SoRoMoX v0.8.0](https://github.com/phi-lab-research/soromox/tree/v0.8.0)
 for the helicoidal example. From the repository root, set `SOROMOX_SOURCE` to
-that checkout, then run the following commands.
+that checkout. Set `FRANKA_ASSET` to the directory returned by
+`newton.utils.download_asset("franka_emika_panda")` in the paper rendering
+environment. The two push clips use its `urdf/fr3.urdf` and
+`meshes/robot_arms/fr3/visual/`. The mesh cache stays in `video/build/`.
 
 ```sh
 mkdir -p video/build
@@ -104,6 +107,7 @@ uv run python paper_results/secIVb_parallel_rollouts_gpu/code/video_helices.py "
 uv run python paper_results/secVa_system_identification/code/video_fit.py
 uv run python paper_results/secVd_control_gain_optimization/code/video_gains.py
 uv run python paper_results/secVf_sampling_based_mpc/code/video_horizon.py
+uv run --with pycollada --with scipy python paper_results/secVf_sampling_based_mpc/code/video_franka.py "$FRANKA_ASSET"
 uv run python paper_results/secVg_parallel_rl/code/run_rl_policy.py \
   --policy trained --num-envs 64 --game-time 50 --control-fps 15 --seed 40 \
   --trajectory-output video/build/population_50s.npz --force
@@ -169,10 +173,13 @@ interpreting the animations.
   The optimizer predicts the cube's horizontal position and yaw. The solid cube
   follows the recorded pose, including height and tilt. The introduction shows
   two consecutive planning cycles starting at step 3 (zero based).
-  Each selected first action is checked against the executed
-  action. The accelerated sequence shows successive plans. The complete
-  paths use recorded states and rigid object poses. The display clock does
-  not measure compute latency.
+  The two complete pushes show one selected plan at each control step.
+  Lines trace the predicted base, tip and object paths. Translucent shapes
+  mark the end of that horizon. The exporter checks the initial and first
+  predicted states against all 51 box and 53 cylinder transitions. The
+  Franka FR3 follows the recorded tentacle mount by inverse kinematics,
+  using the table placement and flange alignment from `rendering.py`.
+  The arm is for visualization only. Playback follows simulation time.
 - **Learning**. The camera descends along an aisle, then rises above the grid.
   The grid repeats 64 environments from a continuous 50 s rollout of the
   released policy. Both fly-throughs play robot and target motion at 5×.

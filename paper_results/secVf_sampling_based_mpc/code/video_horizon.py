@@ -33,6 +33,30 @@ def export():
             result[key] = points(a["X_final"])
             result[key + "Pose"] = a["object_pose"]
             result[key + "Goal"] = a["goal_xy"]
+            # Both archives store the selected iCEM rollout first. Check the
+            # full state before and after its first action at every replan.
+            executed = a["X_final"]
+            # The display arm assumes a fixed, downward-facing flange.
+            np.testing.assert_allclose(
+                executed[:, 39:43],
+                np.broadcast_to([0, np.sqrt(0.5), 0, np.sqrt(0.5)], (len(executed), 4)),
+                atol=1e-7,
+            )
+            selected = a["rollout_X_samples"][:, 0]
+            np.testing.assert_allclose(
+                selected[:, 0], executed[:-1], rtol=0, atol=1e-10
+            )
+            np.testing.assert_allclose(selected[:, 1], executed[1:], rtol=0, atol=1e-10)
+            result[key + "Plan"] = points(selected)
+            result[key + "PlanPose"] = selected[..., [34, 36, 38]]
+            np.testing.assert_allclose(
+                result[key + "Plan"][..., 0, :], selected[..., 43:46], atol=1e-6
+            )
+            np.testing.assert_allclose(
+                result[key + "PlanPose"][:, 0, :2],
+                result[key + "Pose"][:-1, :2],
+                atol=1e-6,
+            )
             if key == "box":
                 xs = a["diagnostics_iter_X_samples"]
                 costs = a["diagnostics_iter_cost"]
@@ -49,6 +73,8 @@ def export():
                         ]
                     )
                 plans = np.stack(preds)
+                # The box also has all final-iteration candidates and costs.
+                np.testing.assert_array_equal(selected, plans[:, 0])
                 result["forecasts"] = points(plans)
                 # The prediction model carries planar object position and yaw.
                 # Its base orientation is fixed, and the first backbone point
@@ -58,11 +84,14 @@ def export():
                     result["forecasts"][..., 0, :], plans[..., 43:46], atol=1e-6
                 )
                 np.testing.assert_allclose(
-                    plans[:, :, 0], np.broadcast_to(a["X_final"][:-1, None], plans[:, :, 0].shape),
+                    plans[:, :, 0],
+                    np.broadcast_to(a["X_final"][:-1, None], plans[:, :, 0].shape),
                     atol=1e-6,
                 )
                 np.testing.assert_allclose(
-                    result["cubeForecasts"][:, 0, 0, :2], result["boxPose"][:-1, :2], atol=1e-6
+                    result["cubeForecasts"][:, 0, 0, :2],
+                    result["boxPose"][:-1, :2],
+                    atol=1e-6,
                 )
                 np.testing.assert_allclose(
                     result["forecasts"][:, 0, 0], result["box"][:-1], atol=1e-5

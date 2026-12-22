@@ -64,5 +64,5 @@ export function sequence(key) {
 export const urls = [
   'https://phi-lab-research.github.io/soromox/',
   'https://github.com/phi-lab-research/soromox',
-  'https://github.com/phi-lab-research/soromox-paper-experiments',
+  'https://arxiv.org/abs/2608.06650',
 ];

@@ -3,7 +3,9 @@ import { urls } from './timeline.js';
 import { ink, blue, paper, line, sat } from './drawing.js';
 
 export function endCard(g) {
-  const codes = urls.map((url) => QRCode.create(url, { errorCorrectionLevel: 'H' }).modules);
+  const codes = urls.map(
+    (url) => QRCode.create(url, { errorCorrectionLevel: 'H', version: 5 }).modules,
+  );
   const { rect, text, logo, path, roman, layer, ellipse } = g;
   const colors = [blue, '#08795f', '#c44823'];
   function emblem(i) {
@@ -57,32 +59,30 @@ export function endCard(g) {
         6,
       );
     } else {
-      stroke(
-        [
-          [-14, -29],
-          [14, -29],
-        ],
-        6,
-      );
       stroke([
-        [-10, -29],
-        [-10, -10],
-        [-29, 21],
-        [-26, 27],
-        [26, 27],
-        [29, 21],
-        [10, -10],
-        [10, -29],
+        [-21, -29],
+        [7, -29],
+        [22, -14],
+        [22, 29],
+        [-21, 29],
+        [-21, -29],
       ]);
       stroke(
         [
-          [-19, 7],
-          [19, 7],
+          [7, -29],
+          [7, -14],
+          [22, -14],
         ],
         4,
       );
-      ellipse(-6, 17, 4, 4, paper);
-      ellipse(7, -1, 3, 3, paper);
+      for (const y of [-4, 6, 16])
+        stroke(
+          [
+            [-11, y],
+            [y === 16 ? 4 : 12, y],
+          ],
+          4,
+        );
     }
   }
   return (t) => {
@@ -101,7 +101,7 @@ export function endCard(g) {
     codes.forEach(({ size, data }, i) => {
       const x = 402 + 558 * i,
         y = 678,
-        s = i === 2 ? 9 : 11;
+        s = 12;
       layer(sat((t - 0.18 - 0.11 * i) / 0.42), x, y, () => {
         data.forEach((v, j) => {
           if (v)
@@ -114,7 +114,7 @@ export function endCard(g) {
             );
         });
         emblem(i);
-        roman(['Documentation', 'Source code', 'Experiments'][i], 0, 289, 50, ink);
+        roman(['Documentation', 'GitHub', 'Paper'][i], 0, 289, 50, ink);
       });
     });
   };

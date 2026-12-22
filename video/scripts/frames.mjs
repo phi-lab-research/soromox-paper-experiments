@@ -52,10 +52,11 @@ try {
       write: false,
     });
     await page.addScriptTag({ content: bundle.outputFiles[0].text });
-    await page.evaluate(
-      (d) => window.run(d),
-      data ? JSON.parse(fs.readFileSync('build/' + data + '.json')) : null,
-    );
+    const input = data ? JSON.parse(fs.readFileSync('build/' + data + '.json')) : null;
+    if (id === 'box' || id === 'cylinder') {
+      input.franka = JSON.parse(fs.readFileSync('build/franka.json'));
+    }
+    await page.evaluate((d) => window.run(d), input);
     const folder = '../paper_results/' + section + '/data/video';
     fs.mkdirSync(folder, { recursive: true });
     const fps = 24,
