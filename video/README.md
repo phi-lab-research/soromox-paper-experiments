@@ -64,7 +64,7 @@ the repository root, run `uv run python video/scripts/verify.py`.
 | Start | Scene | Visual sequence |
 | --- | --- | --- |
 | 0:00 | Title | SoRoMoX mark, paper title, authors and institutional logos |
-| 0:08 | Three applications | Track a tip, predict the arm and cube motion for alternative plans, and train a policy in parallel |
+| 0:08 | Three applications | Track a tip, push the box with the selected plan in view, and train a policy in parallel |
 | 0:20 | Control-Oriented Soft Robot Models | Section II |
 | 0:24 | Framework | Reveal the central robot models, computational capabilities and application case studies |
 | 0:34 | Models | Track the centerlines of the three model families as the arm deforms |
@@ -97,7 +97,7 @@ and a checkout of [SoRoMoX v0.8.0](https://github.com/phi-lab-research/soromox/t
 for the helicoidal example. From the repository root, set `SOROMOX_SOURCE` to
 that checkout. Set `FRANKA_ASSET` to the directory returned by
 `newton.utils.download_asset("franka_emika_panda")` in the paper rendering
-environment. The two push clips use its `urdf/fr3.urdf` and
+environment. All four planning clips use its `urdf/fr3.urdf` and
 `meshes/robot_arms/fr3/visual/`. The mesh cache stays in `video/build/`.
 
 ```sh
@@ -167,13 +167,15 @@ interpreting the animations.
   evaluations inside the integrator. The reverse pass adds the local loss gradient
   to the contribution from later samples. The impedance law follows the
   [operational space impedance controller in Section 2.3 of Stölzle (2025)](https://repository.tudelft.nl/file/File_dc3735b2-6bfe-43ce-8ddc-ed23c03b3f93#page=76).
-- **Planning**. The blue trajectories span cost ranks in the last iCEM
-  population. Both the introduction and the detailed planning sequence
-  animate predicted backbones, base translations and planar cube poses
-  across the full 500 ms horizon.
-  The optimizer predicts the cube's horizontal position and yaw. The solid cube
-  follows the recorded pose, including height and tilt. The introduction shows
-  two consecutive planning cycles starting at step 3 (zero based).
+- **Planning**. The opening follows the recorded box push from step 4 to
+  step 38 with the same three predictions as the complete pushes. The
+  planning explanation begins during contact at step 7 (zero based). It
+  uses the same close view and animates the full 500 ms horizon. Blue
+  samples span cost ranks in the last iCEM population. They fade at
+  selection, leaving the selected prediction in coral. The solid Franka
+  and tentacle advance by one 50 ms control interval before replanning.
+  Predicted box poses use horizontal position and yaw. The solid box
+  follows the recorded pose, including height and tilt.
   Both pushes start with a full view of the Franka. The cameras move
   together from 1.45 to 5.25 seconds into the shot, then hold on the contact.
   For each selected plan, the final pushes show the Franka, tentacle and

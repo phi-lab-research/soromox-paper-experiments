@@ -27,7 +27,7 @@ try {
       );
       continue;
     }
-    const showFranka = id === 'box' || id === 'cylinder';
+    const showFranka = src === 'video_planning';
     const page = await browser.newPage();
     page.on('pageerror', (e) => console.error(e));
     page.on('console', (m) => {
@@ -38,7 +38,7 @@ try {
         contents: `import {studio} from '../paper_results/rendering/video/studio.js';
           import {setup} from '../paper_results/${section}/code/${src}.js';
           window.run = (data) => {
-            const scene = studio(${w},${h}, { stencil: ${src === 'video_planning'} })
+            const scene = studio(${w},${h}, { stencil: ${showFranka} })
             const frame = setup(scene, data, '${id}')
             window.shot = (time) => {
               frame(time)

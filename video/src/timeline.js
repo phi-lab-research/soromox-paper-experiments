@@ -7,9 +7,9 @@ export const timeline = [
     'teaser',
     12,
     [
-      clip('tracking', 1, 10, 70, 302, 576, 324),
-      clip('shapePlans', 1, 10, 672, 302, 576, 324),
-      clip('population', 1, 10, 1274, 302, 576, 324),
+      clip('tracking', 1, 10, 70, 264, 576, 396),
+      clip('shapePlans', 1, 10, 672, 264, 576, 396),
+      clip('population', 1, 10, 1274, 264, 576, 396),
     ],
   ],
   ['provides', 4],
@@ -36,7 +36,7 @@ export const timeline = [
     'planning',
     33,
     [
-      clip('receding', 2, 16, 70, 188, 1012, 736),
+      clip('receding', 0, 18, 70, 188, 1012, 736),
       clip('box', 18, 15, 70, 232, 876, 658),
       clip('cylinder', 18, 15, 974, 232, 876, 658),
     ],

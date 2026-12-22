@@ -17,6 +17,8 @@ import {
 } from '../../paper_results/secVc_model_based_control/code/video_excerpt.js';
 import {
   cycle,
+  firstPushStep,
+  openingStep,
   objectVisibility,
   previewOpacity,
 } from '../../paper_results/secVf_sampling_based_mpc/code/video_cycle.js';
@@ -67,7 +69,7 @@ test('Replanning accelerates and always stays within the archived trajectory', (
   let t = 0,
     i = 0;
   while (t < shots.receding.seconds) {
-    assert.ok(i < 51);
+    assert.ok(firstPushStep + i < 51);
     if (i > 0) assert.ok(cycle(i) <= cycle(i - 1));
     t += cycle(i++);
   }
@@ -155,8 +157,16 @@ test('Controller comparison plays the two recorded excerpts in real time', () =>
 });
 
 test('Planning excerpts use the same rollout data and preserve separate executed trials', () => {
-  const intro = sequence('teaser').scenes[0].clips[1];
+  const clips = sequence('teaser').scenes[0].clips;
+  const intro = clips[1];
+  for (const { y, h } of clips) assert.deepEqual([y, h], [intro.y, intro.h]);
+  assert.equal(shots[intro.id].width * intro.h, shots[intro.id].height * intro.w);
+  assert.equal(openingStep(0), 4);
+  assert.equal(openingStep(intro.duration), 38);
+  assert.ok(openingStep(0) < firstPushStep && firstPushStep < openingStep(intro.duration));
   const [cycle, box, cylinder] = sequence('planning').scenes[0].clips;
+  assert.equal(cycle.start, 0);
+  assert.equal(cycle.duration, box.start);
   assert.equal(previewOpacity.length, 3);
   for (const [i, opacity] of previewOpacity.entries()) {
     assert.ok(opacity > 0 && opacity < (previewOpacity[i - 1] ?? 1));

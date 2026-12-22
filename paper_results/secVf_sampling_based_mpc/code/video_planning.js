@@ -1,20 +1,27 @@
-import { cycle, previewOpacity, objectVisibility } from './video_cycle.js';
+import {
+  cycle,
+  previewOpacity,
+  objectVisibility,
+  firstPushStep,
+  openingStep,
+} from './video_cycle.js';
 import { franka } from './video_franka.js';
 import { sample, clamp, mix, red, blue, gold, green } from '../../rendering/video/studio.js';
 export function setup(S, d, id) {
   const teaser = id === 'shapePlans',
-    planning = teaser || id === 'receding',
-    obj = planning ? 'box' : id,
+    planning = id === 'receding',
+    obj = planning || teaser ? 'box' : id,
     states = d[obj],
     goals = d[obj + 'Goal'],
     poses = d[obj + 'Pose'];
-  const moveArm = planning ? null : franka(S, d.franka, obj);
-  if (!planning) {
-    S.cam.fov = 34.5;
-    S.cam.updateProjectionMatrix();
-    S.renderer.shadowMap.type = S.T.PCFShadowMap;
-    S.light.shadow.radius = 5;
-  } else S.look([0.485, -0.834, 0.704], [0.1, -0.05, 0.195]);
+  const moveArm = franka(S, d.franka, obj, planning);
+  S.cam.fov = 34.5;
+  S.cam.updateProjectionMatrix();
+  S.renderer.shadowMap.type = S.T.PCFShadowMap;
+  S.light.shadow.radius = 5;
+  const closeEye = [0.49, -0.667, 0.548],
+    closeTarget = [0.074, -0.049, 0.193];
+  if (planning || teaser) S.look([0.51, -0.69, 0.575], [0.073, -0.049, 0.204]);
   // The gold object owns its silhouette, even where the projected prediction
   // has the same depth. Apply the mask to both faces and edge strokes.
   const outsideSolid = {
@@ -99,27 +106,22 @@ export function setup(S, d, id) {
       u = 0,
       f;
     if (planning) {
-      // The introduction follows two contact-rich cycles at a readable pace.
       let left = t;
-      if (teaser) {
-        k = 3 + Math.min(1, Math.floor(t / 5));
-        left = ((t % 5) / 5) * cycle(k);
-      }
-      while (k < states.length - 2 && left > cycle(k)) {
+      while (k + firstPushStep < states.length - 2 && left > cycle(k)) {
         left -= cycle(k);
         k++;
       }
       u = clamp(left / cycle(k));
+      k += firstPushStep;
       f = k + clamp((u - 0.72) / 0.28);
+    } else if (teaser) {
+      f = openingStep(t);
     } else {
       f = clamp(t / 14.85) * (states.length - 1);
       // Both views use the same camera clock, independent of replan count.
       const progress = clamp((t - 1.45) / 3.8);
       const zoom = progress ** 3 * (10 - 15 * progress + 6 * progress ** 2);
-      S.look(
-        mix([0.98, -0.92, 0.84], [0.49, -0.667, 0.548], zoom),
-        mix([0.22, 0.16, 0.32], [0.074, -0.049, 0.193], zoom),
-      );
+      S.look(mix([0.98, -0.92, 0.84], closeEye, zoom), mix([0.22, 0.16, 0.32], closeTarget, zoom));
     }
     const arm = sample(states, f),
       g = goals[Math.min(Math.floor(f), goals.length - 1)];
@@ -139,11 +141,16 @@ export function setup(S, d, id) {
         cubes = d.cubeForecasts[k];
       const h = clamp(u / 0.55) * (forecast[0].length - 1);
       const fade = clamp(u / 0.09) * (1 - clamp((u - 0.72) / 0.25));
+      // Distinguish the selected rollout while the predictions advance.
+      // Clear the other samples as the diagram reaches the selection step.
+      const alternatives = 1 - clamp((u - 0.55) / 0.1);
+      moveArm(f, h, fade);
       for (let i = forecast.length - 1; i >= 0 && fade > 0; i--) {
+        if (i > 0 && alternatives === 0) continue;
         const points = sample(forecast[i], h);
         const cube = sample(cubes[i], h);
         const selected = i === 0;
-        prediction(points, cube, selected, fade);
+        prediction(points, cube, selected, fade * (selected ? 1 : alternatives));
         if (selected && h > 0.1) {
           const trail = forecast[i].slice(0, Math.ceil(h)).map((x) => x[0]);
           trail.push(points[0]);

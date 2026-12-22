@@ -290,7 +290,7 @@ export function applications(g) {
       'Application Case Studies     /     Sampling-Based Model Predictive Control',
       'Receding-horizon planning with a soft tentacle',
     );
-    let u = Math.max(0, t - 2),
+    let u = t,
       k = 0;
     while (u > cycle(k)) u -= cycle(k++);
     const f = u / cycle(k);
@@ -319,8 +319,8 @@ export function applications(g) {
     legend('Selected plan', 1516, 879, orange);
     note(
       t < 7
-        ? 'The transparent shapes show predicted motion of the base, soft arm and cube.'
-        : 'After each action, the planner samples new trajectories from the updated state.',
+        ? 'The planner evaluates each candidate over a 500 ms horizon.'
+        : 'The controller applies the first 50 ms of the selected plan before replanning.',
     );
   }
   return {

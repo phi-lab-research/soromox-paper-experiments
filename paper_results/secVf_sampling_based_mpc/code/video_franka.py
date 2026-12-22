@@ -1,4 +1,4 @@
-"""Prepare the paper's display-only FR3 for the two executed push sequences."""
+"""Prepare the paper's display-only FR3 for the push sequences and planning explanation."""
 
 import argparse
 import base64
@@ -74,10 +74,10 @@ def poses(robot, targets, plans):
         q, links = solve(target, q)
         executed.append(links)
         if k < len(plans):
-            # Use the first three future samples (50, 100 and 150 ms).
+            # The planning explanation animates the full selected horizon.
             seed = q
             future = []
-            for mount in plans[k, 1:4]:
+            for mount in plans[k, 1:]:
                 seed, links = solve(mount, seed)
                 future.append(links)
             predicted.append(future)

@@ -1,6 +1,10 @@
+// The first slow cycle starts during contact in the archived box push.
+export const firstPushStep = 7;
+export const openingStep = (t) => 4 + 34 * Math.max(0, Math.min(1, t / 10));
+
 export function cycle(k) {
   return (
-    [5, 2.5, 1.5, 1, 0.8, 0.7, 0.6, 0.55, 0.5, 0.45, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4][k] ?? 0.4
+    [7, 2.5, 1.5, 1, 0.8, 0.7, 0.6, 0.55, 0.5, 0.45, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4, 0.4][k] ?? 0.4
   );
 }
 

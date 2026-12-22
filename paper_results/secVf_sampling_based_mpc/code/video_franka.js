@@ -1,7 +1,7 @@
 import { previewOpacity } from './video_cycle.js';
 
 // Each translucent arm shares the solid arm's geometry.
-export function franka({ T, scene }, { meshes, ...poses }, trial) {
+export function franka({ T, scene }, { meshes, ...poses }, trial, sweep = false) {
   const makeLinks = () => {
     const groups = Array.from({ length: 8 }, () => new T.Group());
     scene.add(...groups);
@@ -9,9 +9,9 @@ export function franka({ T, scene }, { meshes, ...poses }, trial) {
   };
   const links = makeLinks();
   const { executed, predicted } = poses[trial];
-  if (predicted.some((row) => row.length !== previewOpacity.length))
-    throw new Error('Regenerate the three Franka predictions with video_franka.py');
-  const ghosts = previewOpacity.map((opacity) => ({
+  if (predicted.some((row) => row.length !== 10))
+    throw new Error('Regenerate the full Franka horizon with video_franka.py');
+  const ghosts = (sweep ? [1] : previewOpacity).map((opacity) => ({
     links: makeLinks(),
     opacity: 0.64 * opacity,
     material: new T.MeshStandardMaterial({
@@ -57,23 +57,30 @@ export function franka({ T, scene }, { meshes, ...poses }, trial) {
   }
   const p = new T.Vector3(),
     q = new T.Quaternion();
-  return (f) => {
-    const k = Math.floor(f),
-      a = executed[k],
-      b = executed[Math.ceil(f)];
-    links.forEach((link, i) => {
-      link.position.fromArray(a[i]).lerp(p.fromArray(b[i]), f - k);
-      link.quaternion.fromArray(a[i], 3).slerp(q.fromArray(b[i], 3), f - k);
+  function place(groups, a, b, u) {
+    groups.forEach((link, i) => {
+      link.position.fromArray(a[i]).lerp(p.fromArray(b[i]), u);
+      link.quaternion.fromArray(a[i], 3).slerp(q.fromArray(b[i], 3), u);
     });
+  }
+  return (f, horizon, fade) => {
+    const k = Math.floor(f);
+    place(links, executed[k], executed[Math.ceil(f)], f - k);
     ghosts.forEach(({ links, material, opacity }, index) => {
-      const pose = predicted[k]?.[index];
-      material.opacity = opacity * Math.min(1, predicted.length - f);
-      links.forEach((link, i) => {
-        link.visible = !!pose;
-        if (!pose) return;
-        link.position.fromArray(pose[i]);
-        link.quaternion.fromArray(pose[i], 3);
-      });
+      const visible = k < predicted.length && (!sweep || fade > 0);
+      for (const link of links) link.visible = visible;
+      if (!visible) return;
+      if (sweep) {
+        // Interpolate the wrist at the same prediction time as the selected backbone.
+        const at = (i) => (i === 0 ? executed[k] : predicted[k][i - 1]);
+        const j = Math.floor(horizon);
+        place(links, at(j), at(Math.ceil(horizon)), horizon - j);
+        material.opacity = opacity * fade;
+      } else {
+        const pose = predicted[k][index];
+        place(links, pose, pose, 0);
+        material.opacity = opacity * Math.min(1, predicted.length - f);
+      }
     });
   };
 }

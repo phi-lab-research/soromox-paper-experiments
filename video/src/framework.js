@@ -50,7 +50,7 @@ export function framework(g) {
           'Parallel Reinforcement Learning',
         ][i],
         x,
-        246,
+        225,
         36,
       );
       flow(
@@ -81,7 +81,7 @@ export function framework(g) {
       t < 3.6
         ? 'Control, planning and learning require repeated evaluations of soft robot dynamics.'
         : t < 7.8
-          ? 'Each rollout predicts how the soft arm changes shape and moves the cube.'
+          ? 'The highlighted poses show the first 150 ms of the selected plan.'
           : 'The planner selects the lowest-cost sequence and applies its first action.',
     );
   }
