@@ -1,3 +1,4 @@
+import { setpoint } from './setpoint.js';
 import { gradient } from './gradient.js';
 import {
   iteration,
@@ -5,15 +6,13 @@ import {
   residualEnd,
 } from '../../paper_results/secVa_system_identification/code/video_windows.js';
 import { impedance } from './impedance.js';
-import { gold, blue, ink, gray, orange, green, line, sat } from './drawing.js';
+import { gold, blue, ink, gray, orange, line, sat } from './drawing.js';
 import D from '../assets/curves.json';
 import { cycle } from '../../paper_results/secVf_sampling_based_mpc/code/video_cycle.js';
 import { learning } from './learning.js';
 
 const wine = '#912b58',
-  teal = '#007960',
-  ochre = '#ae6a03';
-const controllerColors = [green, gray, ochre, wine, blue, orange];
+  teal = '#007960';
 const phase = (u, arr) => arr.filter((cut) => u >= cut).length;
 export function applications(g) {
   const { text, roman, flow, path, legend, node, arrow, chart, rect, note, layer, header } = g;
@@ -183,58 +182,20 @@ export function applications(g) {
     );
   }
   function control(t) {
-    if (t < 7) {
-      header(
-        'Application Case Studies     /     Model-based control',
-        'Feedback control in configuration space',
-      );
-      return method(
-        t,
-        ['Reference', 'Controller', 'PCS dynamics', 'Configuration'],
-        'Measured configuration and velocity',
-        'control',
-        'The controller can evaluate model terms at the current or desired state.',
-        'The five controllers use the same robot, gains, and reference.',
-        false,
-        1,
-      );
-    }
-    if (t < 22) {
-      const u = t - 7;
-      header(
-        'Application Case Studies     /     Model-based control',
-        u < 7.5 ? 'Setpoint regulation' : 'Trajectory tracking in configuration space',
-      );
-      ['PD', 'PID', 'Potential compensation', 'Feedforward', 'Computed torque'].forEach((v, i) =>
-        text(v, 256 + 352 * i, 201, 29, controllerColors[i + 1], '600'),
-      );
-      g.math('curvature', 548, 675, 32);
-      chart({
-        x: 180,
-        y: 720,
-        w: 1586,
-        h: 144,
-        title: 'Bending curvature',
-        xt: [0, 5, 10, 15, 20, 25, 30],
-        yt: [-15, 0, 15],
-        label: 'Time (s)',
-        until: 2 * u,
-        lines: [1, 2, 3, 4, 5, 0].map((i) => [
-          D.ky.map((q) => q[i]),
-          controllerColors[i],
-          i ? [] : [10, 7],
-          i ? 4 : 3,
-        ]),
-      });
-      legend('Reference', 1470, 680, teal, [10, 7]);
-      note(
-        u < 7.5
-          ? 'Potential compensation accounts for gravity and elasticity.'
-          : 'Computed torque gives the smallest tracking error in every strain coordinate.',
-      );
-      return;
-    }
-    return impedance(g, t - 22);
+    header(
+      'Application Case Studies     /     Model-based control',
+      'Feedback control in configuration space',
+    );
+    return method(
+      t,
+      ['Reference', 'Controller', 'PCS dynamics', 'Configuration'],
+      'Measured configuration and velocity',
+      'control',
+      'The controller can evaluate model terms at the current or desired state.',
+      'The three controllers use the same robot, reference and matched feedback gains.',
+      false,
+      1,
+    );
   }
   function gains(t) {
     header(
@@ -362,5 +323,14 @@ export function applications(g) {
         : 'After each action, the planner samples new trajectories from the updated state.',
     );
   }
-  return { identification, control, gains, contact, planning, learning: learning(g) };
+  return {
+    identification,
+    control,
+    setpoint: setpoint(g),
+    impedance: (t) => impedance(g, t),
+    gains,
+    contact,
+    planning,
+    learning: learning(g),
+  };
 }

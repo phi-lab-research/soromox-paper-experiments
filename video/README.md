@@ -78,7 +78,10 @@ the repository root, run `uv run python video/scripts/verify.py`.
 | 2:09 | GPU | Expand the helicoidal robot grid as aggregate throughput increases |
 | 2:25 | Application Case Studies | Section V |
 | 2:29 | Identification | Fit material properties, fit residuals per input, then predict residual forces from the tendon forces |
-| 3:01 | Control | Compare PD, PID, potential compensation, feedforward and computed torque, then show the impedance law alongside tip tracking |
+| 3:01 | Model-based control | Introduce configuration feedback and the model terms available to the controller |
+| 3:08 | Setpoint regulation | Compare PID feedback, potential compensation and computed torque on two setpoint changes |
+| 3:15 | Trajectory tracking | Follow the moving reference and compare signed bending curvature errors |
+| 3:23 | Operational-space impedance control | Show the wrench calculation alongside tip tracking |
 | 3:33 | Gain optimization | Trace the loss gradient to the PID gains and replay five optimization steps |
 | 4:04 | Contact | Compare nominal and constrained motion beside contact force and target distance |
 | 4:26 | Planning | Slow down one cycle, accelerate through replanning and show the full box and cylinder paths |
@@ -144,7 +147,11 @@ interpreting the animations.
   error trace measures marker RMSE on this input alone. This independent refit agrees
   with the saved fitted marker coordinates to within 1 mm. The final neural prediction and
   all four pooled RMSEs use the original 22-configuration evaluation.
-- **Control**. The comparison uses the common 30 s reference. The operational
+- **Control**. The three controllers share a 30 s reference. The comparison plays
+  two excerpts at real time, 1–8 s for regulation and 20–28 s for tracking.
+  The plots use the original simulation clock. The reported tracking RMSEs
+  cover the entire 15–30 s tracking phase. Use `npm run shots -- setpoint`
+  and `npm run render -- setpoint` to regenerate the comparison. The operational
   example uses the archived two-segment trajectory. Its tip positions are checked
   against the recorded poses. The tracking, planning and learning scenes share
   the Three.js studio, with colors taken from the paper palette. Gain responses at iterations

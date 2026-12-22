@@ -9,6 +9,12 @@ import {
   parameterEnd,
   residualEnd,
 } from '../../paper_results/secVa_system_identification/code/video_windows.js';
+import {
+  trialTime,
+  cut,
+  regulation,
+  tracking,
+} from '../../paper_results/secVc_model_based_control/code/video_excerpt.js';
 import { cycle } from '../../paper_results/secVf_sampling_based_mpc/code/video_cycle.js';
 
 test('The linear film covers the storyboard and closes on the title', () => {
@@ -120,4 +126,26 @@ test('Identification windows end on the plotted iteration and never run backward
     }
     assert.equal(last, end);
   }
+});
+
+test('Controller comparison plays the two recorded excerpts in real time', () => {
+  const { duration, scenes } = sequence('setpoint');
+  assert.deepEqual(regulation, [1, 8]);
+  assert.deepEqual(tracking, [20, 28]);
+  assert.equal(cut, 7);
+  assert.equal(duration, 15);
+  assert.equal(scenes[0].clips[0].duration, duration);
+  for (const fps of [24, 30]) {
+    for (let frame = 0; frame < duration * fps; frame++) {
+      const t = frame / fps;
+      assert.ok(Math.abs(trialTime(t) - (t < 7 ? 1 + t : 20 + (t - 7))) < 1e-10);
+    }
+  }
+  const { ky } = JSON.parse(fs.readFileSync('assets/curves.json'));
+  const ref = ky.slice(30, 241).map((row) => row[0]);
+  assert.deepEqual(
+    ref.filter((v, i) => i > 0 && v !== ref[i - 1]),
+    [14, -14],
+  );
+  assert.equal(ky.length, 901);
 });

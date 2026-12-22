@@ -17,11 +17,11 @@ const shot = (s, src, data, width, height, seconds) => ({
   seconds,
 });
 export const shots = {
+  setpoint: shot('c', 'video_setpoint', 'control', 2736, 570, 15),
   tracking: shot('c', 'video_tracking', 'tracking', 1280, 720, 10),
   receding: shot('f', 'video_planning', 'horizon', 1056, 768, 16),
   box: shot('f', 'video_planning', 'horizon', 960, 720, 15),
   cylinder: shot('f', 'video_planning', 'horizon', 960, 720, 15),
-  regulation: shot('c', 'video_controller', 'control', 1800, 432, 15),
   tuning: shot('d', 'video_tuning', 'gain', 1152, 680, 16),
   contact: shot('e', 'video_barrier', 'contact', 1200, 732, 12),
   identification: shot('id', 'video_markers', 'identification', 744, 808, 26),

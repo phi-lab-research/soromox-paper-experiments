@@ -19,6 +19,8 @@ const entries = {
   parallel: ['Capabilities', 'GPU parallelization'],
   identification: ['Application Case Studies', 'Identification and residual learning'],
   control: ['Application Case Studies', 'Model-based control'],
+  setpoint: ['Application Case Studies', 'Setpoint regulation and tracking'],
+  impedance: ['Application Case Studies', 'Operational-space impedance control'],
   gains: ['Application Case Studies', 'Control gain optimization'],
   contact: ['Application Case Studies', 'Safety-constrained control'],
   planning: ['Application Case Studies', 'Model predictive control'],

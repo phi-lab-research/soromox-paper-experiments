@@ -27,11 +27,9 @@ export const timeline = [
   ['parallel', 16, [clip('batching', 2, 14, 70, 184, 920, 728)]],
   ['cases', 4],
   ['identification', 32, [clip('identification', 6, 26, 70, 182, 688, 748)]],
-  [
-    'control',
-    32,
-    [clip('regulation', 7, 15, 80, 230, 1760, 422), clip('tracking', 22, 10, 70, 206, 954, 537)],
-  ],
+  ['control', 7],
+  ['setpoint', 15, [clip('setpoint', 0, 15, 48, 352, 1824, 380)]],
+  ['impedance', 10, [clip('tracking', 0, 10, 70, 206, 954, 537)]],
   ['gains', 31, [clip('tuning', 15, 16, 70, 286, 1064, 628)]],
   ['contact', 22, [clip('contact', 10, 12, 64, 264, 1040, 634)]],
   [
