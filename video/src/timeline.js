@@ -30,9 +30,9 @@ export const timeline = [
   [
     'control',
     32,
-    [clip('regulation', 7, 15, 80, 230, 1760, 422), clip('tracking', 22, 10, 70, 245, 1176, 662)],
+    [clip('regulation', 7, 15, 80, 230, 1760, 422), clip('tracking', 22, 10, 70, 206, 954, 537)],
   ],
-  ['gains', 25, [clip('tuning', 9, 16, 70, 286, 1064, 628)]],
+  ['gains', 31, [clip('tuning', 15, 16, 70, 286, 1064, 628)]],
   ['contact', 22, [clip('contact', 10, 12, 64, 264, 1040, 634)]],
   [
     'planning',

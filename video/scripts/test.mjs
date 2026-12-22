@@ -4,11 +4,16 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import { shots } from './shots.mjs';
 import { sequence, timeline, urls } from '../src/timeline.js';
+import {
+  iteration,
+  parameterEnd,
+  residualEnd,
+} from '../../paper_results/secVa_system_identification/code/video_windows.js';
 import { cycle } from '../../paper_results/secVf_sampling_based_mpc/code/video_cycle.js';
 
 test('The linear film covers the storyboard and closes on the title', () => {
   const { scenes, duration } = sequence();
-  assert.equal(duration, 354);
+  assert.equal(duration, 360);
   assert.equal(scenes[0].name, 'title');
   assert.equal(scenes.at(-1).name, 'credits');
   assert.equal(scenes[0].duration, scenes.at(-1).duration);
@@ -96,4 +101,23 @@ test('Execution speedups use the recorded paired samples for one PCS query', () 
     assert.equal(pair.max_abs_error, 0);
   }
   assert.ok(data.capture.max_abs_error_vs_jax < 1e-11);
+});
+
+test('Identification windows end on the plotted iteration and never run backward', () => {
+  const data = JSON.parse(fs.readFileSync('assets/curves.json'));
+  assert.deepEqual([parameterEnd, residualEnd], [70, 100]);
+  for (const [k, duration, end, trace] of [
+    [0, 9, parameterEnd, data.identify],
+    [1, 10, residualEnd, data.fit_trace],
+  ]) {
+    assert.ok(end < trace.length);
+    assert.equal(iteration(k, 0), 0);
+    let last = 0;
+    for (let frame = 0; frame < duration * 30; frame++) {
+      const value = iteration(k, frame / 30);
+      assert.ok(last <= value && value <= end);
+      last = value;
+    }
+    assert.equal(last, end);
+  }
 });

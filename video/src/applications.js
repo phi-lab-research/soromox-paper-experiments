@@ -1,3 +1,10 @@
+import { gradient } from './gradient.js';
+import {
+  iteration,
+  parameterEnd,
+  residualEnd,
+} from '../../paper_results/secVa_system_identification/code/video_windows.js';
+import { impedance } from './impedance.js';
 import { gold, blue, ink, gray, orange, green, line, sat } from './drawing.js';
 import D from '../assets/curves.json';
 import { cycle } from '../../paper_results/secVf_sampling_based_mpc/code/video_cycle.js';
@@ -24,7 +31,6 @@ export function applications(g) {
     const icons = {
       material: ['parameters', 'arm', 'markers', 'fit'],
       control: ['reference', 'feedback', 'arm', 'configuration'],
-      gains: ['gains', 'feedback', 'arm', 'loss'],
       barrier: ['reference', 'constraint', 'forces', 'arm'],
     }[equation];
     flow(labels, t, {
@@ -129,11 +135,11 @@ export function applications(g) {
         w: 830,
         h: 162,
         title: 'Identification loss',
-        xt: [0, 25, 50, 75, 99],
+        xt: [0, 10, 20, 30, 40, 50, 60, parameterEnd],
         yt: [0, 3.5, 7],
         label: 'Optimization iteration',
-        until: 99 * sat((v - 1) / 7.2),
-        lines: [[D.identify.map((x) => x * 1000), blue]],
+        until: iteration(0, v),
+        lines: [[D.identify.slice(0, parameterEnd + 1).map((x) => x * 1000), blue]],
       });
     } else {
       if (k === 1) {
@@ -144,15 +150,15 @@ export function applications(g) {
           w: 830,
           h: 162,
           title: 'Marker RMSE for one input (mm)',
-          xt: [0, 75, 150, 225, 299],
+          xt: [0, 20, 40, 60, 80, residualEnd],
           yt: [0, 5, 10, 15, 20],
           label: 'Optimization iteration',
-          until: 299 * sat((v - 1) / 8),
-          lines: [[D.fit_trace, orange]],
+          until: iteration(1, v),
+          lines: [[D.fit_trace.slice(0, residualEnd + 1), orange]],
         });
       } else {
         g.math('network', 1586, 623, 38);
-        text('Pooled marker RMSE', 829, 623, 34, ink, '600', 'left');
+        text('Final pooled marker RMSE', 829, 623, 34, ink, '600', 'left');
         [D.rmse[0], D.rmse[1], D.fitted, D.rmse[2]].forEach((err, j) => {
           let y = 693 + 67 * j;
           text(stages[j], 829, y, 32, ink, '500', 'left');
@@ -170,7 +176,7 @@ export function applications(g) {
     }
     note(
       [
-        'Identifying the material parameters reduces pooled marker RMSE from 49.8 to 19.3 mm.',
+        'Marker errors guide the updates to Young’s modulus, Poisson’s ratio and density.',
         'For each input, SoRoMoX differentiates the marker loss with respect to the residual forces.',
         'The network learns to predict the fitted residual forces from tendon tensions.',
       ][k],
@@ -228,46 +234,15 @@ export function applications(g) {
       );
       return;
     }
-    header(
-      'Application Case Studies     /     Model-based control',
-      'Operational-space impedance control',
-    );
-    const v = t - 22;
-    flow(['Desired pose', 'Tip wrench', 'Generalized forces'], v, {
-      x: 172,
-      y: 206,
-      width: 960,
-      size: 28,
-      h: 62,
-      gap: 64,
-    });
-    [
-      ['Position RMSE', '2.84 mm'],
-      ['Orientation RMSE', '2.29°'],
-    ].forEach(([a, b], j) => {
-      layer(sat((v - 1 - j * 2) / 0.6), 0, 0, () => {
-        text(a, 1552, 362 + 271 * j, 38, gray);
-        roman(b, 1552, 465 + 271 * j, 82, blue);
-      });
-    });
-    note('The tip Jacobian maps a desired wrench to generalized forces.');
+    return impedance(g, t - 22);
   }
   function gains(t) {
     header(
       'Application Case Studies     /     Control gain optimization',
       'Differentiation through closed-loop dynamics',
     );
-    if (t < 9)
-      return method(
-        t,
-        ['Feedback gains', 'Controller', 'PCS simulation', 'Trajectory loss'],
-        'Backpropagate through the closed loop',
-        'gains',
-        'The optimization variables are the diagonal entries of the three gain matrices.',
-        'SoRoMoX differentiates the simulated response with respect to the controller gains.',
-        true,
-      );
-    const u = t - 9,
+    if (t < 15) return gradient(g, t);
+    const u = t - 15,
       j = phase(u, [2.5, 5, 7.5, 10]),
       step = D.gain.steps[j];
     roman('Initial gains', 333, 232, 43);

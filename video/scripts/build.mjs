@@ -41,7 +41,17 @@ const formulas = Object.entries(JSON.parse(fs.readFileSync('assets/formulas.json
       ['motion', 'material', 'control', 'gains', 'barrier', 'analytical', 'terms'].includes(name) ||
       name.startsWith('gain')
         ? '#006BA6'
-        : name === 'gradients'
+        : [
+              'gradients',
+              'ctlAdj',
+              'kinAdj',
+              'dynAdj',
+              'lossAdj',
+              'dCost',
+              'dDyn',
+              'dCtl',
+              'dKin',
+            ].includes(name)
           ? '#b93816'
           : '#152637';
     const filename = 'tex-' + name + '.svg';

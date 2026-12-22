@@ -1,12 +1,13 @@
-import { gold, blue, red, clamp, sample } from '../../rendering/video/studio.js';
+import { iteration } from './video_windows.js';
+import { gold, blue, red, sample } from '../../rendering/video/studio.js';
 export function setup(S, d) {
   S.look([0.07, -0.76, -0.08], [0.07, 0, -0.141]);
   return (t) => {
     const k = t < 9 ? 0 : t < 19 ? 1 : 2;
     // Physical parameter iterates, followed by the running best force estimates.
-    const f =
-      k === 0 ? clamp((t - 1) / 7.2) * 99 : 100 + clamp((t - 10) / 8) * (d.fit.steps.length - 1);
-    const r = k === 2 ? d.rows[k] : { body: sample(d.fit.body, f), markers: sample(d.fit.markers, f) };
+    const f = k === 0 ? iteration(0, t) : d.loss.length + iteration(1, t - 9);
+    const r =
+      k === 2 ? d.rows[k] : { body: sample(d.fit.body, f), markers: sample(d.fit.markers, f) };
     S.base([0, 0, 0], 0.038, [0, 0, -1]);
     S.rod(r.body, 0.028, red, 0.68, 0.008);
     d.measured.forEach((p, i) => {

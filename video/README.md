@@ -1,6 +1,6 @@
 # SoRoMoX video attachment
 
-The silent attachment runs for 5 min 54 s at 1920 × 1080 and 30 fps.
+The silent attachment runs for 6 min at 1920 × 1080 and 30 fps.
 Run `npm ci` and `npm run render` here to generate `Storyboard.html` and
 `SoRoMoX.mp4`. Keep them together and open the HTML file for chapter
 selection and replay controls. The 12 generated clips and the finished film
@@ -78,13 +78,13 @@ the repository root, run `uv run python video/scripts/verify.py`.
 | 2:09 | GPU | Expand the helicoidal robot grid as aggregate throughput increases |
 | 2:25 | Application Case Studies | Section V |
 | 2:29 | Identification | Fit material properties, fit residuals per input, then predict residual forces from the tendon forces |
-| 3:01 | Control | Compare PD, PID, potential compensation, feedforward and computed torque, then track the desired tip pose |
-| 3:33 | Gain optimization | Replay responses at five iterations with the initial response and loss for comparison |
-| 3:58 | Contact | Compare nominal and constrained motion beside contact force and target distance |
-| 4:20 | Planning | Slow down one cycle, accelerate through replanning and show the full box and cylinder paths |
-| 4:53 | Reinforcement learning | Animate PPO, fill the view with robots and compare matched replays against the measured training curves |
-| 5:33 | Software | Installation command and QR codes for documentation, source and experiments |
-| 5:46 | Title | Repeat the opening frame sequence |
+| 3:01 | Control | Compare PD, PID, potential compensation, feedforward and computed torque, then show the impedance law alongside tip tracking |
+| 3:33 | Gain optimization | Trace the loss gradient to the PID gains and replay five optimization steps |
+| 4:04 | Contact | Compare nominal and constrained motion beside contact force and target distance |
+| 4:26 | Planning | Slow down one cycle, accelerate through replanning and show the full box and cylinder paths |
+| 4:59 | Reinforcement learning | Animate PPO, fill the view with robots and compare matched replays against the measured training curves |
+| 5:39 | Software | Installation command and QR codes for documentation, source and experiments |
+| 5:52 | Title | Repeat the opening frame sequence |
 
 ## Regenerate the simulation clips
 
@@ -138,8 +138,9 @@ interpreting the animations.
   example for illustration. The chart uses the separate single-segment GVS
   throughput benchmark, normalized to one GPU rollout.
 - **Identification**. The material fit uses the eight calibration inputs and
-  checks all 100 losses against the archive. The force fit for input 18
-  shows the best objective so far across 300 Adam updates. The synchronized
+  checks all 100 losses against the archive. The animation shows iterations 0–70.
+  For input 18, the force fit shows the best estimate through iteration 100.
+  Playback accelerates through the initial plateau. The synchronized
   error trace measures marker RMSE on this input alone. This independent refit agrees
   with the saved fitted marker coordinates to within 1 mm. The final neural prediction and
   all four pooled RMSEs use the original 22-configuration evaluation.
