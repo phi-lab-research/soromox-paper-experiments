@@ -23,7 +23,8 @@ for (const [family, weight, file] of [
 ]) {
   const name = family + weight + '.woff2';
   copy('node_modules/' + file + '.woff2', name);
-  fonts += '@font-face{font-family:' + family + ';font-weight:' + weight + ';src:url("' + name + '")}';
+  fonts +=
+    '@font-face{font-family:' + family + ';font-weight:' + weight + ';src:url("' + name + '")}';
 }
 const logos = ['soromox', 'mit', 'delft', 'khalifa'].map((n) => {
   copy('assets/' + n + '.png', n + '.png');
@@ -37,14 +38,12 @@ const formulas = Object.entries(JSON.parse(fs.readFileSync('assets/formulas.json
       .split(' ')
       .map(Number);
     const color =
-      ['motion', 'material', 'control', 'gains', 'barrier', 'analytical'].includes(name) ||
+      ['motion', 'material', 'control', 'gains', 'barrier', 'analytical', 'terms'].includes(name) ||
       name.startsWith('gain')
         ? '#006BA6'
-        : name === 'terms'
-          ? '#08785b'
-          : name === 'gradients'
-            ? '#b93816'
-            : '#152637';
+        : name === 'gradients'
+          ? '#b93816'
+          : '#152637';
     const filename = 'tex-' + name + '.svg';
     const source = svg
       .replace('<svg ', '<svg fill="' + color + '" ')
@@ -54,7 +53,15 @@ const formulas = Object.entries(JSON.parse(fs.readFileSync('assets/formulas.json
       );
     fs.writeFileSync(path.join(folder, filename), source);
     return (
-      '<img hidden id="tex-' + name + '" data-w="' + w + '" data-h="' + h + '" src="' + filename + '">'
+      '<img hidden id="tex-' +
+      name +
+      '" data-w="' +
+      w +
+      '" data-h="' +
+      h +
+      '" src="' +
+      filename +
+      '">'
     );
   },
 );

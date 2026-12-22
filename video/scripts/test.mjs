@@ -8,7 +8,7 @@ import { cycle } from '../../paper_results/secVf_sampling_based_mpc/code/video_c
 
 test('The linear film covers the storyboard and closes on the title', () => {
   const { scenes, duration } = sequence();
-  assert.equal(duration, 341);
+  assert.equal(duration, 354);
   assert.equal(scenes[0].name, 'title');
   assert.equal(scenes.at(-1).name, 'credits');
   assert.equal(scenes[0].duration, scenes.at(-1).duration);
@@ -66,10 +66,34 @@ test('Plots cover the reported ranges and use minutes', () => {
   assert.ok(d.fit_trace.at(-1) < d.fit_trace[0]);
   assert.equal(d.fitted.toFixed(1), '6.6');
   assert.equal(d.throughput.at(-1), 679.7);
+  assert.equal(d.reverse.pcs.state_jacrev.toFixed(1), '19.0');
+  assert.equal(d.reverse.gvs.state_jacrev.toFixed(1), '26.9');
+  assert.equal(d.reverse.pcs.rollout_gradient.toFixed(2), '1.84');
+  assert.equal(d.reverse.gvs.rollout_gradient.toFixed(2), '1.41');
   assert.deepEqual(d.gain.steps, [0, 1, 4, 15, 99]);
   assert.deepEqual(d.minutes, [0, 3, 6, 10, 20]);
   assert.deepEqual(
     Object.values(d.learning).map((v) => Math.round(v.at(-1)[0])),
     [422, 679, 51],
   );
+});
+
+test('Execution speedups use the recorded paired samples for one PCS query', () => {
+  const data = JSON.parse(
+    fs.readFileSync('../paper_results/secIV_model_evaluation/data/drl_lambda_dual.json'),
+  );
+  assert.equal(data.query, 'PCS.dynamics_terms');
+  assert.equal(data.segments, 2);
+  assert.equal(data.precision, 'float64');
+  for (const pair of [data.jit, data.capture]) {
+    const medians = [pair.baseline_us, pair.optimized_us].map((samples) => {
+      assert.equal(samples.length, 101);
+      assert.ok(samples.every((v) => Number.isFinite(v) && v > 0));
+      return samples.sort((a, b) => a - b)[50];
+    });
+    assert.deepEqual(medians, pair.median_us);
+    assert.equal(pair.speedup, medians[0] / medians[1]);
+    assert.equal(pair.max_abs_error, 0);
+  }
+  assert.ok(data.capture.max_abs_error_vs_jax < 1e-11);
 });

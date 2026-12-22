@@ -23,6 +23,9 @@ export function learning({ header, flow, text, roman, chart, legend, note, path,
       if (t < 7) {
         flow(['Policy', 'Parallel PCS|environments', 'Trajectories', 'PPO update'], t, {
           y: 410,
+          h: 208,
+          size: 32,
+          icons: ['network', 'population', 'paths', 'update'],
           loop: 'Updated policy',
           period: 1.1,
         });
@@ -97,6 +100,8 @@ export function learning({ header, flow, text, roman, chart, legend, note, path,
       roman('Up to 8×', 1542, 628, 92, blue);
       text('faster policy training', 1542, 720, 42);
     });
-    note('GPU training with SoRoMoX takes about 51 minutes versus 7 hours with PyElastica on the CPU.');
+    note(
+      'GPU training with SoRoMoX takes about 51 minutes versus 7 hours with PyElastica on the CPU.',
+    );
   };
 }

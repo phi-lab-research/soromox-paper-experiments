@@ -1,5 +1,6 @@
 // Durations and clip in-points are in seconds. Layout uses a 1920 × 1080 stage.
 const clip = (id, start, duration, x, y, w, h) => ({ id, start, duration, x, y, w, h });
+export const evaluationSeconds = 12;
 export const timeline = [
   ['title', 8],
   [
@@ -17,7 +18,11 @@ export const timeline = [
   ['interface', 4],
   ['python', 12],
   ['performance', 4],
-  ['compile', 23, [clip('agreement', 11, 12, 70, 188, 798, 722)]],
+  [
+    'compile',
+    2 * evaluationSeconds + 12,
+    [clip('agreement', 2 * evaluationSeconds, 12, 70, 188, 798, 722)],
+  ],
   ['autodiff', 21],
   ['parallel', 16, [clip('batching', 2, 14, 70, 184, 920, 728)]],
   ['cases', 4],

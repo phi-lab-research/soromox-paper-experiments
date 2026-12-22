@@ -1,3 +1,5 @@
+import { evaluationSeconds } from './timeline.js';
+import { evaluation } from './evaluation.js';
 import { overview } from './overview.js';
 import { sat, ink, orange, blue, gray, line } from './drawing.js';
 import D from '../assets/curves.json';
@@ -22,7 +24,7 @@ export function framework(g) {
     note,
   } = g;
   function title() {
-    logo('soromox', 960, 157, 464, 286);
+    logo('soromox', 973, 150, 440, 266);
     roman('Fast, Differentiable, and Scalable Continuum Soft Robot Models', 960, 370, 60);
     roman('for Control, Optimization, and Learning', 960, 447, 60);
     const authors = [
@@ -33,14 +35,24 @@ export function framework(g) {
     ];
     authors.forEach((v, i) => text(v, 960, 551 + 50 * i, 37));
     text('* Equal contribution        † Joint last authors', 960, 780, 28, gray);
-    logo('delft', 431, 922, 425, 216);
-    logo('mit', 964, 928, 332, 108);
-    logo('khalifa', 1484, 928, 436, 140);
+    // Center the visible marks, accounting for the transparent margins and Delft flame.
+    logo('delft', 431, 904, 436, 238);
+    logo('mit', 964, 929, 330, 108);
+    logo('khalifa', 1489, 923, 457, 142);
   }
   function teaser(t) {
-    header('SoRoMoX', 'Control, optimization, and learning');
+    header('SoRoMoX', 'Control, Planning, and Learning with Soft Robots');
     positions.forEach((x, i) => {
-      roman(['Trajectory tracking', 'Contact planning', 'Reinforcement learning'][i], x, 246, 44);
+      roman(
+        [
+          'Model-Based Control',
+          'Sampling-Based Motion Planning',
+          'Parallel Reinforcement Learning',
+        ][i],
+        x,
+        246,
+        36,
+      );
       flow(
         [
           ['Controller', 'Robot'],
@@ -51,11 +63,16 @@ export function framework(g) {
         {
           x: x - 258,
           width: 516,
-          y: 742,
+          y: 755,
           period: 1.45,
           loop: ['State feedback', 'Updated state', 'Policy update'][i],
           size: 30,
-          h: 82,
+          h: 118,
+          icons: [
+            ['feedback', 'arm'],
+            ['paths', 'plan'],
+            ['network', 'population'],
+          ][i],
           gap: 86,
         },
       );
@@ -64,10 +81,9 @@ export function framework(g) {
   }
   function model(t) {
     header('Models', 'Control-oriented soft robot models');
+    const bend = (u) => 0.98 * Math.sin(Math.max(0, u - 1) * 0.62) ** 2;
     positions.forEach((x, k) => {
-      layer(sat((t - 0.65 * k) / 0.6), x - 44, 614, () =>
-        rod(k, 0.61 - 0.38 * Math.cos((t - 0.65 * k) * 0.98)),
-      );
+      layer(sat((t - 0.65 * k) / 0.6), x - 44, 614, () => rod(k, bend(t - 0.65 * k), t - 0.65 * k));
       roman(models[k], x, 716, 42);
       layer(sat((t - 3.7 - k * 1.4) / 0.6), 0, 0, () =>
         text(
@@ -83,7 +99,7 @@ export function framework(g) {
     note('The generalized coordinates describe the deformation of the robot.');
   }
   function python(t) {
-    header('Getting Started and User Interface', 'A common Python interface');
+    header('A Common Python Interface', 'Kinematics, dynamics, and actuation');
     const rows = [
       'robot = PCS.from_links(links)',
       'q = jnp.zeros(robot.num_coordinates)',
@@ -124,100 +140,10 @@ export function framework(g) {
     });
     note('Controllers can query individual model terms at any configuration.');
   }
-  function graph(t, y, warp) {
-    if (t < 0) return;
-    const col = warp ? '#08785b' : blue;
-    const title = warp
-      ? 'Warp     CUDA graph capture for GVS dynamics'
-      : 'JAX     Just-in-time compilation of PCS kinematics';
-    const names = warp
-      ? ['Sample strain|along the rod', 'Propagate body|velocities', 'Assemble inertia|and forces']
-      : ['Evaluate segment|strains', 'Compute segment|transforms', 'Compose|transforms'];
-    const outputs = warp ? ['Dynamics terms', 'terms'] : ['Tip pose', 'tip'];
-    const pass = t < 3.35 ? t / 0.8 : ((t - 3.35) % 1.85) * 2.3;
-    layer(sat(t / 0.3), 0, 0, () => {
-      g.miniature(183, y + 125, warp ? 2 : 1, 0.62 - 0.34 * Math.cos(t * 1.7));
-      text(title, 376, y - 145, 38, ink, '600', 'left');
-      g.math(warp ? 'state' : 'configuration', 403, y, 47);
-      const x0 = 523,
-        dx = 344,
-        w = 280;
-      const progress = sat((t - 2.3) / 0.83);
-      if (progress > 0) {
-        // Close the boundary around the sequence before replay.
-        for (const sign of [-1, 1]) {
-          const x = 1008,
-            y1 = y - 78;
-          path(
-            [
-              [x, y1],
-              [x + sign * 515 * sat(progress * 2.4), y1],
-              [x + sign * 515 * sat(progress * 2.4), y1 + 156 * sat((progress - 0.42) / 0.16)],
-              [
-                x + sign * 515 * (1 - sat((progress - 0.58) / 0.42)) * sat(progress * 2.4),
-                y1 + 156 * sat((progress - 0.42) / 0.16),
-              ],
-            ],
-            col,
-            3,
-          );
-        }
-      }
-      names.forEach((s, i) => {
-        const x = x0 + i * dx;
-        arrow(
-          [
-            [i ? x - dx + w : 463, y],
-            [x - 3, y],
-          ],
-          pass - i,
-          col,
-        );
-        node(s, x + w / 2, y, w, pass > i + 0.35 && pass < i + 1.7, 31, col, 106);
-      });
-      arrow(
-        [
-          [1491, y],
-          [1582, y],
-        ],
-        pass - 3,
-        col,
-      );
-      text(outputs[0], 1707, y - 32, 32, gray);
-      g.math(outputs[1], 1707, y + 37, 48);
-      text(
-        t < 2.3
-          ? warp
-            ? 'Launch dynamics kernels'
-            : 'Trace forward kinematics'
-          : t < 3.35
-            ? warp
-              ? 'Capture CUDA graph'
-              : 'Compile numerical operations'
-            : warp
-              ? 'Replay the graph for each new state'
-              : 'Evaluate the compiled function for each new configuration',
-        1008,
-        y + 128,
-        31,
-        col,
-      );
-    });
-  }
   function compile(t) {
-    if (t < 11) {
-      header('Computational Performance Evaluation', 'Compiling soft robot kinematics and dynamics');
-      graph(t, 370, false);
-      graph(t - 5.6, 765, true);
-      note(
-        t < 5.6
-          ? 'The tip pose follows from the product of the segment transforms.'
-          : 'Warp reuses the kernel sequence as the strain and velocity change.',
-      );
-      return;
-    }
-    header('Computational Performance Evaluation', 'Sequential simulation on the CPU');
-    let u = t - 11,
+    if (t < 2 * evaluationSeconds) return evaluation(g, t);
+    header('Computational Capabilities and Performance', 'Sequential simulation on the CPU');
+    let u = t - 2 * evaluationSeconds,
       j = Math.min(3, Math.floor(u / 3));
     legend('SoRoSim', 185, 938, blue, [12, 8]);
     legend('SoRoMoX', 501, 938, orange);
@@ -241,13 +167,17 @@ export function framework(g) {
     note('SoRoMoX simulates the planar PCS model 26.4 times faster than SoRoSim.');
   }
   function autodiff(t) {
-    header('Computational Performance Evaluation', 'Automatic differentiation of a simulation');
-    const xs = [236, 705, 1190, 1660];
-    const labels = ['Inputs', 'Forward dynamics', 'Integration', 'Loss'];
+    header(
+      'Computational Capabilities and Performance',
+      'Automatic differentiation of a simulation',
+    );
+    const jac = t >= 17.5;
+    const xs = jac ? [236, 705] : [236, 705, 1190, 1660];
+    const labels = [jac ? 'State' : 'Inputs', 'Forward dynamics', 'Integration', 'Loss'];
     xs.forEach((x, i) => {
       node(labels[i], x, 340, 334, i === 1 && t >= 8, 34);
-      g.math(['inputs', 'dynamics', 'trajectory', 'loss'][i], x, 226, 52);
-      if (i < 3)
+      g.math([jac ? 'state' : 'inputs', 'dynamics', 'trajectory', 'loss'][i], x, 226, 52);
+      if (i < xs.length - 1)
         arrow(
           [
             [x + 167, 340],
@@ -267,6 +197,7 @@ export function framework(g) {
           ],
           back / 1.02,
           orange,
+          true,
         );
         if (t >= 10.7 && t < 14) {
           const replay = (t - 10.7 - (3 - i) * 0.91) / 0.9;
@@ -277,7 +208,9 @@ export function framework(g) {
     });
     layer(sat(t - 4.4), 0, 0, () =>
       text(
-        'Reverse mode propagates sensitivities from the loss to the inputs.',
+        t < 17.5
+          ? 'Reverse mode propagates sensitivities from the loss to the inputs.'
+          : 'Each reverse pass computes one row of the state Jacobian.',
         1080,
         549,
         34,
@@ -286,7 +219,7 @@ export function framework(g) {
     );
     layer(sat((t - 8) / 0.5), 0, 0, () => {
       node('Analytical derivative', 705, 476, 330, true, 27, blue, 60);
-      g.math('gradients', 240, 548, 38);
+      if (!jac) g.math('gradients', 240, 548, 38);
       roman('Analytical derivative of the dynamics', 705, 673, 48);
       g.math('analytical', 705, 770, 59);
       g.math('forces', 705, 877, 39);
@@ -300,9 +233,35 @@ export function framework(g) {
         line,
         2,
       );
-      text('Full state Jacobian', 1510, 666, 39);
-      text('Forward mode speedup over JAX', 1510, 730, 31, gray);
-      roman('PCS   27.3×     GVS   28.3×', 1510, 820, 43, blue);
+
+      // Expand the single reverse pass into successive Jacobian rows.
+      if (jac)
+        layer(sat((t - 17.5) / 0.45), 0, 0, () => {
+          roman('State Jacobian', 1498, 233, 46);
+
+          arrow(
+            [
+              [1354, 340],
+              [880, 340],
+            ],
+            sat((t - 17.7) / 0.65),
+            orange,
+            true,
+          );
+          for (let row = 0; row < 6; row++) {
+            const v = sat((t - 17.65 - row * 0.32) / 0.3);
+            for (let j = 0; j < 12; j++)
+              rect(1363 + j * 25, 302 + row * 13, 20, 9, j < 12 * v ? blue : line);
+          }
+        });
+      layer(sat(Math.abs(t - 17.5) / 0.3), 0, 0, () => {
+        text('Maximum speedup of analytical', 1510, 637, 33, gray);
+        text('derivatives over JAX autodiff', 1510, 681, 33, gray);
+        roman(jac ? 'Full state Jacobian' : 'Rollout loss gradient', 1510, 764, 44);
+        const metric = jac ? 'state_jacrev' : 'rollout_gradient';
+        const speed = (system) => D.reverse[system][metric].toFixed(jac ? 1 : 2);
+        roman(`PCS   ${speed('pcs')}×     GVS   ${speed('gvs')}×`, 1510, 850, 43, blue);
+      });
     });
     note(
       t < 3.6
@@ -310,14 +269,20 @@ export function framework(g) {
         : t < 8
           ? 'The chain rule gives the loss gradient through every integration step.'
           : t < 14
-            ? 'JAX composes the analytical derivative with the remaining automatic derivatives.'
-            : 'Rollout loss gradients and Jacobian products accelerate by about 1.2–1.8×.',
+            ? 'Analytical derivatives compose with automatic differentiation throughout the simulation.'
+            : t < 17.5
+              ? 'A reverse pass computes the gradient of the rollout loss.'
+              : 'Repeated reverse passes give the full state Jacobian of the forward dynamics.',
     );
   }
   function parallel(t) {
-    header('Computational Performance Evaluation', 'Parallel simulation on the GPU');
+    header('Computational Capabilities and Performance', 'Parallel simulation on the GPU');
     const a = Math.min(10, Math.max(0, (t - 3.6) / 1.05));
     const k = Math.floor(a);
+    // Pause at each measured point. Hide the readout between samples.
+    const step = a - k;
+    const move = sat((step - 0.68) / 0.32);
+    const opacity = k === 10 ? 1 : sat(Math.min(k === 0 ? 1 : step / 0.12, (0.68 - step) / 0.12));
     chart({
       x: 1136,
       y: 334,
@@ -329,9 +294,9 @@ export function framework(g) {
       yt: [0, 200, 400, 600, 800],
       label: 'Parallel rollouts',
       lines: [[D.throughput, blue]],
-      until: a,
+      until: k + move,
     });
-    roman(D.throughput[k].toFixed(1) + '×', 1468, 878, 85, blue);
+    layer(opacity, 0, 0, () => roman(D.throughput[k].toFixed(1) + '×', 1468, 878, 85, blue));
     note('The GVS benchmark compares aggregate throughput with a single GPU rollout.');
   }
   return {

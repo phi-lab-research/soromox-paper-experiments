@@ -55,38 +55,29 @@ def radial(frame, sides, phase=0):
 
 def scene(viewer, poses, frame):
     m = np.clip((frame / 24 - 1.6) / 1.05, 0, 10)
-    side = 2 ** (m / 2)
+    # Add neighbours around a fixed front row and fill the studio behind it.
+    # No global recentering or changes in tessellation as the population grows.
     n = round(2**m)
-    # Fill each new row and column without rearranging any previous robot.
+    x, y = np.meshgrid(np.arange(-16, 16), np.arange(-2, 30))
+    order = np.argsort((x**2 + y**2 + 20 * (y < 0)).ravel(), kind="stable")[:n]
     i = np.arange(n)
-    row = np.floor(np.sqrt(i))
-    k = i - row**2
-    offset = np.column_stack(
-        (
-            np.minimum(k, row),
-            np.maximum(row, k) - np.where(k < row, 0, row),
-            np.zeros(n),
-        )
-    )
-    offset[:, :2] = (offset[:, :2] - (side - 1) / 2) * 0.36
-    # Real configurations from different phases of a single continuous rollout.
+    offset = np.column_stack((x.ravel()[order], y.ravel()[order], np.zeros(n))) * 0.36
     pose = poses[60 + frame + (i * 37) % 106].copy()
     pose[..., 3] += offset[:, None, :]
-    distance = (0.98 + 0.46 * (side - 1)) / (
-        2 * np.tan(np.deg2rad(viewer.camera.fov / 2))
-    )
-    angle = np.deg2rad(13 + 3.3 * m)
-    target = np.array([0, 0, 0.315])
+    u = np.clip((frame / 24 - 2.6) / 10.6, 0, 1)
+    ease = u * u * (3 - 2 * u)
+    distance = (0.98 + 1.55 * ease) / (2 * np.tan(np.deg2rad(viewer.camera.fov / 2)))
+    angle = np.deg2rad(12 + 1.8 * ease)
+    target = np.array([0, 0.22 * ease, 0.315 + 0.13 * ease])
     look_at(
         viewer,
         target
         + distance
-        * np.array([0.32 * np.cos(angle), -0.9474 * np.cos(angle), np.sin(angle)]),
+        * np.array([0.18 * np.cos(angle), -0.98367 * np.cos(angle), np.sin(angle)]),
         target,
     )
 
-    sides = 32 if n < 32 else 16 if n < 180 else 10
-    stride = 1 if n < 32 else 2 if n < 180 else 5
+    sides, stride = 16, 2
     body = pose[:, ::stride]
     surface(
         viewer,
@@ -95,7 +86,7 @@ def scene(viewer, poses, frame):
         PAPER_STUDIO.robot,
     )
     # Windings follow each material frame. At long range they merge into the sleeve.
-    strand = pose[:, ::stride]
+    strand = pose[:96, ::stride]
     winding = np.arange(0, 121, stride)[None, None, :, None] * (18 * np.pi / 120)
     phase = (
         winding * np.array([1, -1, 1, -1, 1, -1])[None, :, None, None]
@@ -139,7 +130,7 @@ def main():
     parser.add_argument("data", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--frames", type=int, nargs="+", default=range(336))
-    parser.add_argument("--samples", type=int, default=16)
+    parser.add_argument("--samples", type=int, default=64)
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     poses = np.load(args.data)["poses"]
@@ -149,7 +140,7 @@ def main():
         headless=True,
         fps=24,
         samples_per_pixel=args.samples,
-        backdrop_start=9.0,
+        backdrop_start=14.0,
     )
     model = newton.ModelBuilder().finalize(device="cuda")
     viewer.set_model(model)

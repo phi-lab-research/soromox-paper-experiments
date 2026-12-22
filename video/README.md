@@ -1,6 +1,6 @@
 # SoRoMoX video attachment
 
-The silent attachment runs for 5 min 41 s at 1920 × 1080 and 30 fps.
+The silent attachment runs for 5 min 54 s at 1920 × 1080 and 30 fps.
 Run `npm ci` and `npm run render` here to generate `Storyboard.html` and
 `SoRoMoX.mp4`. Keep them together and open the HTML file for chapter
 selection and replay controls. The 12 generated clips and the finished film
@@ -43,13 +43,18 @@ the repository root, run `uv run python video/scripts/verify.py`.
 
 - [Timeline](src/timeline.js) defines durations, media positions and QR destinations.
 - [Framework](src/framework.js) draws the opening, models and computation.
+  [Repeated model evaluations](src/evaluation.js) reads the
+  [paired timing measurements](../paper_results/secIV_model_evaluation/README.md).
   [Figure 1](src/overview.js) builds the overview from animated vector shapes.
-  [Section cards](src/sections.js) use the manuscript headings.
+  [Section cards](src/sections.js) follow the manuscript numbering.
   Run `python3 scripts/formulas.py` with LaTeX and dvisvgm after changing equations.
   The resulting SVG paths are stored in `assets/formulas.json`.
 - [Applications](src/applications.js) and [learning](src/learning.js) draw the
   experiments. The [drawing functions](src/drawing.js) share typography, plots
-  and feedback diagrams. [main.js](src/main.js) uses one seekable GSAP playhead.
+  and feedback diagrams. [Diagram symbols](src/symbols.js) show model operations.
+  Blue arrows carry forward signals and dashed coral arrows carry gradients.
+  Green denotes references, gold denotes measurements and purple denotes constraints.
+  The plots use their own legends. [main.js](src/main.js) uses one seekable GSAP playhead.
 - [Shot list](scripts/shots.mjs) maps each render to the experiment that owns it.
   [curves.json](assets/curves.json) lets the editor rebuild plots without Python.
   The [Python example](scripts/example.py) includes the link specifications.
@@ -60,24 +65,26 @@ the repository root, run `uv run python video/scripts/verify.py`.
 | --- | --- | --- |
 | 0:00 | Title | SoRoMoX mark, paper title, authors and institutional logos |
 | 0:08 | Three applications | Simultaneous tracking, manipulation and training clips with animated feedback diagrams |
-| 0:20 | What SoRoMoX Provides | Section II |
+| 0:20 | Control-Oriented Soft Robot Models | Section II |
 | 0:24 | Framework | Reveal the central robot models, computational capabilities and application case studies |
-| 0:34 | Models | Joint rotations, constant strain segments and a spatial strain basis deform beside each other |
-| 0:52 | Getting Started and User Interface | Section III |
+| 0:34 | Models | Track the centerlines of the three model families as the arm deforms |
+| 0:52 | A Common Python Interface | Section III |
 | 0:56 | Python | Construct the model and reveal the inertia, Jacobian and actuation calls |
-| 1:08 | Computational Performance Evaluation | Section IV |
-| 1:12 | Compilation | Trace and compile with JAX, capture and replay CUDA launches with Warp, compare sequential CPU rollouts with SoRoSim |
-| 1:35 | Derivatives | Propagate the state forward and sensitivities backward, then insert the analytical dynamics derivative |
-| 1:56 | GPU | Expand the helicoidal robot grid as aggregate throughput increases |
-| 2:12 | Application Case Studies | Section V |
-| 2:16 | Identification | Fit material properties, fit residuals per input, then predict residual forces from the tendon forces |
-| 2:48 | Control | Compare PD, PID, potential compensation, feedforward and computed torque, then track the desired tip pose |
-| 3:20 | Gain optimization | Replay responses at five iterations with the initial response and loss for comparison |
-| 3:45 | Contact | Compare nominal and constrained motion beside contact force and target distance |
-| 4:07 | Planning | Slow down one cycle, accelerate through replanning and show the full box and cylinder paths |
-| 4:40 | Reinforcement learning | Animate PPO, fill the view with robots and compare matched replays against the measured training curves |
-| 5:20 | Software | Installation command and QR codes for documentation, source and experiments |
-| 5:33 | Title | Repeat the opening frame sequence |
+| 1:08 | Computational Capabilities and Performance | Section IV |
+| 1:12 | Compilation | Trace a PCS model evaluation and compare eager and JIT execution |
+| 1:24 | CUDA graph capture | Capture the same model's kernel sequence and compare individual launches with graph replay |
+| 1:36 | CPU simulation | Compare sequential rollouts with SoRoSim |
+| 1:48 | Derivatives | Propagate the state forward and sensitivities backward, insert the analytical dynamics derivative and expand the gradient into Jacobian rows |
+| 2:09 | GPU | Expand the helicoidal robot grid as aggregate throughput increases |
+| 2:25 | Application Case Studies | Section V |
+| 2:29 | Identification | Fit material properties, fit residuals per input, then predict residual forces from the tendon forces |
+| 3:01 | Control | Compare PD, PID, potential compensation, feedforward and computed torque, then track the desired tip pose |
+| 3:33 | Gain optimization | Replay responses at five iterations with the initial response and loss for comparison |
+| 3:58 | Contact | Compare nominal and constrained motion beside contact force and target distance |
+| 4:20 | Planning | Slow down one cycle, accelerate through replanning and show the full box and cylinder paths |
+| 4:53 | Reinforcement learning | Animate PPO, fill the view with robots and compare matched replays against the measured training curves |
+| 5:33 | Software | Installation command and QR codes for documentation, source and experiments |
+| 5:46 | Title | Repeat the opening frame sequence |
 
 ## Regenerate the simulation clips
 
@@ -109,7 +116,7 @@ From the repository root, use the poses exported by `video_helices.py`.
 
 ```sh
 section=paper_results/secIVb_parallel_rollouts_gpu
-python "$section/code/video_batch_rtx.py" video/build/helix.npz video/build/grid --samples 32
+python "$section/code/video_batch_rtx.py" video/build/helix.npz video/build/grid --samples 64
 ffmpeg -framerate 24 -i video/build/grid/%04d.png -c:v libx264 -preset fast \
   -crf 17 -pix_fmt yuv420p -movflags +faststart "$section/data/video/batching.mp4"
 ```

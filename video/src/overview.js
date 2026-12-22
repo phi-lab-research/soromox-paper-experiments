@@ -50,7 +50,7 @@ export function overview(g) {
       for (let s of [0.15, 0.45, 0.73, 1]) {
         const a = p(s, 1);
         path([p(s, 0.2 + 0.8 * f), a], gray, 2);
-        dot(...a, 7, teal);
+        dot(...a, 7, '#FFBC42');
         dot(...a, 3, 'white');
       }
     } else if (i === 1) {
@@ -77,7 +77,7 @@ export function overview(g) {
       axis((s) => response(s, 7));
     } else if (i === 3) {
       const x = -14 + 28 * f;
-      rect(25, -36, 12, 72, charcoal, 1);
+      rect(25, -36, 12, 72, '#7B2CBF', 1);
       path(
         curve((s) => [-32 + (32 + x) * s * s, 31 - 59 * s]),
         orange,
@@ -117,7 +117,9 @@ export function overview(g) {
           teal,
           3,
         );
-        layer(ease(u * 3 - j * 0.45), x, -12, () => arm(2, 0.58 + 0.2 * Math.cos(j * 2 + u * 3), 0.32));
+        layer(ease(u * 3 - j * 0.45), x, -12, () =>
+          arm(2, 0.58 + 0.2 * Math.cos(j * 2 + u * 3), 0.32),
+        );
       }
       rect(-21, 20, 42, 16, teal, 3);
     }
@@ -170,7 +172,7 @@ export function overview(g) {
           [-49, 23],
         ],
         p,
-        '#c64020',
+        orange,
       );
     } else {
       for (let k = 0; k < 5; k++)
@@ -197,14 +199,14 @@ export function overview(g) {
     const events = [0.2, 2.8, 5.5];
     const labels = [
       ['Models', 'Articulated and continuum soft robots', ink],
-      ['Capabilities', 'JAX and Warp', blue],
+      ['Capabilities', 'JIT Compilation, Automatic Differentiation,|and GPU Parallelization', blue],
       ['Applications', 'Control, optimization, and learning', teal],
     ];
     labels.forEach(([title, sub, col], i) =>
       stage(events[i], 100, 545 + i * 167, () => {
         rect(0, -25, 6, 86, col);
         text(title, 30, 0, 43, col, 'roman', 'left');
-        text(sub, 30, 51, 33, gray, '500', 'left');
+        sub.split('|').forEach((v, j) => text(v, 30, 49 + j * 38, 31, gray, '500', 'left'));
       }),
     );
     layer(1, 1290, 538, () => {

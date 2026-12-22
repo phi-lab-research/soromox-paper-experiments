@@ -1,14 +1,22 @@
 import { blue, gray, sat } from './drawing.js';
 // Headings follow the main manuscript. Keep section cards readable on a silent cut.
 export const sections = {
-  provides: ['II', 'What SoRoMoX Provides', 'Model families and the control interface'],
-  interface: ['III', 'Getting Started and User Interface', 'A Python example'],
+  provides: [
+    'II',
+    'Control-Oriented Soft Robot Models',
+    'Articulated, Piecewise Constant Strain, and Geometric Variable Strain models',
+  ],
+  interface: ['III', 'A Common Python Interface', 'Accessing kinematics, dynamics, and actuation'],
   performance: [
     'IV',
-    'Computational Performance Evaluation',
-    'Compilation, differentiation, and GPU parallelization',
+    'Computational Capabilities and Performance',
+    'JIT compilation, automatic differentiation, and GPU parallelization',
   ],
-  cases: ['V', 'Application Case Studies', 'Identification, control, optimization, and learning'],
+  cases: [
+    'V',
+    'Application Case Studies',
+    'Identification, control, optimization, planning, and learning',
+  ],
 };
 export function dividers(g) {
   return Object.fromEntries(

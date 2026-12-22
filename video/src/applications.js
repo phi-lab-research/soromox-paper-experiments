@@ -1,4 +1,4 @@
-import { blue, ink, gray, orange, green, line, sat } from './drawing.js';
+import { gold, blue, ink, gray, orange, green, line, sat } from './drawing.js';
 import D from '../assets/curves.json';
 import { cycle } from '../../paper_results/secVf_sampling_based_mpc/code/video_cycle.js';
 import { learning } from './learning.js';
@@ -21,7 +21,22 @@ export function applications(g) {
     reverse = false,
     feedbackIndex = 0,
   ) {
-    flow(labels, t, { loop: feedback, y: 396, period: 1.14, reverse, feedbackIndex });
+    const icons = {
+      material: ['parameters', 'arm', 'markers', 'fit'],
+      control: ['reference', 'feedback', 'arm', 'configuration'],
+      gains: ['gains', 'feedback', 'arm', 'loss'],
+      barrier: ['reference', 'constraint', 'forces', 'arm'],
+    }[equation];
+    flow(labels, t, {
+      loop: feedback,
+      y: 396,
+      h: 202,
+      size: 32,
+      icons,
+      period: 1.14,
+      reverse,
+      feedbackIndex,
+    });
     layer(sat((t - 2.2) / 0.55), 0, 0, () => g.math(equation, 960, 730, 60));
     layer(sat((t - 3.75) / 0.5), 0, 0, () => text(explain, 960, 848, 36, gray));
     note(description);
@@ -97,7 +112,7 @@ export function applications(g) {
       );
       text('Shape', 984, 534, 34, blue);
     }
-    g.ellipse(119, 892, 10, 10, ochre);
+    g.ellipse(119, 892, 10, 10, gold);
     text('Measured', 147, 892, 31, ink, '500', 'left');
     text(
       ['Parameter fit', 'Residual fit', 'Learned residual'][k],
@@ -352,7 +367,9 @@ export function applications(g) {
     ];
     actions.forEach((s, i) => {
       const y = 281 + 151 * i;
-      node(s, 1465, y, 706, k < 3 && i === j, 30, i === 2 ? '#c43b16' : blue, 88);
+      node('', 1465, y, 726, k < 3 && i === j, 30, i === 2 ? '#c43b16' : blue, 88);
+      g.icon(['forces', 'paths', 'plan', 'arm'][i], 1168, y, t, 0.69);
+      text(s, 1231, y, 28, ink, '500', 'left');
       if (i < 3)
         arrow(
           [

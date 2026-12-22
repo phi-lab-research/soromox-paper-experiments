@@ -19,12 +19,22 @@ def export():
             for row in csv.DictReader(f)
             if row["system"] == "gvs" and row["segment_count"] == "1"
         }
+    differentiation = HERE.parent / "paper_results" / "secIVc_differentiation" / "data"
+    reverse = {}
+    for system in ("pcs", "gvs"):
+        with (differentiation / f"{system}_cpu_drl_hpz2_spatial.csv").open() as f:
+            rows = list(csv.DictReader(f))
+        reverse[system] = {
+            name: max(float(row["speedup"]) for row in rows if row["query"] == name)
+            for name in ("rollout_gradient", "state_jacrev")
+        }
     contact = read("contact")
     gain = read("gain")
     marker = read("identification")
     minutes = read("replay")["minutes"]
     obj = dict(
         minutes=minutes,
+        reverse=reverse,
         contact={
             k: {s: contact[k][s] for s in ["force", "distance"]}
             for k in ["with", "without"]

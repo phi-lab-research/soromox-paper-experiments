@@ -1,18 +1,20 @@
 // The chapter navigator is a review aid, separate from the linear attachment.
 import fs from 'node:fs';
-import { sequence } from '../src/timeline.js';
+import { sequence, evaluationSeconds } from '../src/timeline.js';
 const { scenes } = sequence();
 const entries = {
   title: ['Opening', 'Paper title and authors'],
   teaser: ['Opening', 'Three applications'],
-  provides: ['Models', 'What SoRoMoX Provides'],
+  provides: ['Models', 'Control-Oriented Soft Robot Models'],
   framework: ['Models', 'Framework overview'],
-  interface: ['Models', 'Getting Started and User Interface'],
-  performance: ['Capabilities', 'Computational Performance Evaluation'],
+  interface: ['Python interface', 'A Common Python Interface'],
+  performance: ['Capabilities', 'Computational Capabilities and Performance'],
   cases: ['Application Case Studies', 'Application Case Studies'],
   models: ['Models', 'Soft robot models'],
-  python: ['Models', 'Python interface'],
-  compile: ['Capabilities', 'Compilation and graph capture'],
+  python: ['Python interface', 'Model queries in Python'],
+  compile: ['Capabilities', 'Just-in-time compilation'],
+  capture: ['Capabilities', 'CUDA graph capture'],
+  sequential: ['Capabilities', 'Sequential simulation on the CPU'],
   autodiff: ['Capabilities', 'Automatic differentiation'],
   parallel: ['Capabilities', 'GPU parallelization'],
   identification: ['Application Case Studies', 'Identification and residual learning'],
@@ -27,6 +29,15 @@ const entries = {
 const time = (s) => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
 let prev = '';
 const nav = scenes
+  .flatMap((scene) =>
+    scene.name === 'compile'
+      ? [
+          scene,
+          { name: 'capture', start: scene.start + evaluationSeconds },
+          { name: 'sequential', start: scene.start + 2 * evaluationSeconds },
+        ]
+      : [scene],
+  )
   .map(({ name, start }) => {
     const [part, title] = entries[name];
     const heading = prev === part ? '' : '<h2>' + part + '</h2>';

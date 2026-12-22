@@ -1,10 +1,13 @@
+import { symbol } from './symbols.js';
 export const paper = '#ffffff',
   ink = '#152637',
   gray = '#455D70',
   line = '#CAD5DC',
   blue = '#006BA6',
   orange = '#F1552E',
-  green = '#0EAD69';
+  green = '#0EAD69',
+  gold = '#FFBC42',
+  purple = '#7B2CBF';
 const tau = 2 * Math.PI,
   sat = (x) => Math.max(0, Math.min(x, 1));
 export function drawing(c) {
@@ -71,7 +74,13 @@ export function drawing(c) {
       ellipse(0, 0, 127, 127, shadow);
     });
     ellipse(x, y + 10, 64, 14, '#1c2836');
-    rect(x - 64, y - 9, 128, 19, ramp(x - 64, x + 64, ['#202124', '#46474a', '#33363b', '#242628']));
+    rect(
+      x - 64,
+      y - 9,
+      128,
+      19,
+      ramp(x - 64, x + 64, ['#202124', '#46474a', '#33363b', '#242628']),
+    );
     ellipse(x, y - 9, 64, 14, '#55565a');
     ellipse(x, y - 10, 49, 10, '#343638');
     for (const s of [-1, 1]) ellipse(x + 53 * s, y - 8, 4, 2.6, '#c3cbd0');
@@ -96,64 +105,103 @@ export function drawing(c) {
     }
     return a;
   }
-  function rod(k, b) {
+  function rod(k, b, age = Infinity) {
     const a = backbone(k, b);
-    const trace = Array.from({ length: 61 }, (_, i) => backbone(k, 0.24 + (0.76 * i) / 60)[96]);
-
-    path(trace, blue, 3, [6, 8]);
-    base(0, 8);
-    if (k === 0) {
-      for (const i of [0, 48]) {
-        const [x, y] = a[i],
-          [u, v] = a[i + 48];
-        layer(1, x, y, () => {
-          c.rotate(Math.atan2(u - x, y - v));
-          rect(
-            -27,
-            -153,
-            54,
-            154,
-            ramp(-27, 27, ['#a83a22', '#d64b2c', '#ed5932', '#f06543', '#cb4d32']),
-            9,
-          );
-        });
-        ellipse(x, y, 36, 36, '#243849');
-        ellipse(x, y, 28, 28, '#60717f');
-        ellipse(x, y, 20, 20, ink);
-        ellipse(x, y, 10, 10, '#cdd8de');
+    const surface = k === 0 ? 1 : 0.36 * sat((age - 3) / 2) + 0.64 * sat((age - 11) / 2);
+    if (age < 13) {
+      for (let j = 1; j <= 5; j++) {
+        const previous = 0.98 * Math.sin(Math.max(0, age - 1 - 0.22 * j) * 0.62) ** 2;
+        layer((6 - j) * 0.065 * sat((13 - age) / 2), 0, 0, () =>
+          path(backbone(k, previous), blue, 4),
+        );
       }
-    } else {
-      // Build a tube from successive offset contours to keep shading normal to the rod.
-      const strip = (i, d) => {
-        let [x, y] = a[i],
-          u = a[Math.min(i + 1, 96)],
-          v = a[Math.max(i - 1, 0)];
-        const angle = Math.atan2(u[0] - v[0], v[1] - u[1]);
-        return [x + d * Math.cos(angle), y + d * Math.sin(angle)];
-      };
-      for (let j = 0; j < 48; j++) {
-        const d = -34 + (j * 68) / 48;
-        // Diffuse highlight on the curved surface under the studio key light.
-        const angle = Math.asin((j + 0.5) / 24 - 1);
-        const shade = Math.max(0, Math.cos(angle - 0.42));
-        c.fillStyle =
-          'rgb(' + [166 + 74 * shade, 57 + 38 * shade, 33 + 27 * shade].map(Math.round).join(',') + ')';
-        c.beginPath();
-        for (let i = 0; i <= 96; i++) c.lineTo(...strip(i, d));
-        for (let i = 96; i >= 0; i--) c.lineTo(...strip(i, d + 2.6));
-        c.fill();
-      }
-      if (k === 1) path([strip(48, -34), strip(48, 34)], '#33363b', 8);
-      path([strip(96, -33), strip(96, 34)], ink, 8);
     }
-    const [x, y] = a[96];
-    ellipse(x, y, 14, 14, paper);
-    ellipse(x, y, 10, 10, blue);
+    base(0, 8);
+    layer(surface, 0, 0, () => {
+      if (k === 0) {
+        for (const i of [0, 48]) {
+          const [x, y] = a[i],
+            [u, v] = a[i + 48];
+          layer(1, x, y, () => {
+            c.rotate(Math.atan2(u - x, y - v));
+            rect(
+              -27,
+              -153,
+              54,
+              154,
+              ramp(-27, 27, ['#a83a22', '#d64b2c', '#ed5932', '#f06543', '#cb4d32']),
+              9,
+            );
+          });
+          ellipse(x, y, 36, 36, '#243849');
+          ellipse(x, y, 28, 28, '#60717f');
+          ellipse(x, y, 20, 20, ink);
+          ellipse(x, y, 10, 10, '#cdd8de');
+        }
+      } else {
+        // Build a tube from successive offset contours to keep shading normal to the rod.
+        const strip = (i, d) => {
+          let [x, y] = a[i],
+            u = a[Math.min(i + 1, 96)],
+            v = a[Math.max(i - 1, 0)];
+          const angle = Math.atan2(u[0] - v[0], v[1] - u[1]);
+          return [x + d * Math.cos(angle), y + d * Math.sin(angle)];
+        };
+        for (let j = 0; j < 48; j++) {
+          const d = -34 + (j * 68) / 48;
+          // Diffuse highlight on the curved surface under the studio key light.
+          const angle = Math.asin((j + 0.5) / 24 - 1);
+          const shade = Math.max(0, Math.cos(angle - 0.42));
+          c.fillStyle =
+            'rgb(' +
+            [166 + 74 * shade, 57 + 38 * shade, 33 + 27 * shade].map(Math.round).join(',') +
+            ')';
+          c.beginPath();
+          for (let i = 0; i <= 96; i++) c.lineTo(...strip(i, d));
+          for (let i = 96; i >= 0; i--) c.lineTo(...strip(i, d + 2.6));
+          c.fill();
+        }
+        if (k === 1) path([strip(48, -34), strip(48, 34)], '#33363b', 8);
+        path([strip(96, -33), strip(96, 34)], ink, 8);
+      }
+    });
+    if (k && surface < 1)
+      layer(sat((1 - surface) * 2), 0, 0, () => {
+        path(a.slice(0, 2 + Math.floor(95 * sat(age / 0.9))), blue, 6);
+        if (k === 1 && age > 1)
+          for (const i of [0, 48, 96]) {
+            const [x, y] = a[i],
+              [u, v] = a[Math.min(i + 1, 96)],
+              [r, s] = a[Math.max(i - 1, 0)];
+            layer(sat(age - 1), x, y, () => {
+              c.rotate(Math.atan2(u - r, s - v));
+              path(
+                [
+                  [-32, 0],
+                  [32, 0],
+                ],
+                ink,
+                4,
+              );
+              path(
+                [
+                  [0, 0],
+                  [0, -26],
+                ],
+                blue,
+                4,
+              );
+              ellipse(0, 0, 6, 6, ink);
+            });
+          }
+      });
   }
 
   // Stroke a moving signal along the actual path, including feedback corners.
-  function arrow(points, p = 1, col = blue) {
-    const lengths = points.slice(1).map(([x, y], i) => Math.hypot(x - points[i][0], y - points[i][1]));
+  function arrow(points, p = 1, col = blue, dashed = false) {
+    const lengths = points
+      .slice(1)
+      .map(([x, y], i) => Math.hypot(x - points[i][0], y - points[i][1]));
     let left = sat(p) * lengths.reduce((a, b) => a + b, 0);
     path(points, line, 3);
     for (let i = 0; i < lengths.length; i++) {
@@ -162,7 +210,7 @@ export function drawing(c) {
         f = sat(left / lengths[i]),
         x = a[0] + (b[0] - a[0]) * f,
         y = a[1] + (b[1] - a[1]) * f;
-      if (f > 0) path([a, [x, y]], col, 4);
+      if (f > 0) path([a, [x, y]], col, 4, dashed ? [12, 8] : []);
       if (f > 0 && (f < 1 || i === lengths.length - 1))
         layer(1, x, y, () => {
           c.rotate(Math.atan2(b[1] - a[1], b[0] - a[0]));
@@ -182,10 +230,17 @@ export function drawing(c) {
   function node(label, x, y, w, active = false, size = 33, col = blue, h = 100) {
     rect(x - w / 2, y - h / 2, w, h, active ? col : line, 4);
     rect(x - w / 2 + 2, y - h / 2 + 2, w - 4, h - 4, active ? '#eff6fa' : paper, 3);
+    if (!label) return;
     const lines = label.split('|');
     lines.forEach((s, i) =>
       text(s, x, y + (i - (lines.length - 1) / 2) * (size + 5), size, active ? col : ink),
     );
+  }
+  function icon(kind, x, y, t, scale = 1) {
+    layer(1, x, y, () => {
+      c.scale(scale, scale);
+      symbol({ path, ellipse, rect, blue, orange, green, ink, gray, gold, purple }, kind, t);
+    });
   }
   function flow(
     names,
@@ -201,6 +256,7 @@ export function drawing(c) {
       h = 112,
       gap = 98,
       feedbackIndex = 0,
+      icons = [],
     } = {},
   ) {
     const n = names.length,
@@ -208,7 +264,24 @@ export function drawing(c) {
     const u = t / period;
     names.forEach((name, i) => {
       const a = x + i * (w + gap);
-      node(name, a + w / 2, y, w, i === Math.floor(u) % n, size, blue, h);
+      const center = a + w / 2,
+        active = i === Math.floor(u) % n;
+      if (icons.length) {
+        const small = h < 160;
+        const color = icons[i] === 'constraint' ? purple : blue;
+        node('', center, y, w, active, size, color, h);
+        icon(icons[i], center, y - (small ? 20 : 32), Math.max(0, u - i), small ? 0.65 : 1);
+        const lines = name.split('|');
+        lines.forEach((s, j) =>
+          text(
+            s,
+            center,
+            y + (small ? 34 : 50) + (j - (lines.length - 1) / 2) * (size + 3),
+            size,
+            ink,
+          ),
+        );
+      } else node(name, center, y, w, active, size, blue, h);
       if (i < n - 1)
         arrow(
           [
@@ -231,6 +304,7 @@ export function drawing(c) {
         ],
         u - n + 1,
         reverse ? orange : blue,
+        reverse,
       );
       text(loop, (a + b) / 2, v + 77, size - 1, reverse ? '#be3914' : blue);
     }
@@ -350,6 +424,7 @@ export function drawing(c) {
   }
   return {
     math,
+    icon,
     sector(x, y, r, start, end, color) {
       c.beginPath();
       c.moveTo(x, y);
