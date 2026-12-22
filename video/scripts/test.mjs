@@ -17,6 +17,7 @@ import {
 } from '../../paper_results/secVc_model_based_control/code/video_excerpt.js';
 import {
   cycle,
+  objectVisibility,
   previewOpacity,
 } from '../../paper_results/secVf_sampling_based_mpc/code/video_cycle.js';
 
@@ -164,4 +165,21 @@ test('Planning excerpts use the same rollout data and preserve separate executed
   assert.equal(shots[intro.id].data, shots[cycle.id].data);
   assert.equal(shots[intro.id].src, shots[cycle.id].src);
   assert.deepEqual([cycle.id, box.id, cylinder.id], ['receding', 'box', 'cylinder']);
+});
+
+test('Predicted objects fade in only as the silhouettes separate', () => {
+  const current = [0, 0, 0];
+  const pixel = 0.001;
+  for (const shape of ['box', 'cylinder']) {
+    const at = (pixels) => objectVisibility(shape, current, [pixels * pixel, 0, 0], pixel);
+    assert.equal(at(0), 0);
+    assert.equal(at(0.4), 0);
+    assert.equal(at(1.25), 0.5);
+    assert.equal(at(2), 1);
+    assert.ok(at(0.8) < at(1.5));
+  }
+  // Rotation changes a box's footprint unless it is a multiple of 90 degrees.
+  assert.equal(objectVisibility('box', current, [0, 0, Math.PI / 2], pixel), 0);
+  assert.equal(objectVisibility('box', current, [0, 0, 0.1], pixel), 1);
+  assert.equal(objectVisibility('cylinder', current, [0, 0, 0.1], pixel), 0);
 });

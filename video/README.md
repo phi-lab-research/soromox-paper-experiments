@@ -179,7 +179,9 @@ interpreting the animations.
   For each selected plan, the final pushes show the Franka, tentacle and
   object at 50, 100 and 150 ms after the replan. Opacity decreases with
   prediction time. Lines trace the base, tip and object over those three steps.
-  A stencil keeps the executed arm visible wherever the poses overlap.
+  A stencil keeps the solid Franka and gold object visible where predictions
+  overlap them. Predicted object faces and outlines fade in as the projected
+  displacement grows from half a pixel to two pixels.
   The exporter checks the initial and first predicted states against all
   51 box and 53 cylinder transitions. The Franka FR3 follows the recorded
   and predicted tentacle mounts by inverse kinematics, using the table

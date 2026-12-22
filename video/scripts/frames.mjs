@@ -38,7 +38,7 @@ try {
         contents: `import {studio} from '../paper_results/rendering/video/studio.js';
           import {setup} from '../paper_results/${section}/code/${src}.js';
           window.run = (data) => {
-            const scene = studio(${w},${h}, { stencil: ${showFranka} })
+            const scene = studio(${w},${h}, { stencil: ${src === 'video_planning'} })
             const frame = setup(scene, data, '${id}')
             window.shot = (time) => {
               frame(time)

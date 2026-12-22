@@ -1,4 +1,4 @@
-import { cycle, previewOpacity } from './video_cycle.js';
+import { cycle, previewOpacity, objectVisibility } from './video_cycle.js';
 import { franka } from './video_franka.js';
 import { sample, clamp, mix, red, blue, gold, green } from '../../rendering/video/studio.js';
 export function setup(S, d, id) {
@@ -15,13 +15,32 @@ export function setup(S, d, id) {
     S.renderer.shadowMap.type = S.T.PCFShadowMap;
     S.light.shadow.radius = 5;
   } else S.look([0.485, -0.834, 0.704], [0.1, -0.05, 0.195]);
+  // The gold object owns its silhouette, even where the projected prediction
+  // has the same depth. Apply the mask to both faces and edge strokes.
+  const outsideSolid = {
+    stencilWrite: true,
+    stencilFunc: S.T.EqualStencilFunc,
+    stencilRef: 0,
+  };
+  let currentObject, pixelSize;
   function prop(p) {
-    let mesh =
+    const mesh =
       obj === 'box'
         ? S.add(new S.T.BoxGeometry(0.05, 0.05, 0.05), gold, p.slice(0, 3))
         : S.disk(p.slice(0, 3), 0.025, 0.05, gold);
     if (obj === 'box') mesh.quaternion.fromArray(p, 3);
     else mesh.quaternion.premultiply(new S.T.Quaternion().fromArray(p, 3));
+    Object.assign(mesh.material, {
+      stencilWrite: true,
+      stencilRef: 1,
+      stencilZPass: S.T.ReplaceStencilOp,
+    });
+    currentObject = [p[0], p[1], new S.T.Euler().setFromQuaternion(mesh.quaternion, 'ZYX').z];
+    pixelSize =
+      (2 *
+        S.cam.position.distanceTo(mesh.position) *
+        Math.tan(S.T.MathUtils.degToRad(S.cam.fov / 2))) /
+      S.renderer.domElement.height;
   }
   // Sample the base, the deforming backbone and the pushed object at the
   // same horizon time. Only the executed state casts a shadow.
@@ -38,11 +57,14 @@ export function setup(S, d, id) {
       m.rotation.x = Math.PI / 2;
       m.renderOrder = selected ? 3 : 1;
     }
+    const visibility = objectVisibility(obj, currentObject, [x, y, yaw], pixelSize);
+    if (visibility === 0) return;
     const shape =
       obj === 'box'
         ? new S.T.BoxGeometry(0.05, 0.05, 0.05)
         : new S.T.CylinderGeometry(0.025, 0.025, 0.05, 48).rotateX(Math.PI / 2);
-    const mesh = S.add(shape, color, [x, y, 0.025], alpha * 0.64);
+    const mesh = S.add(shape, color, [x, y, 0.025], alpha * 0.64 * visibility);
+    Object.assign(mesh.material, outsideSolid);
     mesh.rotation.z = yaw;
     mesh.renderOrder = selected ? 3 : 1;
     // A thin outline preserves the yaw when several predictions coincide.
@@ -52,7 +74,8 @@ export function setup(S, d, id) {
       new S.T.LineBasicMaterial({
         color,
         transparent: true,
-        opacity: fade * (selected ? 0.98 : 0.19),
+        opacity: fade * visibility * (selected ? 0.98 : 0.19),
+        ...outsideSolid,
         depthWrite: false,
       }),
     );
@@ -88,7 +111,16 @@ export function setup(S, d, id) {
       }
       u = clamp(left / cycle(k));
       f = k + clamp((u - 0.72) / 0.28);
-    } else f = clamp(t / 14.85) * (states.length - 1);
+    } else {
+      f = clamp(t / 14.85) * (states.length - 1);
+      // Both views use the same camera clock, independent of replan count.
+      const progress = clamp((t - 1.45) / 3.8);
+      const zoom = progress ** 3 * (10 - 15 * progress + 6 * progress ** 2);
+      S.look(
+        mix([0.98, -0.92, 0.84], [0.49, -0.667, 0.548], zoom),
+        mix([0.22, 0.16, 0.32], [0.074, -0.049, 0.193], zoom),
+      );
+    }
     const arm = sample(states, f),
       g = goals[Math.min(Math.floor(f), goals.length - 1)];
     S.floor();
@@ -120,13 +152,6 @@ export function setup(S, d, id) {
         }
       }
     } else {
-      // Both views use the same camera clock, independent of replan count.
-      const progress = clamp((t - 1.45) / 3.8);
-      const zoom = progress ** 3 * (10 - 15 * progress + 6 * progress ** 2);
-      S.look(
-        mix([0.98, -0.92, 0.84], [0.49, -0.667, 0.548], zoom),
-        mix([0.22, 0.16, 0.32], [0.074, -0.049, 0.193], zoom),
-      );
       moveArm(f);
       // Hold the first three predictions of the selected rollout until the
       // next replan. Index zero is the measured state, not a prediction.
