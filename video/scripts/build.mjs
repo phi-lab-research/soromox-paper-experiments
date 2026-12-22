@@ -38,10 +38,19 @@ const formulas = Object.entries(JSON.parse(fs.readFileSync('assets/formulas.json
       .split(' ')
       .map(Number);
     const color =
-      ['motion', 'material', 'control', 'gains', 'barrier', 'analytical', 'terms'].includes(name) ||
-      /^gain[0-9]+$/.test(name)
+      [
+        'motion',
+        'material',
+        'control',
+        'gains',
+        'affine',
+        'projectClf',
+        'nominalInput',
+        'analytical',
+        'terms',
+      ].includes(name) || /^gain[0-9]+$/.test(name)
         ? '#006BA6'
-        : name === 'gradients'
+        : ['gradients', 'projectCbf', 'safeInput'].includes(name)
           ? '#b93816'
           : '#152637';
     const filename = 'tex-' + name + '.svg';

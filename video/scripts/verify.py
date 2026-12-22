@@ -45,7 +45,17 @@ for scene in scenes.values():
     for clip in scene["clips"]:
         x, y, w, h = [clip[k] for k in ("x", "y", "w", "h")]
         crops = []
-        for offset in np.arange(0.4, clip["duration"] - 0.2, 0.73):
+        start = 0.4
+        if clip["id"] == "response":
+            # The first arm appears at 0.6 s. Check the staged reveal of
+            # all four views before sampling the visible strip for motion.
+            for i in range(4):
+                image = frame(scene["start"] + i + 1)
+                for j, center in enumerate([260, 727, 1194, 1661]):
+                    view = image[y : y + h, center - 115 : center + 115]
+                    assert (view.std() > 6) == (j <= i), (i, j)
+            start = 1.0
+        for offset in np.arange(start, clip["duration"] - 0.2, 0.73):
             crop = frame(scene["start"] + clip["start"] + offset)[y : y + h, x : x + w]
             assert crop.std() > 6, (clip["id"], offset)
             crops.append(cv2.resize(crop, (200, 120)))

@@ -7,6 +7,7 @@ import {
   revealTime,
 } from '../../paper_results/secVd_control_gain_optimization/code/video_response.js';
 import { minutesToReturn } from '../../paper_results/secVg_parallel_rl/code/video_return.js';
+import { project } from '../src/safety.js';
 import { shots } from './shots.mjs';
 import { sequence, timeline, urls } from '../src/timeline.js';
 import {
@@ -104,6 +105,16 @@ test('Studio responses stop at the four labelled instants and use 3D errors', ()
     return Math.hypot(...gain.tips[end].map((v, j) => v - gain.target[j])).toFixed(1);
   });
   assert.deepEqual(errors, ['21.9', '15.8', '11.8', '8.7']);
+});
+
+test('Sequential projections prioritize the HOCBF when the nominal input violates it', () => {
+  const nominal = project([0, 0], [-1, 0], -425);
+  assert.deepEqual(nominal, [425, 0]);
+  const corrected = project(nominal, [1, 1], 185);
+  assert.deepEqual(corrected, [305, -120]);
+  assert.equal(corrected[0] + corrected[1], 185);
+  assert.ok(corrected[0] < 425);
+  assert.deepEqual(project(nominal, [1, 1], 500), nominal);
 });
 
 test('The panoramic shot has continuous recorded data through the last frame at 5×', () => {

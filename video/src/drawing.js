@@ -426,6 +426,13 @@ export function drawing(c) {
   return {
     math,
     icon,
+    polygon(points, color) {
+      c.beginPath();
+      for (const [x, y] of points) c.lineTo(x, y);
+      c.closePath();
+      c.fillStyle = color;
+      c.fill();
+    },
     sector(x, y, r, start, end, color) {
       c.beginPath();
       c.moveTo(x, y);

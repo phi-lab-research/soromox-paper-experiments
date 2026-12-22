@@ -1,4 +1,5 @@
 import { setpoint } from './setpoint.js';
+import { safety } from './safety.js';
 import { gradient } from './gradient.js';
 import {
   iteration,
@@ -30,7 +31,6 @@ export function applications(g) {
     const icons = {
       material: ['parameters', 'arm', 'markers', 'fit'],
       control: ['reference', 'feedback', 'arm', 'configuration'],
-      barrier: ['reference', 'constraint', 'forces', 'arm'],
     }[equation];
     flow(labels, t, {
       loop: feedback,
@@ -233,20 +233,14 @@ export function applications(g) {
   function contact(t) {
     header(
       'Application Case Studies     /     Safety-constrained control',
-      'Contact force regulation with a barrier function',
+      t < 10
+        ? 'Safety-constrained control by sequential projection'
+        : 'Contact force and tip tracking error',
     );
-    if (t < 10)
-      return method(
-        t,
-        ['Goal tracking', 'Force constraint', 'Tendon forces', 'Soft robot|dynamics'],
-        'State and contact force',
-        'barrier',
-        'The minimum clearance determines the contact force bound.',
-        'SoRoMoX provides the kinematic and dynamic derivatives of the contact constraint.',
-      );
+    if (t < 10) return safety(g, t);
     const u = t - 10;
-    roman('Nominal', 324, 216, 44, blue);
-    roman('Force constrained', 841, 216, 44, '#c43b16');
+    roman('HOCLF', 324, 216, 44, blue);
+    roman('HOCLF + HOCBF', 841, 216, 44, '#c43b16');
     ['force', 'distance'].forEach((key, i) => {
       const lines = [
         [D.contact.without[key], blue],

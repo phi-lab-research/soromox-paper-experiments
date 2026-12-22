@@ -84,7 +84,7 @@ the repository root, run `uv run python video/scripts/verify.py`.
 | 3:15 | Trajectory tracking | Follow the moving reference and compare signed bending curvature errors |
 | 3:23 | Operational-space impedance control | Show partial feedback linearization, acceleration feedforward and gravity cancellation alongside tip tracking |
 | 3:33 | Gain optimization | Show four tip errors, propagate loss gradients through earlier states and update the PID gains |
-| 4:04 | Contact | Compare nominal and constrained motion beside contact force and target distance |
+| 4:04 | Contact | Derive the HOCLF and HOCBF constraints, animate the two projections and compare force and tracking error |
 | 4:26 | Planning | Slow down one cycle, accelerate through replanning and show the selected plan during both full pushes with the Franka FR3 |
 | 4:59 | Reinforcement learning | Show the PPO loop over an intermediate policy, fly through the trained population and compare time to the same return |
 | 5:39 | Software | Installation command and QR codes for the paper, documentation and GitHub |
@@ -172,6 +172,18 @@ interpreting the animations.
   evaluations inside the integrator. The reverse pass adds the local loss gradient
   to the contribution from later samples. The impedance law follows the
   [operational space impedance controller in Section 2.3 of Stölzle (2025)](https://repository.tudelft.nl/file/File_dc3735b2-6bfe-43ce-8ddc-ed23c03b3f93#page=76).
+- **Contact**. The diagram shows a schematic plane in tendon input space.
+  The controller differentiates the tracking and contact conditions along the
+  soft robot dynamics. It solves two quadratic programs in closed form. The
+  first projects zero onto the HOCLF halfspace. The second projects the
+  nominal input onto the HOCBF halfspace. This correction can sacrifice
+  the HOCLF decrease condition. The plot illustrates this geometry. Its axes
+  do not represent specific tendon tensions from the six-input experiment.
+  The contact comparison uses the archived shapes, forces and distances.
+  When reusing the archived tendon commands, check the sign convention.
+  Evaluating the SoRoMoX 0.8.0 controller at the 8,000 saved states in each
+  trial reproduced the negative of `u_ts` to within 0.001 N per component.
+  The film does not use `u_ts` to simulate the arm.
 - **Planning**. The opening follows the recorded box push from step 4 to
   step 38 with the same three predictions as the complete pushes. The
   planning explanation begins during contact at step 7 (zero based). It
