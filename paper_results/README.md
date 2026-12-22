@@ -11,6 +11,7 @@ publication figures/videos under `outputs/`.
 
 | Paper section | Directory | Reproduced artifacts |
 | --- | --- | --- |
+| IV, supplementary video | [Repeated model evaluation](secIV_model_evaluation/README.md) | Paired JAX JIT and Warp CUDA graph measurements |
 | IVa, sequential CPU benchmarks | [`secIVa_benchmarking_sequential_cpu/`](secIVa_benchmarking_sequential_cpu/README.md) | SoRoMoX, SoRoSim, and PyElastica rollout data and comparisons |
 | IVb, parallel GPU rollouts | [`secIVb_parallel_rollouts_gpu/`](secIVb_parallel_rollouts_gpu/README.md) | GPU timing tables and batch-scaling figures |
 | IVc, differentiation | [`secIVc_differentiation/`](secIVc_differentiation/README.md) | CPU derivative benchmarks and combined throughput/speedup figure |
