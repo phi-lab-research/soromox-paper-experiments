@@ -2,6 +2,11 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
+import {
+  responseFrame,
+  revealTime,
+} from '../../paper_results/secVd_control_gain_optimization/code/video_response.js';
+import { minutesToReturn } from '../../paper_results/secVg_parallel_rl/code/video_return.js';
 import { shots } from './shots.mjs';
 import { sequence, timeline, urls } from '../src/timeline.js';
 import {
@@ -88,21 +93,51 @@ test('The GVS scene uses the executable example in query order', () => {
   }
 });
 
-test('The diagrams pair 3D tip errors and rewards with the resulting states', () => {
-  const { gain, rollouts } = JSON.parse(fs.readFileSync('assets/motion.json'));
-  const error = (points, goal) => Math.hypot(...points.at(-1).map((v, i) => v - goal[i]));
-  assert.deepEqual(
-    [0, 5, 10, 15].map((i) => error(gain.body[i], gain.target).toFixed(1)),
-    ['21.9', '15.8', '11.8', '8.7'],
+test('Studio responses stop at the four labelled instants and use 3D errors', () => {
+  const { gain } = JSON.parse(fs.readFileSync('assets/curves.json'));
+  const errors = [0, 1, 2, 3].map((i) => {
+    const start = revealTime(i);
+    const end = responseFrame(start + 1, i);
+    assert.equal(responseFrame(start, i), Math.max(0, i - 1) * 5);
+    assert.equal(end * 20, i * 100);
+    assert.equal(responseFrame(15, i), end);
+    return Math.hypot(...gain.tips[end].map((v, j) => v - gain.target[j])).toFixed(1);
+  });
+  assert.deepEqual(errors, ['21.9', '15.8', '11.8', '8.7']);
+});
+
+test('The panoramic shot has continuous recorded data through the last frame at 5×', () => {
+  const { q, ball } = JSON.parse(
+    fs.readFileSync('../paper_results/secVg_parallel_rl/data/traj/video_intermediate.json'),
   );
-  assert.equal(rollouts.length, 4);
-  for (const { body, target, reward } of rollouts) {
-    assert.equal(body.length, 61);
-    assert.equal(target.length, 61);
-    assert.equal(reward.length, 60);
-    assert.ok(reward.some((v) => v > 0) && reward.some((v) => v < 0));
-    reward.forEach((v, i) => assert.equal(v > 0, error(body[i + 1], target[i + 1]) < 10));
+  const frames = shots.intermediate.seconds * 5 * 15 + 1;
+  for (const [series, d] of [
+    [q, 6],
+    [ball, 3],
+  ]) {
+    assert.equal(series.length, frames);
+    for (const batch of series) {
+      assert.equal(batch.length, 16);
+      assert.ok(batch.every((row) => row.length === d && row.every(Number.isFinite)));
+    }
+    assert.notDeepEqual(series[0], series.at(-1));
   }
+});
+
+test('All training times use the first crossing of the same mean return', () => {
+  const { learning } = JSON.parse(fs.readFileSync('assets/curves.json'));
+  const times = Object.values(learning).map(minutesToReturn);
+  assert.deepEqual(times.map(Math.round), [96, 215, 18]);
+  assert.equal(Math.round(times[1] / times[2]), 12);
+  assert.equal(
+    minutesToReturn([
+      [0, 0],
+      [10, 80],
+      [15, 20],
+      [20, 60],
+    ]),
+    7.5,
+  );
 });
 
 test('Plots cover the reported ranges and use minutes', () => {

@@ -206,6 +206,24 @@ export function symbol(draw, kind, t) {
         5,
       );
       break;
+    case 'lanes':
+      for (const y of [-26, 0, 26]) {
+        for (let i = 0; i < 5; i++)
+          rect(-60 + i * 25, y - 8, 19, 16, i === Math.floor(t * 4) % 5 ? orange : blue, 2);
+      }
+      break;
+    case 'reward': {
+      const point = [-50 + 74 * progress, 27 - 48 * progress];
+      for (const r of [34, 22, 10])
+        path(
+          sample((s) => [25 + r * Math.cos(2 * Math.PI * s), -8 + r * Math.sin(2 * Math.PI * s)]),
+          green,
+          3,
+        );
+      path([[-50, 27], point], blue, 4);
+      dot(...point, 7, orange);
+      break;
+    }
     case 'network':
     case 'update':
       for (const side of [-1, 1])

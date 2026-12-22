@@ -13,6 +13,39 @@ The displayed minutes come only from the archived logs. The new runs supply
 the behavior of policies at comparable training budgets. A replay is not a
 sample of the return plotted at that instant.
 
+## Comparing learning progress
+
+The replay panel compares elapsed time at the same mean episode return.
+The reference level of 60 is a tick on the early training plot and is
+reached by all three curves. Linear interpolation at the first crossing
+gives 17.6 min for SoRoMoX GPU, 95.8 min for PyElastica CPU and 214.7 min
+for SoRoMoX CPU. The approximately 12× ratio compares the two SoRoMoX
+training configurations at that return. The subsequent 8× comparison uses
+total training time for SoRoMoX GPU versus PyElastica CPU.
+
+## Panoramic rollout
+
+The PPO diagram uses the GPU policy after 12 updates. The weights and
+normalization statistics match the 10 min replay by SHA-256. The file
+`data/traj/video_intermediate.json` contains strains and target positions
+for 16 environments at 15 Hz. It covers 35 s, which the camera shows in
+7 s. The source data suffice to regenerate the clip without the checkpoints.
+
+To replace this excerpt with a new run, set `work` to the output directory
+from the training commands below. Run from the repository root.
+
+```sh
+export PYTHONPATH="$PWD"
+code=paper_results/secVg_parallel_rl/code
+uv run python "$code/run_rl_policy.py" --policy trained \
+  --model-path "$work/gpu/ppo_model_step_166400.zip" \
+  --vecnormalize-path "$work/gpu/env_vecnormalize_step_153600.pkl" \
+  --num-envs 16 --game-time 35 --control-fps 15 --seed 40 \
+  --trajectory-output video/build/intermediate.npz
+uv run python "$code/video_learning.py" --archive-intermediate video/build/intermediate.npz
+(cd video && npm run shots -- intermediate)
+```
+
 ## Aligning the clocks
 
 At each budget, count the archived SoRoMoX records up to that time in each

@@ -30,7 +30,11 @@ export const timeline = [
   ['control', 7],
   ['setpoint', 15, [clip('setpoint', 0, 15, 48, 352, 1824, 380)]],
   ['impedance', 10, [clip('tracking', 0, 10, 70, 206, 954, 537)]],
-  ['gains', 31, [clip('tuning', 15, 16, 70, 286, 1064, 628)]],
+  [
+    'gains',
+    31,
+    [clip('response', 0, 15, 70, 445, 1780, 232), clip('tuning', 15, 16, 70, 286, 1064, 628)],
+  ],
   ['contact', 22, [clip('contact', 10, 12, 64, 264, 1040, 634)]],
   [
     'planning',
@@ -44,7 +48,11 @@ export const timeline = [
   [
     'learning',
     40,
-    [clip('population', 7, 8, 70, 162, 1780, 802), clip('policies', 15, 20, 62, 336, 1036, 404)],
+    [
+      clip('intermediate', 0, 7, 70, 527, 1780, 426),
+      clip('population', 7, 8, 70, 162, 1780, 802),
+      clip('policies', 15, 20, 62, 336, 1036, 404),
+    ],
   ],
   ['resources', 13],
   ['credits', 8],

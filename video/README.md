@@ -3,7 +3,7 @@
 The silent attachment runs for 6 min at 1920 × 1080 and 30 fps.
 Run `npm ci` and `npm run render` here to generate `Storyboard.html` and
 `SoRoMoX.mp4`. Keep them together and open the HTML file for chapter
-selection and replay controls. The 13 generated clips and the finished film
+selection and replay controls. The 15 generated clips and the finished film
 are local build products. This branch includes the animation source, plot
 data and policy replays.
 
@@ -57,9 +57,8 @@ the repository root, run `uv run python video/scripts/verify.py`.
   The plots use their own legends. [main.js](src/main.js) uses one seekable GSAP playhead.
 - [Shot list](scripts/shots.mjs) maps each render to the experiment that owns it.
   [curves.json](assets/curves.json) lets the editor rebuild plots without Python.
-  [motion.json](assets/motion.json) supplies the sampled backbones, targets and
-  rewards for the animated diagrams. The [Python example](scripts/example.py)
-  defines the GVS segment and its strain basis.
+  It includes 3D tip positions for the error labels in the gain diagram.
+  The [Python example](scripts/example.py) defines the GVS segment and its strain basis.
 
 ## Storyboard
 
@@ -87,7 +86,7 @@ the repository root, run `uv run python video/scripts/verify.py`.
 | 3:33 | Gain optimization | Show four tip errors, propagate loss gradients through earlier states and update the PID gains |
 | 4:04 | Contact | Compare nominal and constrained motion beside contact force and target distance |
 | 4:26 | Planning | Slow down one cycle, accelerate through replanning and show the selected plan during both full pushes with the Franka FR3 |
-| 4:59 | Reinforcement learning | Animate four parallel trajectories and rewards, fly through the grid and compare policy replays with the training curves |
+| 4:59 | Reinforcement learning | Show the PPO loop over an intermediate policy, fly through the trained population and compare time to the same return |
 | 5:39 | Software | Installation command and QR codes for the paper, documentation and GitHub |
 | 5:52 | Title | Repeat the opening frame sequence |
 
@@ -164,8 +163,10 @@ interpreting the animations.
   0, 1, 4, 15 and 99 come from the same optimization run. The script checks
   each loss and the final state history. Both controllers restart at the same
   physical time for each comparison. The gradient diagram shows the first 300 ms
-  after one gain update. It reports the 3D tip error at 100 ms intervals before
-  projecting the arm into a side view. The state includes
+  after one gain update. Four orthographic views share a camera and scale.
+  Each advances by 100 ms and holds at its labelled time. The white marker
+  denotes the tip and the green ring its target. The reported errors use
+  3D positions before projection. The state includes
   configuration, velocity and the controller integral. Each transition integrates
   the full closed loop between samples, so its derivatives include the controller
   evaluations inside the integrator. The reverse pass adds the local loss gradient
@@ -193,14 +194,13 @@ interpreting the animations.
   and predicted tentacle mounts by inverse kinematics, using the table
   placement and flange alignment from `rendering.py`.
   The arm is for visualization only. Playback follows simulation time.
-- **Learning**. The PPO diagram shows four environments from the first four
-  seconds of the same rollout. Each reward corresponds to the state after
-  the action. The marker indicates the moving target. The environment adds
-  a bonus of 1.5 for tip errors below 1 cm. The camera then descends along
-  an aisle and rises above the grid.
-  The grid repeats 64 environments from a continuous 50 s rollout of the
-  released policy. Both fly-throughs play robot and target motion at 5×.
-  The camera follows its original path in film time.
+- **Learning**. Policy evaluation, simulation, rewards, rollout storage and
+  the PPO update appear above a panoramic studio view. The first pass shows
+  16 environments after 12 GPU updates. The full view shows 64 environments
+  from the released policy. The grid repeats these trajectories into the
+  distance. Both passes play robot and target motion at 5×, with the camera
+  clock in film seconds. The comparison uses the first crossing of a mean
+  episode return of 60, interpolated on the three plotted curves.
   The two checkpoint replays use a fixed camera. [Replay provenance](../paper_results/secVg_parallel_rl/VIDEO.md)
   explains how the new policy motions are aligned to the paper's wall clock.
 

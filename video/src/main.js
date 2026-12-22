@@ -19,7 +19,7 @@ function draw() {
     if (u < 0 || u >= clip.duration) continue;
     const { x, y, w, h } = clip;
     ctx.clearRect(x, y, w, h);
-    if (clip.id === 'population') {
+    if (clip.id === 'population' || clip.id === 'intermediate') {
       const size = w < 1000 ? 28 : 40;
       const cx = x + w - 1.62 * size;
       const cy = y + 1.18 * size;

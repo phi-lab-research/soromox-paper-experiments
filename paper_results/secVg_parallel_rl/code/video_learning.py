@@ -1,5 +1,7 @@
 """Use the Figure 14 processing and measured time axes, even for the replay cut."""
 
+import argparse
+import json
 from pathlib import Path
 
 import numpy as np
@@ -8,8 +10,37 @@ import rl_training_curves as curves
 from paper_results.rendering.video_data import BUILD, pcs, save
 
 
+DATA = Path(__file__).resolve().parents[1] / "data"
+STRIP = DATA / "traj/video_intermediate.json"
+
+
+def archive_intermediate(rollout):
+    """Keep only the strains and target positions needed for the panoramic shot."""
+    with np.load(rollout) as a:
+        np.testing.assert_allclose(a["ts"], np.arange(526) / 15)
+        if str(a["policy"]) != "trained":
+            raise ValueError("Expected the saved intermediate policy")
+        q, ball = a["q_ts"], a["ball_ts"]
+        if q.shape != (526, 16, 6) or ball.shape != (526, 16, 3):
+            raise ValueError("Expected 35 seconds in 16 environments")
+        data = dict(
+            q=q.astype(float).round(6).tolist(),
+            ball=ball.astype(float).round(6).tolist(),
+        )
+    STRIP.write_text(json.dumps(data, separators=(",", ":"), allow_nan=False) + "\n")
+
+
+def export_strip():
+    data = json.loads(STRIP.read_text())
+    q, ball = np.asarray(data["q"]), np.asarray(data["ball"])
+    if q.shape != (526, 16, 6) or ball.shape != (526, 16, 3):
+        raise ValueError("Invalid intermediate rollout dimensions")
+    save("intermediate", dict(body=pcs(q, 0.25, n=10), ball=ball))
+
+
 def export():
-    root = Path(__file__).resolve().parents[1] / "data"
+    root = DATA
+    export_strip()
     rng = np.random.default_rng(curves.WANDB_SAMPLE_SEED)
     traces = {}
     groups = curves.discover_csv_groups(root / "reward_logs")
@@ -44,4 +75,11 @@ def export():
 
 
 if __name__ == "__main__":
-    export()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--archive-intermediate", type=Path)
+    args = parser.parse_args()
+    if args.archive_intermediate:
+        archive_intermediate(args.archive_intermediate)
+        export_strip()
+    else:
+        export()

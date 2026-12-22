@@ -1,6 +1,10 @@
 import { blue, ink, gray, orange, sat, paper } from './drawing.js';
-import { armView } from './motion.js';
-import motion from '../assets/motion.json';
+import {
+  responseX as xs,
+  revealTime,
+  responseFrame,
+} from '../../paper_results/secVd_control_gain_optimization/code/video_response.js';
+import D from '../assets/curves.json';
 
 export function gradient(g, t) {
   const { text, roman, math, node, layer, arrow, icon, path, note } = g;
@@ -11,7 +15,7 @@ export function gradient(g, t) {
     ['Tip kinematics', 'tip'],
     ['Tracking loss', 'loss'],
   ];
-  const xs = [260, 727, 1194, 1661];
+
   blocks.forEach(([label, symbol], i) => {
     const x = xs[i];
     reveal(0.29 * i, () => {
@@ -67,27 +71,41 @@ export function gradient(g, t) {
 
   // Consecutive samples from the same closed-loop response. A local loss
   // contributes to each adjoint together with the propagated future gradient.
-  const { body, target } = motion.gain;
+  const { tips, target } = D.gain;
+  // Mask the gaps between studio views and fade each state in at its own time.
+  let left = 70;
   xs.forEach((x, i) => {
-    const start = 1.25 + i * 0.73;
+    const start = revealTime(i);
+    g.rect(left, 445, x - 115 - left, 232, paper);
+    left = x + 115;
+    layer(1 - sat((t - start) / 0.32), 0, 0, () => g.rect(x - 115, 445, 230, 232, paper));
     reveal(start, () => {
-      const frame = Math.max(0, 5 * i - Math.round(5 * (1 - sat((t - start) / 0.53))));
-      text(frame * 20 + ' ms', x, 434, 30, gray);
-      const error = armView(g, body[frame], target, x, 481, 1.68, true);
-      text(error.toFixed(1) + ' mm', x, 695, 35, ink, '600');
-      if (i < 3)
+      const frame = responseFrame(t, i);
+      const k = Math.floor(frame);
+      const error = Math.hypot(
+        ...tips[k].map((v, j) => v + (frame - k) * (tips[Math.ceil(frame)][j] - v) - target[j]),
+      );
+      text(Math.round(frame * 20) + ' ms', x, 420, 30, gray);
+      text(error.toFixed(1) + ' mm', x, 706, 34, ink, '600');
+    });
+  });
+  g.rect(left, 445, 1850 - left, 232, paper);
+  xs.forEach((x, i) => {
+    const start = revealTime(i);
+    if (i < 3)
+      reveal(start, () =>
         arrow(
           [
-            [x + 107, 562],
-            [xs[i + 1] - 105, 562],
+            [x + 138, 561],
+            [xs[i + 1] - 138, 561],
           ],
-          (t - start - 0.16) / 0.57,
-        );
-    });
+          (t - start - 0.16) / 0.76,
+        ),
+      );
     reveal(5.2 + 0.12 * i, () => {
       arrow(
         [
-          [x, 723],
+          [x, 732],
           [x, 766],
         ],
         (t - 5.2 - 0.12 * i) / 0.56,

@@ -16,14 +16,18 @@ export function sample(rows, f) {
     j = Math.floor(i);
   return j === i ? rows[j] : mix(rows[j], rows[j + 1], i - j);
 }
-export function studio(width, height, { stencil = false } = {}) {
+export function studio(width, height, { stencil = false, orthoHeight = 0 } = {}) {
   const renderer = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, stencil });
   renderer.setSize(width, height);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.VSMShadowMap;
   document.body.append(renderer.domElement);
   const scene = new T.Scene(),
-    cam = new T.PerspectiveCamera(32, width / height, 0.003, 40);
+    halfY = orthoHeight / 2,
+    halfX = (halfY * width) / height,
+    cam = orthoHeight
+      ? new T.OrthographicCamera(-halfX, halfX, halfY, -halfY, 0.003, 40)
+      : new T.PerspectiveCamera(32, width / height, 0.003, 40);
   cam.up.set(0, 0, 1);
   const look = (eye, aim) => {
     cam.position.set(...eye);

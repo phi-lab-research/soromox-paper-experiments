@@ -1,28 +1,9 @@
 import { blue, orange, gray, ink, sat, line } from './drawing.js';
 import D from '../assets/curves.json';
-import { armView } from './motion.js';
-import motion from '../assets/motion.json';
-
-function rollouts(g, t) {
-  const step = Math.floor(60 * sat((t - 0.45) / 6.05));
-  motion.rollouts.forEach(({ body, target, reward }, i) => {
-    const x = 285.75 + 449.5 * i;
-    armView(g, body[step], target[step], x, 750, 0.77);
-    const y = (value) => 851 - 45 * value;
-    g.path(
-      [
-        [x - 164, y(0)],
-        [x + 164, y(0)],
-      ],
-      line,
-      3,
-    );
-    const samples = reward.slice(0, step).map((r, k) => [x - 164 + (328 * k) / 59, y(r)]);
-    if (step > 1) g.path(samples, blue, 4);
-    if (step) g.ellipse(...samples.at(-1), 6, 6, blue);
-    g.text(step ? 'Reward  ' + reward[step - 1].toFixed(2) : 'Reward', x, 920, 30, blue);
-  });
-}
+import {
+  returnLevel,
+  minutesToReturn,
+} from '../../paper_results/secVg_parallel_rl/code/video_return.js';
 
 export function learning(g) {
   const { header, flow, text, roman, chart, legend, note, path, layer } = g;
@@ -34,6 +15,7 @@ export function learning(g) {
     [cpu, blue, [10, 7]],
     [gpu, orange],
   ];
+  const times = lines.map(([series]) => minutesToReturn(series));
   const legendAt = (x, y) => {
     legend('PyElastica CPU', x, y, gray, [10, 7]);
     legend('SoRoMoX CPU', x, y + 53, blue, [10, 7]);
@@ -46,17 +28,29 @@ export function learning(g) {
         'Policy optimization with parallel rollouts',
       );
       if (t < 7) {
-        flow(['Policy', 'Parallel GPU|simulations', 'Trajectories|and rewards', 'PPO update'], t, {
-          y: 295,
-          h: 208,
-          size: 32,
-          icons: ['network', 'population', 'paths', 'update'],
-          loop: 'Updated policy',
-          period: 1.55,
-        });
-        layer(sat(t * 3), 0, 0, () => rollouts(g, t));
-        note('The policy earns a reward bonus when the tip is within 1 cm of its target.');
-      } else note('Each arm tracks a moving target with the same policy.');
+        flow(
+          [
+            'Policy',
+            'Parallel GPU|simulations',
+            'Reward|calculation',
+            'Rollout|buffer',
+            'PPO update',
+          ],
+          t,
+          {
+            y: 289,
+            h: 202,
+            x: 70,
+            width: 1780,
+            gap: 78,
+            size: 32,
+            icons: ['network', 'lanes', 'reward', 'paths', 'update'],
+            loop: 'Updated policy',
+            period: 1.35,
+          },
+        );
+        note('An intermediate policy generates trajectories in parallel for the next PPO update.');
+      } else note('The trained policy tracks a different moving target in each environment.');
       return;
     }
     if (t < 35) {
@@ -84,7 +78,11 @@ export function learning(g) {
       );
       text('Wall-clock time', 580, 812, 34, gray);
       roman(Math.round(clock) + ' min', 580, 891, 62, ink);
+      text('Time to a mean return of ' + returnLevel, 1252, 205, 34, ink, '600', 'left');
       legendAt(1252, 260);
+      times.forEach((minutes, i) =>
+        text(Math.round(minutes) + ' min', 1815, 260 + 53 * i, 32, lines[i][1], '600', 'right'),
+      );
       const axes = {
         x: 1252,
         y: 481,
@@ -98,14 +96,30 @@ export function learning(g) {
       };
       layer(0.22, 0, 0, () => chart(axes));
       chart({ ...axes, until: clock, cursor: true });
+      const y = axes.y + (axes.h * (120 - returnLevel)) / 180;
+      const x = axes.x + (axes.w * times[2]) / 20;
+      path(
+        [
+          [axes.x, y],
+          [x, y],
+        ],
+        gray,
+        2.5,
+        [9, 7],
+      );
+      if (clock >= times[2]) g.ellipse(x, y, 9, 9, orange);
       note(
-        'With parallel GPU simulation, the mean episode return becomes positive within 20 minutes.',
+        'With GPU parallelization, SoRoMoX reaches a mean return of ' +
+          returnLevel +
+          ' about ' +
+          Math.round(times[1] / times[2]) +
+          '× faster than on the CPU.',
       );
       return;
     }
     header(
       'Application Case Studies     /     Parallel Reinforcement Learning',
-      'Wall-clock time for policy training',
+      'Total training time for each policy',
     );
     const a = sat((t - 35) / 2.45);
     chart({
