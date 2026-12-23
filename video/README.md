@@ -1,25 +1,33 @@
-# SoRoMoX video attachment
+# SoRoMoX supplementary video
 
-The silent attachment runs for 6 min at 1920 × 1080 and 30 fps.
-[Find the source of a plot, diagram or simulation clip](SOURCES.md) or
-[jump to the storyboard](#storyboard).
+The final video is `video/SoRoMoX.mp4`, a six-minute silent film at 1920 × 1080
+and 30 fps. This repository contains the HyperFrames project, plot data and
+policy replays. The 15 simulation clips and the final MP4 are generated locally.
 
-HyperFrames produces `SoRoMoX.mp4` and a chapter player, `Storyboard.html`.
-Keep them together for local review. The repository includes the animation
-source, plot data and policy replays. The 15 clips and the finished film
-are local build products.
+[Scenes](#scenes) · [Source index](SOURCES.md) · [Regenerate the clips](#regenerate-the-simulation-clips)
+
+## Preview the framework overview
+
+Use Node.js 24, npm, Chrome, FFmpeg and ffprobe. Set `CHROME` to the browser
+executable if it is installed outside its usual location. From the repository
+root, run the following commands to preview the overview without simulation clips.
+
+```sh
+cd video
+npm ci
+npm run test:sources
+npm run render -- framework
+```
+
+Open `video/outputs/framework.mp4`. The source checks verify the scene times
+below, the clip manifest, renderer imports and CPU timing data.
 
 ## Prepare the media
 
-Run `npm ci` in `video/` first. You can check the renderer imports and CPU
-plot data with `npm run test:sources` before generating any media.
-For a quick preview, run `npm run render -- framework`. Open `outputs/framework.mp4` to
-review the animated overview.
-
-For the full composition, [regenerate the clips](#regenerate-the-simulation-clips)
-or restore the local clip archive from the repository root. The checksums
-identify the exact inputs used for this cut. Regenerated clips can differ
-across renderers and hardware.
+[Regenerate the simulation clips](#regenerate-the-simulation-clips) or restore
+an existing archive. To restore the archive, run these commands from the
+repository root. The checksums identify the exact recordings used for this cut.
+Rendering on different hardware can produce different files.
 
 ```sh
 tar -xzf /path/to/SoRoMoX-clips.tar.gz
@@ -28,56 +36,61 @@ shasum -a 256 -c video/clips.sha256
 
 ## Edit and render
 
-Use Node 24, npm, Chrome, FFmpeg and ffprobe. Run these commands in `video/`.
-Set `CHROME` to the executable path if Chrome is installed outside its usual location.
+After installing the dependencies and preparing the clips, run these commands
+from the repository root.
 
 ```sh
+cd video
 npm test
 npm run render
 ```
 
-For a live preview run `npm run preview` in HyperFrames Studio. The full render builds each scene as
-a separate composition, reuses the opening for the closing credits and joins
-the H.264 streams. It replaces the local MP4 and chapter page. To revise one
-scene after a full render, use e.g. `npm run render -- planning join`. Set
-`WORKERS=1` to reduce parallel captures. To verify the encoded result from
-the repository root, run `uv run python video/scripts/verify_paper_video.py`.
+HyperFrames renders each scene into `video/outputs/`. The closing credits
+reuse the opening title. FFmpeg joins the scenes into `video/SoRoMoX.mp4`.
+To verify playback, the title reprise, the force comparison and all three QR
+codes, run `uv run --no-sync python video/scripts/verify_paper_video.py` from the
+repository root after the [Python setup](../README.md#setup).
 
-[The source index](SOURCES.md) lists the scripts for each scene. The
-[shared drawing functions](src/drawing.js) and [diagram symbols](src/symbols.js)
-use blue arrows for forward signals and dashed coral arrows for gradients.
-Green denotes references, gold denotes measurements and purple denotes constraints.
-The plots use their own legends.
+For editing, run these commands in `video/`.
 
-## Storyboard
+- `npm run preview` opens the project in HyperFrames Studio.
+- `npm run render -- planning` renders just the planning scene.
+- `npm run render -- planning join` also updates the film using the other
+  scenes from a previous full render.
+- `WORKERS=1 npm run render` limits the full render to one worker.
 
-| Start | Scene | Visual sequence |
+## Scenes
+
+Use the scene ID with `npm run render -- <scene>`. The [source index](SOURCES.md)
+links each plot, diagram and simulation clip to its code. In the diagrams,
+blue arrows show forward signals and dashed coral arrows show gradients.
+Green denotes references, gold denotes measurements and purple denotes
+constraints. Plots have their own legends.
+
+| Start | Scene ID | Content |
 | --- | --- | --- |
-| 0:00 | Title | SoRoMoX mark, paper title, authors and institutional logos |
-| 0:08 | Three applications | Track a tip, push the box with the selected plan in view, and train a policy in parallel |
-| 0:20 | Control-Oriented Soft Robot Models | Section II |
-| 0:24 | Framework | Reveal the central robot models, computational capabilities and application case studies |
-| 0:34 | Models | Track the centerlines of the three model families as the arm deforms |
-| 0:52 | A Common Python Interface | Section III |
-| 0:56 | Python | Construct a GVS model and query its tip Jacobian, dynamics terms and actuation matrix |
-| 1:08 | Computational Capabilities and Performance | Section IV |
-| 1:12 | Compilation | Trace a PCS model evaluation and compare eager and JIT execution |
-| 1:24 | CUDA graph capture | Capture the same model's kernel sequence and compare individual launches with graph replay |
-| 1:36 | CPU simulation | Compare sequential rollouts with SoRoSim |
-| 1:48 | Derivatives | Propagate the state forward and sensitivities backward, insert the analytical dynamics derivative and expand the gradient into Jacobian rows |
-| 2:09 | GPU | Expand the helicoidal robot grid as aggregate throughput increases |
-| 2:25 | Application Case Studies | Section V |
-| 2:29 | Identification | Fit material properties, fit residuals per input, then predict residual forces from the tendon forces |
-| 3:01 | Model-based control | Introduce configuration feedback and the model terms available to the controller |
-| 3:08 | Setpoint regulation | Compare PID feedback, potential compensation and computed torque on two setpoint changes |
-| 3:15 | Trajectory tracking | Follow the moving reference and compare signed bending curvature errors |
-| 3:23 | Operational-space impedance control | Show partial feedback linearization, acceleration feedforward and gravity cancellation alongside tip tracking |
-| 3:33 | Gain optimization | Show four tip errors, propagate loss gradients through earlier states and update the PID gains |
-| 4:04 | Contact | Derive the HOCLF and HOCBF constraints, animate the two projections and compare force and tracking error |
-| 4:26 | Planning | Slow down one cycle, accelerate through replanning and show the selected plan during both full pushes with the Franka FR3 |
-| 4:59 | Reinforcement learning | Show the PPO loop over an intermediate policy, fly through the trained population and compare time to the same return |
-| 5:39 | Software | Installation command and QR codes for the paper, documentation and GitHub |
-| 5:52 | Title | Repeat the opening frame sequence |
+| 0:00 | `title` | Paper title, authors and institutional logos |
+| 0:08 | `teaser` | Model-based control, sampling-based motion planning and parallel reinforcement learning |
+| 0:20 | `provides` | Section II. Control-oriented soft robot models |
+| 0:24 | `framework` | Model families, computational capabilities and application case studies |
+| 0:34 | `models` | Backbone deformation in articulated, PCS and GVS models |
+| 0:52 | `interface` | Section III. A common Python interface |
+| 0:56 | `python` | GVS tip Jacobian, dynamics terms and actuation matrix |
+| 1:08 | `performance` | Section IV. Computational capabilities and performance |
+| 1:12 | `compile` | JAX compilation, Warp CUDA graph capture (1:24) and sequential CPU simulation against SoRoSim (1:36) |
+| 1:48 | `autodiff` | Reverse differentiation through a rollout and analytical dynamics derivatives |
+| 2:09 | `parallel` | Parallel simulations of helicoidal robots and GVS throughput on the GPU |
+| 2:25 | `cases` | Section V. Application case studies |
+| 2:29 | `identification` | Material identification, residual force estimation and learned residuals |
+| 3:01 | `control` | Configuration feedback and the model terms used by each controller |
+| 3:08 | `setpoint` | PID, potential compensation and computed torque during regulation and tracking (3:15) |
+| 3:23 | `impedance` | Operational-space impedance control and tip pose tracking |
+| 3:33 | `gains` | Gradients through closed-loop dynamics and PID gain optimization |
+| 4:04 | `contact` | HOCLF and HOCBF constraints, sequential projections and contact force limits |
+| 4:26 | `planning` | Receding-horizon planning and box and cylinder pushes with the Franka FR3 |
+| 4:59 | `learning` | Parallel PPO, policy replays, return against wall time and total training time |
+| 5:39 | `resources` | Package installation and QR codes for the paper, documentation and GitHub |
+| 5:52 | `credits` | Opening title repeated |
 
 ## Regenerate the simulation clips
 
@@ -94,18 +107,17 @@ environment. All four planning clips use its `urdf/fr3.urdf` and
 ```sh
 mkdir -p video/build
 export PYTHONPATH="$PWD"
-uv run python paper_results/secIVb_parallel_rollouts_gpu/code/simulate_helicoidal_robot.py "$SOROMOX_SOURCE"
-uv run python paper_results/secVa_system_identification/code/replay_parameter_and_residual_fits.py
-uv run python paper_results/secVd_control_gain_optimization/code/replay_pid_gain_optimization.py
-uv run python paper_results/secVf_sampling_based_mpc/code/export_mpc_predictions_and_execution.py
-uv run --with pycollada --with scipy python paper_results/secVf_sampling_based_mpc/code/export_franka_meshes_and_poses.py "$FRANKA_ASSET"
-uv run python paper_results/secVg_parallel_rl/code/run_rl_policy.py \
+uv run --no-sync python paper_results/secIVb_parallel_rollouts_gpu/code/simulate_helicoidal_robot.py "$SOROMOX_SOURCE"
+uv run --no-sync python paper_results/secVa_system_identification/code/replay_parameter_and_residual_fits.py
+uv run --no-sync python paper_results/secVd_control_gain_optimization/code/replay_pid_gain_optimization.py
+uv run --no-sync python paper_results/secVf_sampling_based_mpc/code/export_mpc_predictions_and_execution.py
+uv run --no-sync --with pycollada --with scipy python paper_results/secVf_sampling_based_mpc/code/export_franka_meshes_and_poses.py "$FRANKA_ASSET"
+uv run --no-sync python paper_results/secVg_parallel_rl/code/run_rl_policy.py \
   --policy trained --num-envs 64 --game-time 50 --control-fps 15 --seed 40 \
   --trajectory-output video/build/population_50s.npz --force
-uv run python video/scripts/export_clip_inputs.py
-uv run python video/scripts/export_plot_series.py
-cd video
-npm run shots
+uv run --no-sync python video/scripts/export_clip_inputs.py
+uv run --no-sync python video/scripts/export_plot_series.py
+(cd video && npm run shots)
 ```
 
 The command above renders the 14 Three.js clips. The GPU grid uses the
@@ -124,14 +136,16 @@ bash paper_results/secIVb_parallel_rollouts_gpu/code/render_helicoidal_grid_clip
 To rebuild individual clips, use their [filenames](SOURCES.md#simulation-clips)
 without the `.mp4` extension. For example, from `video/` run
 `npm run shots -- pid_gain_iterations mpc_replanning_cycle` to render the gain
-optimization and replanning clips. Each section defines its own camera and geometry. Three.js draws each frame at a specified
-simulation time and FFmpeg encodes 24 fps source clips. HyperFrames schedules
-the clips, fades, formulas, diagrams and charts. A few details matter when
-interpreting the animations.
+optimization and replanning clips. FFmpeg encodes the simulation clips at
+24 fps. HyperFrames places them on the 30 fps timeline alongside the plots
+and diagrams.
 
-- **CPU and GPU**. The CPU comparison uses published speed ratios and
-  co-timed backbone samples. The helicoidal grid repeats a simulated three-module
-  example for illustration. The chart uses the separate single-segment GVS
+## Interpreting the results
+
+- **CPU and GPU**. The CPU bars use the ratio of recorded SoRoSim and
+  SoRoMoX runtimes. Both backbones use the same simulation times. The grid
+  repeats the simulation of a helicoidal robot with three modules.
+  The chart uses the separate single-segment GVS
   throughput benchmark, normalized to one GPU rollout.
 - **Identification**. The material fit uses the eight calibration inputs and
   checks all 100 losses against the archive. The animation shows iterations 0–70.
@@ -143,8 +157,9 @@ interpreting the animations.
 - **Control**. The three controllers share a 30 s reference. The comparison plays
   two excerpts at real time, 1–8 s for regulation and 20–28 s for tracking.
   The plots use the original simulation clock. The reported tracking RMSEs
-  cover the entire 15–30 s tracking phase. Use `npm run shots -- regulation_and_tracking_comparison`
-  and `npm run render -- setpoint` to regenerate the comparison. The operational
+  cover the entire 15–30 s tracking phase. In `video/`, run
+  `npm run shots -- regulation_and_tracking_comparison` followed by
+  `npm run render -- setpoint` to regenerate the comparison. The operational
   example uses the archived two-segment trajectory. Its tip positions are checked
   against the recorded poses. The tracking, planning and learning scenes share
   the Three.js studio, with colors taken from the paper palette. Gain responses at iterations
@@ -206,6 +221,8 @@ interpreting the animations.
   episode return of 60, interpolated on the three plotted curves.
   The two checkpoint replays use a fixed camera. [Replay provenance](../paper_results/secVg_parallel_rl/VIDEO.md)
   explains how the new policy motions are aligned to the paper's wall clock.
+
+## Credits
 
 The project and institution marks identify SoRoMoX, TU Delft, MIT and
 [Khalifa University](https://www.ku.ac.ae/media/visual-identity-and-branding-guidelines).

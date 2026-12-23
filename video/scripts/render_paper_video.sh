@@ -15,7 +15,6 @@ for part in "$@"; do
     for s in $scenes; do echo "file '$s.mp4'"; done > outputs/concat.txt
     ffmpeg -loglevel error -y -f concat -safe 0 -i outputs/concat.txt -an -c copy -movflags +faststart outputs/SoRoMoX.mp4
     cp outputs/SoRoMoX.mp4 SoRoMoX.mp4
-    node scripts/build_storyboard_player.mjs
   elif [[ "$part" == credits && -f outputs/title.mp4 ]]; then
     cp outputs/title.mp4 outputs/credits.mp4
   else

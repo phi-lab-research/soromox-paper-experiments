@@ -1,7 +1,7 @@
 {
   "name": "soromox-paper-video",
   "version": "1.0.0",
-  "description": "HyperFrames storyboard and supplementary video for the SoRoMoX paper",
+  "description": "Supplementary video for the SoRoMoX paper, rendered with HyperFrames",
   "scripts": {
     "build": "node scripts/build_hyperframes_project.mjs",
     "preview": "npm run build && hyperframes preview build/project",

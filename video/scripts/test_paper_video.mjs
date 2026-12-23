@@ -29,7 +29,7 @@ import {
   previewOpacity,
 } from '../../paper_results/secVf_sampling_based_mpc/code/replanning_timing.js';
 
-test('The linear film covers the storyboard and closes on the title', () => {
+test('The six-minute film uses valid clip ranges and closes on the title', () => {
   const { scenes, duration } = sequence();
   assert.equal(duration, 360);
   assert.equal(scenes[0].name, 'title');
@@ -175,7 +175,9 @@ test('Plots cover the reported ranges and use minutes', () => {
 
 test('Execution speedups use the recorded paired samples for one PCS query', () => {
   const data = JSON.parse(
-    fs.readFileSync('../paper_results/secIV_model_evaluation/data/drl_lambda_dual.json'),
+    fs.readFileSync(
+      '../paper_results/secIV_model_evaluation/data/pcs_dynamics_jit_and_cuda_graph_3975wx_rtx3090.json',
+    ),
   );
   assert.equal(data.query, 'PCS.dynamics_terms');
   assert.equal(data.segments, 2);

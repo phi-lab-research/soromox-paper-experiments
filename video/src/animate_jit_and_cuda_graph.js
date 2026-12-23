@@ -1,7 +1,7 @@
 import { evaluationSeconds } from './timeline.js';
 // The operation sequence is schematic. Only the latency bars encode measurements.
 import { blue, gray, ink, line, sat } from './drawing.js';
-import data from '../../paper_results/secIV_model_evaluation/data/drl_lambda_dual.json';
+import data from '../../paper_results/secIV_model_evaluation/data/pcs_dynamics_jit_and_cuda_graph_3975wx_rtx3090.json';
 
 export function evaluation(g, t) {
   const { layer, path, rect, ellipse, text, roman, arrow, math, header, note } = g;

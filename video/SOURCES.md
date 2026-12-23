@@ -1,6 +1,6 @@
 # Sources for the SoRoMoX video
 
-Use the [storyboard](README.md#storyboard) to find a scene by time.
+Use the [scene list](README.md#scenes) to find a scene by time.
 The [timeline](src/timeline.js) places the clips and overlays. A scene can
 combine multiple clips, and one clip can appear in several scenes.
 
@@ -40,7 +40,7 @@ The grid script runs [`render_helicoidal_grid_frames.py`](../paper_results/secIV
 
 HyperFrames draws the plots in the film. [export_plot_series.py](scripts/export_plot_series.py)
 collects the measurements and replay traces in [curves.json](assets/curves.json).
-The JIT and CUDA graph scene reads [paired timing samples](../paper_results/secIV_model_evaluation/data/drl_lambda_dual.json)
+The JIT and CUDA graph scene reads [paired timing samples](../paper_results/secIV_model_evaluation/data/pcs_dynamics_jit_and_cuda_graph_3975wx_rtx3090.json)
 directly. The [benchmark](../paper_results/secIV_model_evaluation/code/benchmark_pcs_jit_and_cuda_graph.py)
 records both comparisons.
 
@@ -68,6 +68,5 @@ with LaTeX and dvisvgm to regenerate [formulas.json](assets/formulas.json).
 For a single scene, `npm run render -- gains` produces `outputs/gains.mp4`.
 [render_paper_video.sh](scripts/render_paper_video.sh) calls
 [build_hyperframes_project.mjs](scripts/build_hyperframes_project.mjs) to assemble
-the scene. A full render joins the chapters and generates the
-[storyboard player](scripts/build_storyboard_player.mjs).
+the scene. A full render joins the 22 scenes into `SoRoMoX.mp4`.
 See [Edit and render](README.md#edit-and-render) for commands and verification.

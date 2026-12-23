@@ -6,7 +6,20 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { build } from 'esbuild';
 import { shots } from './clip_manifest.mjs';
-import { timeline } from '../src/timeline.js';
+import { sequence, timeline } from '../src/timeline.js';
+
+test('README scene IDs and start times follow the film timeline', () => {
+  const guide = fs.readFileSync('README.md', 'utf8');
+  const rows = [...guide.matchAll(/^\| (\d+):(\d{2}) \| `(\w+)` \|/gm)];
+  const listed = rows.map(([, minutes, seconds, name]) => ({
+    name,
+    start: 60 * Number(minutes) + Number(seconds),
+  }));
+  assert.deepEqual(
+    listed,
+    sequence().scenes.map(({ name, start }) => ({ name, start })),
+  );
+});
 
 test('Every clip in the timeline has a renderer and an archive entry', async () => {
   const used = new Set(timeline.flatMap((scene) => scene.clips.map(({ id }) => id)));

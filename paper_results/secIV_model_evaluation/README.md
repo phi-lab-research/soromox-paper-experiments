@@ -8,7 +8,7 @@ radius.
 
 ## Results used in the video
 
-[Recorded samples from drl-lambda-dual](data/drl_lambda_dual.json) use an
+[Recorded samples from drl-lambda-dual](data/pcs_dynamics_jit_and_cuda_graph_3975wx_rtx3090.json) use an
 AMD Ryzen Threadripper PRO 3975WX and an NVIDIA GeForce RTX 3090. GPU 1 was
 idle before the run. The table gives the median of 101 sample means and
 the interquartile range in parentheses, in microseconds per evaluation.
@@ -19,9 +19,10 @@ the interquartile range in parentheses, in microseconds per evaluation.
 | Warp on GPU, two individual launches to one graph replay | 122.8 (122.5–128.5) | 81.1 (80.8–81.1) | 1.52× |
 
 The two speedups have different baselines. Each compares a change in execution
-on one device. The [initial measurements on drl-hpz2](data/drl_hpz2.json)
-used a shared GPU with substantial timing variability. The video uses the
-second machine for both comparisons. The diagrams illustrate dependencies
+on one device. The [initial measurements on drl-hpz2](data/pcs_dynamics_jit_and_cuda_graph_285k_rtx5090.json)
+used a Core Ultra 9 285K and a shared RTX 5090 with substantial timing
+variability. Both comparisons in the video use the measurements from
+`drl-lambda-dual`. The diagrams illustrate dependencies
 and launch order. Only the latency bars encode measured durations.
 
 ## Reproduction
@@ -33,7 +34,7 @@ recorded in the result. Select an available device with CUDA_VISIBLE_DEVICES.
 cd paper_results/secIV_model_evaluation
 CUDA_VISIBLE_DEVICES=1 uv run --no-project --python 3.12 \
   --with 'soromox[warp]==0.8.0' --with 'warp-lang==1.20.1' --with 'jax==0.12.2' \
-  python code/benchmark_pcs_jit_and_cuda_graph.py data/local.json
+  python code/benchmark_pcs_jit_and_cuda_graph.py data/pcs_dynamics_jit_and_cuda_graph_local.json
 ```
 
 The script fixes JAX to CPU and uses Warp directly on the selected GPU.
