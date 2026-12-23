@@ -1,7 +1,7 @@
 # SoRoMoX paper experiments
 
 Code, datasets, checkpoints, and figures for reproducing the experiments in
-**[SoRoMoX: Fast, Differentiable, and Parallelizable Soft Robot Models](https://arxiv.org/abs/2608.06650)**.
+**[SoRoMoX: Fast, Differentiable, and Scalable Soft Robot Models for Control, Optimization, and Learning](https://arxiv.org/abs/2608.06650)**.
 
 [Video](video/README.md) · [Experiment index](paper_results/README.md) · [Library](https://github.com/phi-lab-research/soromox) ·
 [API documentation](https://phi-lab-research.github.io/soromox) · [Citation](CITATION.cff)

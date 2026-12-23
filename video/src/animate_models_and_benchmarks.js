@@ -9,7 +9,7 @@ export function framework(g) {
   const { text, roman, flow, arrow, rect, note, layer, header, logo, rod } = g;
   function title() {
     logo('soromox', 973, 150, 440, 266);
-    roman('Fast, Differentiable, and Scalable Continuum Soft Robot Models', 960, 370, 60);
+    roman('Fast, Differentiable, and Scalable Soft Robot Models', 960, 370, 60);
     roman('for Control, Optimization, and Learning', 960, 447, 60);
     const authors = [
       'Maximilian Stölzle, Solange Gribonval, Daniel Feliu-Talegon,',
