@@ -6,7 +6,7 @@ import { once } from 'node:events';
 import { spawn } from 'node:child_process';
 import { build } from 'esbuild';
 import { fileURLToPath } from 'node:url';
-import { shots } from './shots.mjs';
+import { shots } from './clip_manifest.mjs';
 process.chdir(fileURLToPath(new URL('..', import.meta.url)));
 const browser = await chromium.launch({
   channel: process.env.CHROME ? undefined : 'chrome',
@@ -16,18 +16,13 @@ const browser = await chromium.launch({
 try {
   for (const id of process.argv.length > 2 ? process.argv.slice(2) : Object.keys(shots)) {
     if (!Object.hasOwn(shots, id)) throw Error('Unknown shot ' + id);
-    const { section, src, data, width: w, height: h, seconds } = shots[id];
-    if (id === 'batching') {
+    const { section, renderer, data, franka: showFranka, width: w, height: h, seconds } = shots[id];
+    if (renderer.endsWith('.sh')) {
       console.log(
-        'Generate batching with paper_results/' +
-          section +
-          '/code/' +
-          src +
-          '.py on a Newton RTX host.',
+        `On a Newton RTX host, run from the repository root: bash paper_results/${section}/code/${renderer}`,
       );
       continue;
     }
-    const showFranka = src === 'video_planning';
     const page = await browser.newPage();
     page.on('pageerror', (e) => console.error(e));
     page.on('console', (m) => {
@@ -36,9 +31,9 @@ try {
     const bundle = await build({
       stdin: {
         contents: `import {studio} from '../paper_results/rendering/video/studio.js';
-          import {setup} from '../paper_results/${section}/code/${src}.js';
+          import {setup} from '../paper_results/${section}/code/${renderer}';
           window.run = (data) => {
-            const scene = studio(${w},${h}, { stencil: ${showFranka}, orthoHeight: ${shots[id].orthoHeight ?? 0} })
+            const scene = studio(${w},${h}, { stencil: ${!!showFranka}, orthoHeight: ${shots[id].orthoHeight ?? 0} })
             const frame = setup(scene, data, '${id}')
             window.shot = (time) => {
               frame(time)

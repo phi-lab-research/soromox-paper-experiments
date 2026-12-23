@@ -3,11 +3,12 @@
   "version": "1.0.0",
   "description": "HyperFrames storyboard and supplementary video for the SoRoMoX paper",
   "scripts": {
-    "build": "node scripts/build.mjs",
+    "build": "node scripts/build_hyperframes_project.mjs",
     "preview": "npm run build && hyperframes preview build/project",
-    "render": "bash scripts/render.sh",
-    "shots": "node scripts/frames.mjs",
-    "test": "node --test scripts/test.mjs && npm run build && hyperframes lint build/project && node scripts/check.mjs"
+    "render": "bash scripts/render_paper_video.sh",
+    "shots": "node scripts/render_simulation_clips.mjs",
+    "test:sources": "node --test scripts/test_clip_sources.mjs",
+    "test": "node --test scripts/test_clip_sources.mjs scripts/test_paper_video.mjs && npm run build && hyperframes lint build/project && node scripts/check_scene_layout.mjs"
   },
   "license": "MIT",
   "type": "module",

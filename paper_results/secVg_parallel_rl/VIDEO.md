@@ -1,6 +1,6 @@
 # Policy replays in the video attachment
 
-[Training curves](code/video_learning.py) read the archived reward logs used
+[Training curves](code/export_ppo_rollouts_and_returns.py) read the archived reward logs used
 by the paper and reuse the sampling, smoothing and two-run average from
 [rl_training_curves.py](code/rl_training_curves.py). Its aggregate time grid
 is already in minutes. The plot uses PyElastica CPU, SoRoMoX CPU and
@@ -42,7 +42,7 @@ uv run python "$code/run_rl_policy.py" --policy trained \
   --vecnormalize-path "$work/gpu/env_vecnormalize_step_153600.pkl" \
   --num-envs 16 --game-time 35 --control-fps 15 --seed 40 \
   --trajectory-output video/build/intermediate.npz
-uv run python "$code/video_learning.py" --archive-intermediate video/build/intermediate.npz
+uv run python "$code/export_ppo_rollouts_and_returns.py" --archive-intermediate video/build/intermediate.npz
 (cd video && npm run shots -- intermediate)
 ```
 
@@ -96,7 +96,7 @@ CUDA_VISIBLE_DEVICES="" python code/train.py --device cpu --num-envs 2 \
 python code/train.py --device gpu --num-envs 512 --n-steps 25 --seed 0 \
   --total-timesteps 358400 --checkpoint-freq 12800 --checkpoint-dir "$work/gpu" \
   --save-dir "$work/gpu" --reward-csv "$work/gpu/return.csv"
-CUDA_VISIBLE_DEVICES="" JAX_PLATFORMS=cpu python code/video_checkpoints.py "$work" \
+CUDA_VISIBLE_DEVICES="" JAX_PLATFORMS=cpu python code/replay_ppo_checkpoints.py "$work" \
   --output "$work/video_policy_replays.npz"
 ```
 

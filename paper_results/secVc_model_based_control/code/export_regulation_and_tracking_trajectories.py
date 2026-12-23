@@ -1,4 +1,4 @@
-"""Matched configuration-space responses to the published combined reference."""
+"""Export configuration-space comparisons and operational-space pose tracking."""
 
 from pathlib import Path
 

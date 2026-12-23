@@ -1,4 +1,4 @@
-import { trialTime, cut } from './video_excerpt.js';
+import { trialTime, cut } from './regulation_tracking_timing.js';
 import { sample, red, green } from '../../rendering/video/studio.js';
 export function setup(S, d) {
   // The full motion spans x = [-13.2, 115] mm and projects vertically

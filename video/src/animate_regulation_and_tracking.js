@@ -3,7 +3,7 @@ import {
   regulation,
   tracking as trajectory,
   cut,
-} from '../../paper_results/secVc_model_based_control/code/video_excerpt.js';
+} from '../../paper_results/secVc_model_based_control/code/regulation_tracking_timing.js';
 import { blue, ink, gray, green, line, paper, sat } from './drawing.js';
 import D from '../assets/curves.json';
 

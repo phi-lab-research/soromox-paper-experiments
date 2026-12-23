@@ -14,14 +14,21 @@ def read(name):
 
 
 def export():
-    folder = HERE.parent / "paper_results" / "secIVb_parallel_rollouts_gpu" / "data"
+    results = HERE.parent / "paper_results"
+    cpu = results / "secIVa_benchmarking_sequential_cpu/data/benchmark_cpu_runtime.json"
+    cases = {row["case"]: row for row in json.loads(cpu.read_text())["cases"]}
+    order = ("planar_pcs", "spatial_pcs", "complex_gvs", "tendon_driven_gvs")
+    cpu_speedup = [
+        round(cases[key]["sorosim_s"] / cases[key]["soromox_s"], 1) for key in order
+    ]
+    folder = results / "secIVb_parallel_rollouts_gpu" / "data"
     with (folder / "parallel_rollout_benchmark.csv").open() as f:
         rates = {
             int(row["batch_size"]): float(row["total_speed_ratio"])
             for row in csv.DictReader(f)
             if row["system"] == "gvs" and row["segment_count"] == "1"
         }
-    differentiation = HERE.parent / "paper_results" / "secIVc_differentiation" / "data"
+    differentiation = results / "secIVc_differentiation" / "data"
     reverse = {}
     for system in ("pcs", "gvs"):
         with (differentiation / f"{system}_cpu_drl_hpz2_spatial.csv").open() as f:
@@ -41,6 +48,7 @@ def export():
     minutes = read("replay")["minutes"]
     obj = dict(
         minutes=minutes,
+        cpu_speedup=cpu_speedup,
         reverse=reverse,
         contact={
             k: {s: contact[k][s] for s in ["force", "distance"]}

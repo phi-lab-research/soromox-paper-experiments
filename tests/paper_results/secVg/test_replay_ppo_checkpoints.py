@@ -7,7 +7,7 @@ import numpy as np
 
 CASE = Path(__file__).resolve().parents[3] / "paper_results/secVg_parallel_rl"
 spec = importlib.util.spec_from_file_location(
-    "video_checkpoints", CASE / "code/video_checkpoints.py"
+    "replay_ppo_checkpoints", CASE / "code/replay_ppo_checkpoints.py"
 )
 video = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(video)

@@ -1,8 +1,8 @@
-import { dividers } from './sections.js';
+import { dividers } from './animate_section_titles.js';
 import { drawing, paper, sat } from './drawing.js';
-import { framework } from './framework.js';
-import { applications } from './applications.js';
-import { endCard } from './resources.js';
+import { framework } from './animate_models_and_benchmarks.js';
+import { applications } from './animate_application_cases.js';
+import { endCard } from './animate_software_access.js';
 const { scenes, duration } = SEQUENCE;
 const ctx = document.querySelector('#board').getContext('2d');
 const g = drawing(ctx);

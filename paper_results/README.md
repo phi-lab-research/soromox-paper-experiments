@@ -7,7 +7,9 @@ This directory maps sections of the
 [SoRoMoX preprint](https://arxiv.org/abs/2608.06650) to the code, data, and
 canonical outputs used to produce the reported results. Each section keeps
 scripts under `code/`, source or generated artifacts under `data/`, and
-publication figures/videos under `outputs/`.
+publication figures/videos under `outputs/`. The [video source index](../video/SOURCES.md)
+links each animation to its experiment and plot. The supplementary video
+uses local clips in each section’s `data/video/` directory.
 
 | Paper section | Directory | Reproduced artifacts |
 | --- | --- | --- |

@@ -1,4 +1,4 @@
-import { ink, blue, gray, line, paper, sat } from './drawing.js';
+import { ink, blue, gray, paper, sat } from './drawing.js';
 
 export function impedance(g, t) {
   const { path, rect, text, roman, math, layer, arrow, ellipse, header, note } = g;

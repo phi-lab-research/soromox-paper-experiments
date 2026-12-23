@@ -3,7 +3,7 @@ import D from '../assets/curves.json';
 import {
   returnLevel,
   minutesToReturn,
-} from '../../paper_results/secVg_parallel_rl/code/video_return.js';
+} from '../../paper_results/secVg_parallel_rl/code/time_to_target_return.js';
 
 export function learning(g) {
   const { header, flow, text, roman, chart, legend, note, path, layer } = g;

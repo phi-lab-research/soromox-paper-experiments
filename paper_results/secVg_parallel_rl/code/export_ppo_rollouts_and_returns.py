@@ -66,12 +66,12 @@ def export():
             dict(body=pcs(a["q_ts"], 0.25, n=10), ball=a["ball_ts"]),
         )
     replay = root / "traj/video_policy_replays.npz"
-    if replay.exists():
-        with np.load(replay) as a:
-            save(
-                "replay",
-                dict(body=pcs(a["q"], 0.25), ball=a["ball"], minutes=a["minutes"]),
-            )
+    # A missing archive must not silently reuse an older replay.json.
+    with np.load(replay) as a:
+        save(
+            "replay",
+            dict(body=pcs(a["q"], 0.25), ball=a["ball"], minutes=a["minutes"]),
+        )
 
 
 if __name__ == "__main__":

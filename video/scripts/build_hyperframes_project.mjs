@@ -1,7 +1,7 @@
 import { build } from 'esbuild';
 import fs from 'node:fs';
 import path from 'node:path';
-import { shots } from './shots.mjs';
+import { shots } from './clip_manifest.mjs';
 import { sequence } from '../src/timeline.js';
 import { fileURLToPath } from 'node:url';
 process.chdir(fileURLToPath(new URL('..', import.meta.url)));

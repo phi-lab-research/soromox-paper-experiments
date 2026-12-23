@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from paper_results.secIVb_parallel_rollouts_gpu.code.video_batch_studio import (
+from paper_results.secIVb_parallel_rollouts_gpu.code.composite_helicoidal_grid_shadows import (
     compose,
     layout,
     studio,

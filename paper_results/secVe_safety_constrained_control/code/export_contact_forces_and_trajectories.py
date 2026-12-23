@@ -1,4 +1,4 @@
-"""Render both contact trials against the same scene and time base."""
+"""Export both contact trials against the same scene and time base."""
 
 from pathlib import Path
 

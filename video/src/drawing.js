@@ -476,3 +476,5 @@ export function drawing(c) {
   };
 }
 export { sat };
+
+export const phase = (u, arr) => arr.filter((cut) => u >= cut).length;

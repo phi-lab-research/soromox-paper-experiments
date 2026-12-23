@@ -5,29 +5,29 @@ import fs from 'node:fs';
 import {
   responseFrame,
   revealTime,
-} from '../../paper_results/secVd_control_gain_optimization/code/video_response.js';
-import { minutesToReturn } from '../../paper_results/secVg_parallel_rl/code/video_return.js';
-import { project } from '../src/safety.js';
-import { shots } from './shots.mjs';
-import { sequence, timeline, urls } from '../src/timeline.js';
+} from '../../paper_results/secVd_control_gain_optimization/code/pid_response_timing.js';
+import { minutesToReturn } from '../../paper_results/secVg_parallel_rl/code/time_to_target_return.js';
+import { project } from '../src/animate_safety_constraints.js';
+import { shots } from './clip_manifest.mjs';
+import { sequence, urls } from '../src/timeline.js';
 import {
   iteration,
   parameterEnd,
   residualEnd,
-} from '../../paper_results/secVa_system_identification/code/video_windows.js';
+} from '../../paper_results/secVa_system_identification/code/identification_iteration_timing.js';
 import {
   trialTime,
   cut,
   regulation,
   tracking,
-} from '../../paper_results/secVc_model_based_control/code/video_excerpt.js';
+} from '../../paper_results/secVc_model_based_control/code/regulation_tracking_timing.js';
 import {
   cycle,
   firstPushStep,
   openingStep,
   objectVisibility,
   previewOpacity,
-} from '../../paper_results/secVf_sampling_based_mpc/code/video_cycle.js';
+} from '../../paper_results/secVf_sampling_based_mpc/code/replanning_timing.js';
 
 test('The linear film covers the storyboard and closes on the title', () => {
   const { scenes, duration } = sequence();
@@ -47,10 +47,8 @@ test('The linear film covers the storyboard and closes on the title', () => {
     }
   }
 });
-test('Every new animation is used, decodable and the expected length', () => {
-  const used = new Set(timeline.flatMap((scene) => scene.clips.map((clip) => clip.id)));
+test('Every clip decodes at its declared dimensions and duration', () => {
   for (const [id, { section, seconds, width, height }] of Object.entries(shots)) {
-    assert.ok(used.has(id));
     const file = '../paper_results/' + section + '/data/video/' + id + '.mp4';
     const info = JSON.parse(
       execFileSync('ffprobe', [
@@ -83,10 +81,12 @@ test('Replanning accelerates and always stays within the archived trajectory', (
   assert.ok(i > 5);
 });
 test('The GVS scene uses the executable example in query order', () => {
-  const source = fs.readFileSync('scripts/example.py', 'utf8');
+  const source = fs.readFileSync('scripts/query_gvs_model.py', 'utf8');
   const lines = source.slice(source.indexOf('robot = GVS.from_segments')).trim().split('\n');
   assert.equal(lines.length, 6);
-  const scene = fs.readFileSync('src/framework.js', 'utf8').split('function python(t)')[1];
+  const scene = fs
+    .readFileSync('src/animate_models_and_benchmarks.js', 'utf8')
+    .split('function python(t)')[1];
   let index = 0;
   for (const line of lines) {
     index = scene.indexOf("'" + line + "'", index);

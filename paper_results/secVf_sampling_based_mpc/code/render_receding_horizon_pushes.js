@@ -4,8 +4,8 @@ import {
   objectVisibility,
   firstPushStep,
   openingStep,
-} from './video_cycle.js';
-import { franka } from './video_franka.js';
+} from './replanning_timing.js';
+import { franka } from './draw_franka_predictions.js';
 import { sample, clamp, mix, red, blue, gold, green } from '../../rendering/video/studio.js';
 export function setup(S, d, id) {
   const teaser = id === 'shapePlans',

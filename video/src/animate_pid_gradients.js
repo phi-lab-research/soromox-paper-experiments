@@ -3,7 +3,7 @@ import {
   responseX as xs,
   revealTime,
   responseFrame,
-} from '../../paper_results/secVd_control_gain_optimization/code/video_response.js';
+} from '../../paper_results/secVd_control_gain_optimization/code/pid_response_timing.js';
 import D from '../assets/curves.json';
 
 export function gradient(g, t) {

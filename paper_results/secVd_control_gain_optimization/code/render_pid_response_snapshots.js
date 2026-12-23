@@ -1,5 +1,5 @@
 import { sample, red } from '../../rendering/video/studio.js';
-import { responseFrame, responseX } from './video_response.js';
+import { responseFrame, responseX } from './pid_response_timing.js';
 
 export function setup(S, d) {
   const step = d.steps.indexOf(1);

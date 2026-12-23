@@ -1,4 +1,4 @@
-import { previewOpacity } from './video_cycle.js';
+import { previewOpacity } from './replanning_timing.js';
 
 // Each translucent arm shares the solid arm's geometry.
 export function franka({ T, scene }, { meshes, ...poses }, trial, sweep = false) {
@@ -10,7 +10,7 @@ export function franka({ T, scene }, { meshes, ...poses }, trial, sweep = false)
   const links = makeLinks();
   const { executed, predicted } = poses[trial];
   if (predicted.some((row) => row.length !== 10))
-    throw new Error('Regenerate the full Franka horizon with video_franka.py');
+    throw new Error('Regenerate the full Franka horizon with export_franka_meshes_and_poses.py');
   const ghosts = (sweep ? [1] : previewOpacity).map((opacity) => ({
     links: makeLinks(),
     opacity: 0.64 * opacity,

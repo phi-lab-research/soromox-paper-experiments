@@ -1,16 +1,19 @@
 # SoRoMoX video attachment
 
 The silent attachment runs for 6 min at 1920 × 1080 and 30 fps.
-Run `npm ci` and `npm run render` here to generate `Storyboard.html` and
-`SoRoMoX.mp4`. Keep them together and open the HTML file for chapter
-selection and replay controls. The 15 generated clips and the finished film
-are local build products. This branch includes the animation source, plot
-data and policy replays.
+[Find the source of a plot, diagram or simulation clip](SOURCES.md) or
+[jump to the storyboard](#storyboard).
+
+HyperFrames produces `SoRoMoX.mp4` and a chapter player, `Storyboard.html`.
+Keep them together for local review. The repository includes the animation
+source, plot data and policy replays. The 15 clips and the finished film
+are local build products.
 
 ## Prepare the media
 
-For a quick preview without simulation data, run `npm ci` and
-`npm run render -- framework` in `video/`. Open `outputs/framework.mp4` to
+Run `npm ci` in `video/` first. You can check the renderer imports and CPU
+plot data with `npm run test:sources` before generating any media.
+For a quick preview, run `npm run render -- framework`. Open `outputs/framework.mp4` to
 review the animated overview.
 
 For the full composition, [regenerate the clips](#regenerate-the-simulation-clips)
@@ -29,7 +32,6 @@ Use Node 24, npm, Chrome, FFmpeg and ffprobe. Run these commands in `video/`.
 Set `CHROME` to the executable path if Chrome is installed outside its usual location.
 
 ```sh
-npm ci
 npm test
 npm run render
 ```
@@ -39,26 +41,13 @@ a separate composition, reuses the opening for the closing credits and joins
 the H.264 streams. It replaces the local MP4 and chapter page. To revise one
 scene after a full render, use e.g. `npm run render -- planning join`. Set
 `WORKERS=1` to reduce parallel captures. To verify the encoded result from
-the repository root, run `uv run python video/scripts/verify.py`.
+the repository root, run `uv run python video/scripts/verify_paper_video.py`.
 
-- [Timeline](src/timeline.js) defines durations, media positions and QR destinations.
-- [Framework](src/framework.js) draws the opening, models and computation.
-  [Repeated model evaluations](src/evaluation.js) reads the
-  [paired timing measurements](../paper_results/secIV_model_evaluation/README.md).
-  [Figure 1](src/overview.js) builds the overview from animated vector shapes.
-  [Section cards](src/sections.js) follow the manuscript numbering.
-  Run `python3 scripts/formulas.py` with LaTeX and dvisvgm after changing equations.
-  The resulting SVG paths are stored in `assets/formulas.json`.
-- [Applications](src/applications.js) and [learning](src/learning.js) draw the
-  experiments. The [drawing functions](src/drawing.js) share typography, plots
-  and feedback diagrams. [Diagram symbols](src/symbols.js) show model operations.
-  Blue arrows carry forward signals and dashed coral arrows carry gradients.
-  Green denotes references, gold denotes measurements and purple denotes constraints.
-  The plots use their own legends. [main.js](src/main.js) uses one seekable GSAP playhead.
-- [Shot list](scripts/shots.mjs) maps each render to the experiment that owns it.
-  [curves.json](assets/curves.json) lets the editor rebuild plots without Python.
-  It includes 3D tip positions for the error labels in the gain diagram.
-  The [Python example](scripts/example.py) defines the GVS segment and its strain basis.
+[The source index](SOURCES.md) lists the scripts for each scene. The
+[shared drawing functions](src/drawing.js) and [diagram symbols](src/symbols.js)
+use blue arrows for forward signals and dashed coral arrows for gradients.
+Green denotes references, gold denotes measurements and purple denotes constraints.
+The plots use their own legends.
 
 ## Storyboard
 
@@ -93,8 +82,9 @@ the repository root, run `uv run python video/scripts/verify.py`.
 ## Regenerate the simulation clips
 
 The local MP4s in `paper_results/<section>/data/video/` are the
-inputs to HyperFrames. To regenerate the geometry, use the repository setup
-and a checkout of [SoRoMoX v0.8.0](https://github.com/phi-lab-research/soromox/tree/v0.8.0)
+inputs to HyperFrames. Follow the [repository setup](../README.md) and
+fetch the Git LFS inputs for the gain optimization, manipulation and RL
+experiments. To regenerate the geometry, use a checkout of [SoRoMoX v0.8.0](https://github.com/phi-lab-research/soromox/tree/v0.8.0)
 for the helicoidal example. From the repository root, set `SOROMOX_SOURCE` to
 that checkout. Set `FRANKA_ASSET` to the directory returned by
 `newton.utils.download_asset("franka_emika_panda")` in the paper rendering
@@ -104,35 +94,31 @@ environment. All four planning clips use its `urdf/fr3.urdf` and
 ```sh
 mkdir -p video/build
 export PYTHONPATH="$PWD"
-uv run python paper_results/secIVb_parallel_rollouts_gpu/code/video_helices.py "$SOROMOX_SOURCE"
-uv run python paper_results/secVa_system_identification/code/video_fit.py
-uv run python paper_results/secVd_control_gain_optimization/code/video_gains.py
-uv run python paper_results/secVf_sampling_based_mpc/code/video_horizon.py
-uv run --with pycollada --with scipy python paper_results/secVf_sampling_based_mpc/code/video_franka.py "$FRANKA_ASSET"
+uv run python paper_results/secIVb_parallel_rollouts_gpu/code/simulate_helicoidal_robot.py "$SOROMOX_SOURCE"
+uv run python paper_results/secVa_system_identification/code/replay_parameter_and_residual_fits.py
+uv run python paper_results/secVd_control_gain_optimization/code/replay_pid_gain_optimization.py
+uv run python paper_results/secVf_sampling_based_mpc/code/export_mpc_predictions_and_execution.py
+uv run --with pycollada --with scipy python paper_results/secVf_sampling_based_mpc/code/export_franka_meshes_and_poses.py "$FRANKA_ASSET"
 uv run python paper_results/secVg_parallel_rl/code/run_rl_policy.py \
   --policy trained --num-envs 64 --game-time 50 --control-fps 15 --seed 40 \
   --trajectory-output video/build/population_50s.npz --force
-uv run python video/scripts/data.py
-uv run python video/scripts/curves.py
+uv run python video/scripts/export_clip_inputs.py
+uv run python video/scripts/export_plot_series.py
 cd video
 npm run shots
 ```
 
-The GPU grid uses the paper's Newton RTX studio. Render it separately
+The command above renders the 14 Three.js clips. The GPU grid uses the
+paper’s Newton RTX studio. Render it separately
 on a CUDA host with Newton 1.8, Warp 1.19, OVRTX 0.7 and Pillow.
-From the repository root, use the poses exported by `video_helices.py`.
+From the repository root, use the poses exported by `simulate_helicoidal_robot.py`.
 The second pass uses OpenCV and NumPy on the original PNGs. It retains the
 RTX robot pixels and replaces the neutral background with a fixed studio
 gradient. Soft contact shadows follow the projected mount footprints and
 fade in over seven frames. Both passes share the camera and grid geometry.
 
 ```sh
-section=paper_results/secIVb_parallel_rollouts_gpu
-python "$section/code/video_batch_rtx.py" video/build/helix.npz video/build/grid-rtx --samples 64
-uv run python "$section/code/video_batch_studio.py" video/build/grid-rtx video/build/grid
-mkdir -p "$section/data/video"
-ffmpeg -framerate 24 -i video/build/grid/%04d.png -c:v libx264 -preset fast \
-  -crf 15 -pix_fmt yuv420p -movflags +faststart "$section/data/video/batching.mp4"
+bash paper_results/secIVb_parallel_rollouts_gpu/code/render_helicoidal_grid_clip.sh
 ```
 
 For the other clips, `npm run shots -- tuning receding` rebuilds just those

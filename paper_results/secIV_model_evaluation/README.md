@@ -4,7 +4,7 @@ The supplementary video measures two ways to accelerate the same model query.
 A two-segment spatial PCS arm has twelve coordinates. At a prescribed nonzero
 configuration and velocity we compute the inertia matrix, velocity bias and
 gravity force in double precision. Each segment is 0.15 m long with a 0.01 m
-radius, as in the [Python example](../../video/scripts/example.py).
+radius.
 
 ## Results used in the video
 
@@ -33,7 +33,7 @@ recorded in the result. Select an available device with CUDA_VISIBLE_DEVICES.
 cd paper_results/secIV_model_evaluation
 CUDA_VISIBLE_DEVICES=1 uv run --no-project --python 3.12 \
   --with 'soromox[warp]==0.8.0' --with 'warp-lang==1.20.1' --with 'jax==0.12.2' \
-  python code/benchmark_evaluation.py data/local.json
+  python code/benchmark_pcs_jit_and_cuda_graph.py data/local.json
 ```
 
 The script fixes JAX to CPU and uses Warp directly on the selected GPU.

@@ -11,7 +11,7 @@ import warp as wp
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from paper_render_style import PAPER_STUDIO, rgb
 from paper_rtx_studio import PaperViewerRTX, look_at, STUDIO_FLOOR_HEIGHT
-from video_batch_studio import FOV, FLOOR, FPS, RADIUS, layout
+from composite_helicoidal_grid_shadows import FOV, FLOOR, FPS, RADIUS, layout
 
 
 class BatchViewer(PaperViewerRTX):

@@ -16,7 +16,13 @@ try {
       if (el.id?.startsWith('tex-') && this.globalAlpha > 0.6) {
         if (!el.complete || !el.naturalWidth) throw Error('Equation missing ' + el.id);
         const { e, f } = this.getTransform();
-        window.bounds.push({ s: el.id, left: x + e, right: x + e + w, top: y + f, bottom: y + f + h });
+        window.bounds.push({
+          s: el.id,
+          left: x + e,
+          right: x + e + w,
+          top: y + f,
+          bottom: y + f + h,
+        });
       }
       return image.call(this, el, x, y, w, h, ...args);
     };
