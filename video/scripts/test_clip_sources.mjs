@@ -18,12 +18,18 @@ test('Every clip in the timeline has a renderer and an archive entry', async () 
       .split('\n')
       .map((line) => line.split(/\s+/).at(-1)),
   );
+  assert.equal(archive.size, used.size);
+  const index = fs.readFileSync('SOURCES.md', 'utf8');
   const modules = new Set();
   for (const [id, { section, renderer }] of Object.entries(shots)) {
+    assert.match(id, /^[a-z][a-z0-9]*(?:_[a-z0-9]+)+$/);
+    assert.ok(index.includes('`' + id + '.mp4`'), id);
     assert.ok(archive.has(`paper_results/${section}/data/video/${id}.mp4`), id);
     const file = `../paper_results/${section}/code/${renderer}`;
-    if (renderer.endsWith('.sh')) execFileSync('bash', ['-n', file]);
-    else modules.add(file);
+    if (renderer.endsWith('.sh')) {
+      execFileSync('bash', ['-n', file]);
+      assert.ok(fs.readFileSync(file, 'utf8').includes('/data/video/' + id + '.mp4'), id);
+    } else modules.add(file);
   }
   // Resolve imports and the setup entry point without launching Chrome.
   await build({

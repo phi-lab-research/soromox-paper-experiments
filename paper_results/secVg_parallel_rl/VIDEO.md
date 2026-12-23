@@ -43,7 +43,7 @@ uv run python "$code/run_rl_policy.py" --policy trained \
   --num-envs 16 --game-time 35 --control-fps 15 --seed 40 \
   --trajectory-output video/build/intermediate.npz
 uv run python "$code/export_ppo_rollouts_and_returns.py" --archive-intermediate video/build/intermediate.npz
-(cd video && npm run shots -- intermediate)
+(cd video && npm run shots -- parallel_ppo_flythrough_intermediate)
 ```
 
 ## Aligning the clocks

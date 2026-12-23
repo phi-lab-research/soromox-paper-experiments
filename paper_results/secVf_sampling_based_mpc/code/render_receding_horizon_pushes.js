@@ -7,10 +7,9 @@ import {
 } from './replanning_timing.js';
 import { franka } from './draw_franka_predictions.js';
 import { sample, clamp, mix, red, blue, gold, green } from '../../rendering/video/studio.js';
-export function setup(S, d, id) {
-  const teaser = id === 'shapePlans',
-    planning = id === 'receding',
-    obj = planning || teaser ? 'box' : id,
+export function setup(S, d, { object: obj, view }) {
+  const teaser = view === 'preview',
+    planning = view === 'replanning',
     states = d[obj],
     goals = d[obj + 'Goal'],
     poses = d[obj + 'Pose'];

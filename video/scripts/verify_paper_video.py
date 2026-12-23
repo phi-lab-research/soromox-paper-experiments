@@ -54,7 +54,7 @@ for scene in scenes.values():
         x, y, w, h = [clip[k] for k in ("x", "y", "w", "h")]
         crops = []
         start = 0.4
-        if clip["id"] == "response":
+        if clip["id"] == "pid_response_snapshots":
             # The first arm appears at 0.6 s. Check the staged reveal of
             # all four views before sampling the visible strip for motion.
             for i in range(4):

@@ -34,7 +34,7 @@ try {
           import {setup} from '../paper_results/${section}/code/${renderer}';
           window.run = (data) => {
             const scene = studio(${w},${h}, { stencil: ${!!showFranka}, orthoHeight: ${shots[id].orthoHeight ?? 0} })
-            const frame = setup(scene, data, '${id}')
+            const frame = setup(scene, data, ${JSON.stringify(shots[id].options ?? {})})
             window.shot = (time) => {
               frame(time)
               scene.draw()

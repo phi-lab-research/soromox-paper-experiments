@@ -1,11 +1,10 @@
 import { sample, red, green, black, V } from '../../rendering/video/studio.js';
 // Reuse recorded poses for the distant rows, as in Fig. 14A.
-export function setup(S, d, id) {
+export function setup(S, d, { strip }) {
   const { T, scene } = S;
   Object.assign(S.light.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3, far: 12 });
   S.light.shadow.radius = 9;
   scene.fog = new T.FogExp2(0xd1d4d7, 0.17);
-  const strip = id === 'intermediate';
   const count = d.body[0].length;
   S.cam.fov = strip ? 20 : 38;
   S.cam.updateProjectionMatrix();

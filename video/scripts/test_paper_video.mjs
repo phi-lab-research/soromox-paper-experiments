@@ -43,7 +43,7 @@ test('The linear film covers the storyboard and closes on the title', () => {
     for (const { id, x, y, w, h, start, duration } of scene.clips) {
       assert.ok(start >= 0 && duration > 0 && start + duration <= scene.duration, id);
       assert.ok(x >= 0 && y >= 0 && x + w <= 1920 && y + h <= 1080, id);
-      assert.ok(duration <= (shots[id]?.seconds ?? 10), id);
+      assert.ok(duration <= shots[id].seconds, id);
     }
   }
 });
@@ -73,7 +73,7 @@ test('Every clip decodes at its declared dimensions and duration', () => {
 test('Replanning accelerates and always stays within the archived trajectory', () => {
   let t = 0,
     i = 0;
-  while (t < shots.receding.seconds) {
+  while (t < shots.mpc_replanning_cycle.seconds) {
     assert.ok(firstPushStep + i < 51);
     if (i > 0) assert.ok(cycle(i) <= cycle(i - 1));
     t += cycle(i++);
@@ -121,7 +121,9 @@ test('The panoramic shot has continuous recorded data through the last frame at 
   const { q, ball } = JSON.parse(
     fs.readFileSync('../paper_results/secVg_parallel_rl/data/traj/video_intermediate.json'),
   );
-  const frames = shots.intermediate.seconds * 5 * 15 + 1;
+  assert.equal(shots.parallel_ppo_flythrough_intermediate.options.strip, true);
+  assert.equal(shots.parallel_ppo_flythrough_trained.options.strip, false);
+  const frames = shots.parallel_ppo_flythrough_intermediate.seconds * 5 * 15 + 1;
   for (const [series, d] of [
     [q, 6],
     [ball, 3],
@@ -247,10 +249,23 @@ test('Planning excerpts use the same rollout data and preserve separate executed
   for (const [i, opacity] of previewOpacity.entries()) {
     assert.ok(opacity > 0 && opacity < (previewOpacity[i - 1] ?? 1));
   }
-  assert.equal(intro.id, 'shapePlans');
+  assert.equal(intro.id, 'mpc_box_push_preview');
   assert.equal(shots[intro.id].data, shots[cycle.id].data);
-  assert.equal(shots[intro.id].src, shots[cycle.id].src);
-  assert.deepEqual([cycle.id, box.id, cylinder.id], ['receding', 'box', 'cylinder']);
+  assert.deepEqual(
+    [cycle.id, box.id, cylinder.id],
+    ['mpc_replanning_cycle', 'mpc_box_push', 'mpc_cylinder_push'],
+  );
+  const plans = [intro, cycle, box, cylinder].map(({ id }) => shots[id]);
+  for (const plan of plans) assert.equal(plan.renderer, 'render_receding_horizon_pushes.js');
+  assert.deepEqual(
+    plans.map((plan) => plan.options),
+    [
+      { object: 'box', view: 'preview' },
+      { object: 'box', view: 'replanning' },
+      { object: 'box', view: 'full' },
+      { object: 'cylinder', view: 'full' },
+    ],
+  );
 });
 
 test('Predicted objects fade in only as the silhouettes separate', () => {

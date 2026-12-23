@@ -121,8 +121,10 @@ fade in over seven frames. Both passes share the camera and grid geometry.
 bash paper_results/secIVb_parallel_rollouts_gpu/code/render_helicoidal_grid_clip.sh
 ```
 
-For the other clips, `npm run shots -- tuning receding` rebuilds just those
-two examples. Each section defines its own camera and geometry. Three.js draws each frame at a specified
+To rebuild individual clips, use their [filenames](SOURCES.md#simulation-clips)
+without the `.mp4` extension. For example, from `video/` run
+`npm run shots -- pid_gain_iterations mpc_replanning_cycle` to render the gain
+optimization and replanning clips. Each section defines its own camera and geometry. Three.js draws each frame at a specified
 simulation time and FFmpeg encodes 24 fps source clips. HyperFrames schedules
 the clips, fades, formulas, diagrams and charts. A few details matter when
 interpreting the animations.
@@ -141,7 +143,7 @@ interpreting the animations.
 - **Control**. The three controllers share a 30 s reference. The comparison plays
   two excerpts at real time, 1–8 s for regulation and 20–28 s for tracking.
   The plots use the original simulation clock. The reported tracking RMSEs
-  cover the entire 15–30 s tracking phase. Use `npm run shots -- setpoint`
+  cover the entire 15–30 s tracking phase. Use `npm run shots -- regulation_and_tracking_comparison`
   and `npm run render -- setpoint` to regenerate the comparison. The operational
   example uses the archived two-segment trajectory. Its tip positions are checked
   against the recorded poses. The tracking, planning and learning scenes share

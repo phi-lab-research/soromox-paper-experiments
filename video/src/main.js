@@ -19,7 +19,10 @@ function draw() {
     if (u < 0 || u >= clip.duration) continue;
     const { x, y, w, h } = clip;
     ctx.clearRect(x, y, w, h);
-    if (clip.id === 'population' || clip.id === 'intermediate') {
+    if (
+      clip.id === 'parallel_ppo_flythrough_trained' ||
+      clip.id === 'parallel_ppo_flythrough_intermediate'
+    ) {
       const size = w < 1000 ? 28 : 40;
       const cx = x + w - 1.62 * size;
       const cy = y + 1.18 * size;
@@ -29,10 +32,10 @@ function draw() {
     let opacity = sat(Math.min(u, clip.duration - u) / 0.23);
     // Fade at common simulation restarts without interpolating the robot states.
     const restarts = {
-      tuning: [2.5, 5, 7.5, 10],
-      identification: [9, 19],
-      agreement: [3, 6, 9],
-      policies: [4, 8, 12, 16],
+      pid_gain_iterations: [2.5, 5, 7.5, 10],
+      tendon_arm_identification: [9, 19],
+      soromox_sorosim_backbones: [3, 6, 9],
+      cpu_gpu_policy_comparison: [4, 8, 12, 16],
     };
     for (const cut of restarts[clip.id] || [])
       opacity = Math.min(opacity, sat(Math.abs(u - cut) / 0.16));
