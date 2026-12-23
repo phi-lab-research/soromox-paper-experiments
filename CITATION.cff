@@ -42,7 +42,7 @@ keywords:
   - "Articulated Soft Robots"
 preferred-citation:
   type: generic
-  title: "SoRoMoX: Fast, Differentiable, and Parallelizable Soft Robot Models"
+  title: "SoRoMoX: Fast, Differentiable, and Scalable Soft Robot Models for Control, Optimization, and Learning"
   authors:
     - family-names: "Stölzle"
       given-names: "Maximilian"
