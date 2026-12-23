@@ -1,0 +1,28 @@
+{
+  "name": "soromox-paper-video",
+  "version": "1.0.0",
+  "description": "Supplementary video for the SoRoMoX paper, rendered with HyperFrames",
+  "scripts": {
+    "build": "node scripts/build_hyperframes_project.mjs",
+    "preview": "npm run build && hyperframes preview build/project",
+    "render": "bash scripts/render_paper_video.sh",
+    "shots": "node scripts/render_simulation_clips.mjs",
+    "test:sources": "node --test scripts/test_clip_sources.mjs",
+    "test": "node --test scripts/test_clip_sources.mjs scripts/test_paper_video.mjs && npm run build && hyperframes lint build/project && node scripts/check_scene_layout.mjs"
+  },
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "@fontsource/ibm-plex-sans": "5.3.1",
+    "esbuild": "0.28.2",
+    "gsap": "3.15.1",
+    "hyperframes": "0.10.58",
+    "katex": "0.19.1",
+    "playwright-core": "1.66.1",
+    "prettier": "3.10.3",
+    "qrcode": "1.5.4",
+    "three": "0.188.0"
+  },
+  "private": true
+}

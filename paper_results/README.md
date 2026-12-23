@@ -7,10 +7,13 @@ This directory maps sections of the
 [SoRoMoX preprint](https://arxiv.org/abs/2608.06650) to the code, data, and
 canonical outputs used to produce the reported results. Each section keeps
 scripts under `code/`, source or generated artifacts under `data/`, and
-publication figures/videos under `outputs/`.
+publication figures/videos under `outputs/`. The [video source index](../video/SOURCES.md)
+links each animation to its experiment and plot. The supplementary video
+uses local clips in each section’s `data/video/` directory.
 
 | Paper section | Directory | Reproduced artifacts |
 | --- | --- | --- |
+| IV, supplementary video | [Repeated model evaluation](secIV_model_evaluation/README.md) | Paired JAX JIT and Warp CUDA graph measurements |
 | IVa, sequential CPU benchmarks | [`secIVa_benchmarking_sequential_cpu/`](secIVa_benchmarking_sequential_cpu/README.md) | SoRoMoX, SoRoSim, and PyElastica rollout data and comparisons |
 | IVb, parallel GPU rollouts | [`secIVb_parallel_rollouts_gpu/`](secIVb_parallel_rollouts_gpu/README.md) | GPU timing tables and batch-scaling figures |
 | IVc, differentiation | [`secIVc_differentiation/`](secIVc_differentiation/README.md) | CPU derivative benchmarks and combined throughput/speedup figure |
